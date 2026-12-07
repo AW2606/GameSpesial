@@ -14,6 +14,22 @@
 			"scene": "Prologue"
 		},
 		{
+			"id": "0.1a",
+			"type": "screen",
+			"size": 14,
+			"hold": 6.0,
+			"scene": "Prologue",
+			"text": "Agustus 2024.\nAdwa merantau jauh dari rumah untuk kuliah Teknik Informatika di ITERA, Lampung."
+		},
+		{
+			"id": "0.1b",
+			"type": "screen",
+			"size": 14,
+			"hold": 6.0,
+			"scene": "Prologue",
+			"text": "Ia membawa sebuah buku catatan kecil bersampul polos.\nDi sanalah ia menulis hal-hal yang terlalu kecil untuk diceritakan pada siapa pun."
+		},
+		{
 			"id": "0.2",
 			"type": "event",
 			"scene": "Prologue",
@@ -31,6 +47,12 @@
 			"do": "ink_drop_birth"
 		},
 		{
+			"id": "0.4c",
+			"type": "caption",
+			"text": "Dari setetes tinta di buku itu, lahirlah Kuning. Ia tidak bisa bicara, tapi ia akan menemani Adwa melewati setiap kenangan di dalam buku ini.",
+			"hold": 7.0
+		},
+		{
 			"id": "0.5",
 			"type": "event",
 			"do": "enter_page"
@@ -41,5 +63,6 @@
 			"path": "res://scenes/menu/MainMenu.tscn",
 			"duration": 1.8
 		}
-	]
+	],
+	"_narasi": "Teks layar 0.1a/0.1b dan keterangan 0.4c adalah narasi penghubung baru (disetujui penulis 2026-12-07), bukan kutipan novel."
 }

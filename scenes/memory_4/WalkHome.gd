@@ -36,13 +36,13 @@ func do_walk_slow(_beat: Dictionary) -> void:
 	$World.add_child(_swarm)
 	_swarm.start(adwa)
 	var spawned := false
-	var speed := 22.0
+	var speed := 30.0
 	adwa.play("walk")
 	while adwa.global_position.x < 1300.0:
 		await get_tree().process_frame
 		var dt := get_process_delta_time()
 		# langkahku sering melambat tanpa alasan yang jelas
-		speed = maxf(9.0, 22.0 - (adwa.global_position.x - 120.0) / 1180.0 * 13.0 + sin(Time.get_ticks_msec() / 900.0) * 2.0)
+		speed = maxf(16.0, 30.0 - (adwa.global_position.x - 120.0) / 1180.0 * 13.0 + sin(Time.get_ticks_msec() / 900.0) * 3.0)
 		adwa.global_position.x += speed * dt
 		adwa.sprite.speed_scale = speed / 22.0
 		if not spawned and adwa.global_position.x > 560.0:

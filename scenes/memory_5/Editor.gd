@@ -35,6 +35,9 @@ const COLORS := {
 @onready var run_hint: HintGlow = $World/RunHint
 @onready var output_root: Node2D = $World/Output
 
+## Baris kode ada di kiri atas: kertas tujuan ditaruh di kanan atas agar kode tidak tertutup.
+var objective_side := "right"
+
 var _font: Font
 var _cw := 9.0
 var _bool_label: Label

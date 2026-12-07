@@ -23,6 +23,13 @@ func _ready() -> void:
 		_immersive()
 		await get_tree().create_timer(1.0).timeout
 		_immersive()
+		# status bar Android bisa muncul lagi (usapan tepi layar, notifikasi): pasang ulang
+		# setiap pindah adegan, saat layar sedang tertutup transisi.
+		var router := get_tree().root.get_node_or_null("SceneRouter")
+		if router and router.has_signal("transition_started"):
+			router.transition_started.connect(func(_p):
+				await get_tree().create_timer(0.45).timeout
+				_immersive())
 
 
 func _immersive() -> void:
@@ -49,6 +56,11 @@ func margin() -> float:
 func _on_node_added(n: Node) -> void:
 	if n is CanvasLayer or n is Control:
 		_fit.call_deferred(n)
+	elif n is Parallax2D:
+		# lapisan berulang (awan, kota, pohon, rumput) harus cukup diulang untuk layar lebar
+		var px := n as Parallax2D
+		if px.repeat_size.x > 0.0 and px.repeat_times < 3:
+			px.repeat_times = 3
 
 
 func _refit_all() -> void:

@@ -12,6 +12,13 @@
 	"warmth_on_complete": 0.2,
 	"beats": [
 		{
+			"id": "1.0i",
+			"type": "bridge",
+			"text": "Gerbang ITERA, pagi hari.",
+			"sub": "Hari pertama Adwa sebagai mahasiswa baru. Ia datang sendirian dari kampung halaman yang jauh, dengan satu ransel, satu koper, dan perasaan yang belum tahu harus ditaruh di mana.",
+			"scene": "Campus"
+		},
+		{
 			"id": "1.0",
 			"scene": "Campus",
 			"type": "objective",
@@ -193,7 +200,14 @@
 		{
 			"id": "1.5b",
 			"type": "bridge",
-			"text": "Di depan asrama, sore hari."
+			"text": "Di depan asrama, sore hari.",
+			"sub": "Hari-hari pertama di asrama TB2. Adwa selalu membawa buku catatannya ke mana-mana, termasuk saat langit sore tiba-tiba mendung."
+		},
+		{
+			"id": "1.6c",
+			"type": "caption",
+			"text": "Hujan turun tiba-tiba, dan buku catatan Adwa tertinggal terbuka di bangku.",
+			"scene": "RainMinigame"
 		},
 		{
 			"id": "1.6o",
@@ -221,7 +235,8 @@
 		{
 			"id": "1.6y",
 			"type": "bridge",
-			"text": "Malamnya, di balkon lantai tiga."
+			"text": "Malamnya, di balkon lantai tiga.",
+			"sub": "Setiap akhir pekan ada telepon dari rumah. Adwa selalu mencari sudut yang agak sepi untuk mengangkatnya."
 		},
 		{
 			"id": "1.6p",
@@ -288,5 +303,6 @@
 			"kaus_kaki_kuning"
 		]
 	},
-	"_catatan": "Beat berakhiran huruf (1.2b, 1.3b, 1.6b) dan 1.9 hanya adegan tanpa teks, untuk alur antar-ruang."
+	"_catatan": "Beat berakhiran huruf (1.2b, 1.3b, 1.6b) dan 1.9 hanya adegan tanpa teks, untuk alur antar-ruang.",
+	"_narasi": "Beat 1.0i, 1.6c dan \"sub\" di jembatan adalah narasi penghubung baru, bukan kutipan novel."
 }

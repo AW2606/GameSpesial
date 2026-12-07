@@ -2,7 +2,7 @@ class_name ControlsGuide
 extends CanvasLayer
 ## Panduan kontrol pertama (muncul saat Kuning pertama kali bisa digerakkan, di Pembuka).
 ## HP: gelembung kuning menunjuk tombol ◀ ▶ dan tombol lompat. PC: satu kartu kecil berisi tombol keyboard.
-## Isi: jalan, lompat, ketuk/tekan dua kali = lompat dua kali, tahan = lompat lebih tinggi.
+## Isi: jalan, dash (arah 2×), lompat, ketuk/tekan dua kali = lompat dua kali, tahan = lompat lebih tinggi.
 ## Menghilang sendiri setelah pemain mencoba melompat beberapa kali, atau saat tombol "Oke!" diketuk.
 ##   ControlsGuide.show_for(kuning)
 
@@ -61,12 +61,12 @@ func _build() -> void:
 		var j: Vector2 = Controls.button_pos("jump")
 		var rm: float = Controls._button("left")["r"]
 		var rj: float = Controls._button("jump")["r"]
-		_bubble([["Jalan", true], ["tekan & tahan panah", false]],
+		_bubble([["Jalan", true], ["tekan & tahan panah", false], ["ketuk 2× = dash, wuush!", false]],
 				Vector2((l.x + r.x) / 2.0, l.y - rm - 10.0), 0.5, 0.0)
 		_bubble([["Lompat!", true], ["ketuk 2× = lompat dua kali", false], ["tahan = lompat lebih tinggi", false]],
 				Vector2(j.x, j.y - rj - 10.0), 1.0, 0.15, vw)
 	else:
-		_bubble([["Cara bermain", true], ["← →   jalan", false], ["Spasi   lompat", false],
+		_bubble([["Cara bermain", true], ["← →   jalan", false], ["← → 2×   dash", false], ["Spasi   lompat", false],
 				["Spasi 2×   lompat dua kali", false], ["tahan Spasi   lompat lebih tinggi", false]],
 				Vector2(vw - 12.0, 52.0), 1.0, 0.0, vw, false)
 	if _touch:

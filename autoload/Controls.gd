@@ -32,10 +32,10 @@ const TOUCH := {
 	"Klik": "Ketuk",
 }
 
-const R_MOVE := 32.0
-const R_JUMP := 38.0
+const R_MOVE := 36.0
+const R_JUMP := 42.0
 ## Jarak kosong antar tepi tombol ◀ dan ▶ supaya jari tidak mengenai keduanya
-const MOVE_GAP := 22.0
+const MOVE_GAP := 30.0
 ## Kelonggaran sentuhan di luar lingkaran tombol (satuan layar 360-tinggi; ±40 px di HP 1080p)
 const TOUCH_SLACK := 13.0
 
@@ -107,7 +107,11 @@ func _can_show() -> bool:
 	if not touch:
 		return false
 	var tree := get_tree()
-	if tree.get_first_node_in_group("player") == null:
+	var player := tree.get_first_node_in_group("player")
+	if player == null:
+		return false
+	# Kuning belum muncul / belum bisa digerakkan (mis. awal Pembuka): tombol belum perlu tampil
+	if (player is CanvasItem and not (player as CanvasItem).is_visible_in_tree()) or player.get("control_enabled") == false:
 		return false
 	if GameState.input_locked or SceneRouter.busy:
 		return false
@@ -177,12 +181,37 @@ func _process(delta: float) -> void:
 	_pad.visible = _shown > 0.0
 	if want == 0.0 and not _held.is_empty():
 		_release_all()
+	if touch:
+		_watchdog()
 	_pad.queue_redraw()
+
+
+## Pengaman: aksi gerak/lompat yang masih "tertekan" tanpa jari di tombolnya dan tanpa tombol
+## keyboard/gamepad yang ditekan dilepas otomatis (mencegah Kuning berjalan sendiri).
+func _watchdog() -> void:
+	if not Input.get_connected_joypads().is_empty():
+		return
+	for b in _buttons:
+		var action := str(b["action"])
+		if not Input.is_action_pressed(action) or str(b["name"]) in _held.values():
+			continue
+		var key_down := false
+		for ev in InputMap.action_get_events(action):
+			if ev is InputEventKey:
+				var k := ev as InputEventKey
+				if (k.physical_keycode != KEY_NONE and Input.is_physical_key_pressed(k.physical_keycode)) or (k.keycode != KEY_NONE and Input.is_key_pressed(k.keycode)):
+					key_down = true
+					break
+		if not key_down:
+			Input.action_release(action)
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_on_back()
+	elif what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		# HP ditinggal (notifikasi ditarik, aplikasi lain): lepas semua tombol, jangan sampai jalan sendiri
+		_release_all()
 
 
 ## Tombol Back HP: tutup pengatur tombol, atau buka/tutup menu buku seperti ikon di pojok kanan atas.
@@ -198,7 +227,7 @@ func _on_back() -> void:
 	if menu.is_open:
 		menu.close()
 	elif menu.show_icon:
-		menu.open("catatan")
+		menu.open("kisah")
 
 
 func _input(event: InputEvent) -> void:
@@ -217,6 +246,12 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.device != InputEvent.DEVICE_ID_EMULATION or forced:
 			_set_touch(true)
+	# jari diangkat selalu diproses, juga saat tombol sedang tersembunyi: tidak ada tombol yang tersangkut
+	if event is InputEventScreenTouch and not event.pressed:
+		if _held.has(event.index):
+			_unpress(event.index)
+			get_viewport().set_input_as_handled()
+		return
 	if not pad_active():
 		return
 	if event is InputEventScreenTouch:

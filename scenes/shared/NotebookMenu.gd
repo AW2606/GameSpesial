@@ -12,7 +12,7 @@ var _root: Control
 var _content: Control
 var _tabs: Dictionary = {}
 var _tab_buttons: Dictionary = {}
-var _current := "catatan"
+var _current := "kisah"
 var _icon: TextureButton
 var _ink := UiFonts.INK
 
@@ -32,11 +32,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if is_open:
 			close()
 		elif show_icon:
-			open("catatan")
+			open("kisah")
 		get_viewport().set_input_as_handled()
 
 
-func open(tab: String = "catatan") -> void:
+func open(tab: String = "kisah") -> void:
 	if is_open:
 		return
 	is_open = true
@@ -78,7 +78,7 @@ func _build_icon() -> void:
 	_icon.position = Vector2(640 - 32 + ScreenFit.margin(), 6)
 	_icon.modulate = Color(1, 1, 1, 0.75)
 	_icon.focus_mode = Control.FOCUS_NONE
-	_icon.pressed.connect(func(): open("catatan"))
+	_icon.pressed.connect(func(): open("kisah"))
 	add_child(_icon)
 
 
@@ -147,7 +147,7 @@ func _build() -> void:
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs.add_theme_constant_override("separation", 18)
 	v.add_child(tabs)
-	for t in [["catatan", "Catatan"], ["kuning", "Kuning"], ["pengaturan", "Pengaturan"]]:
+	for t in [["kisah", "Kisah"], ["catatan", "Catatan"], ["kuning", "Kuning"], ["pengaturan", "Pengaturan"]]:
 		var b := _flat_button(t[1])
 		var key: String = t[0]
 		b.pressed.connect(func(): _select(key))
@@ -164,6 +164,7 @@ func _build() -> void:
 	_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(_content)
 
+	_tabs["kisah"] = _make_scroll()
 	_tabs["catatan"] = _make_scroll()
 	_tabs["kuning"] = _make_scroll()
 	_tabs["pengaturan"] = _build_settings()
@@ -208,7 +209,33 @@ func _select(tab: String) -> void:
 		_tab_buttons[tab].grab_focus()
 
 
+## Ringkasan kisah sejauh ini (data/recap.json): kenangan yang sudah selesai + yang sedang dimainkan.
+func _refresh_story() -> void:
+	var inner: VBoxContainer = _tabs["kisah"].get_node("Inner")
+	for c in inner.get_children():
+		c.queue_free()
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/recap.json"))
+	if not (data is Dictionary):
+		return
+	var cur := StoryRunner.ORDER.find(StoryRunner.current_memory)
+	for i in StoryRunner.ORDER.size():
+		var id: String = StoryRunner.ORDER[i]
+		var done: bool = GameState.get_flag(id + "_done", false)
+		if not done and i != cur and id != "prologue":
+			continue
+		for r in data.get("recap", []):
+			if r.get("id") != id:
+				continue
+			var t := _label(str(r.get("title", "")) + ("" if done or id == "prologue" else "  · sedang berlangsung"), ControlsGuide.cute_font(850), UiFonts.size(13), Color("#C77C0E"))
+			inner.add_child(t)
+			var l := _label(str(r.get("text", "")), ControlsGuide.cute_font(650), UiFonts.size(11), Color("#5B4A78"))
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size = Vector2(396, 0)
+			inner.add_child(l)
+
+
 func _refresh() -> void:
+	_refresh_story()
 	# Catatan: halaman yang sudah ditemukan, sesuai urutan di buku
 	var inner: VBoxContainer = _tabs["catatan"].get_node("Inner")
 	for c in inner.get_children():

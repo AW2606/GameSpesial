@@ -11,6 +11,13 @@
 	"_sumber": "GDD 9.6. Surat: baris-baris Bab 21 persis seperti daftar di GDD (tanpa mengubah kalimat). Teks UI: GDD Lampiran A.3. Kredit dari GameConfig.",
 	"beats": [
 		{
+			"id": "E.0i",
+			"type": "bridge",
+			"text": "8 Desember.",
+			"sub": "Semua catatan dari buku kecil itu Adwa tulis ulang menjadi sebuah buku, dicetak hanya dua: satu untuknya, satu untuk Hasya. Di halaman terakhirnya, ada sebuah surat.",
+			"scene": "Letter"
+		},
+		{
 			"id": "E.1",
 			"scene": "Letter",
 			"type": "event",
@@ -65,5 +72,6 @@
 			"type": "event",
 			"do": "to_menu"
 		}
-	]
+	],
+	"_narasi": "Beat E.0i adalah narasi penghubung baru, bukan kutipan novel."
 }

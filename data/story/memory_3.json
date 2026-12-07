@@ -12,6 +12,18 @@
 	"warmth_on_complete": 0.55,
 	"beats": [
 		{
+			"id": "3.1i",
+			"type": "bridge",
+			"text": "Akhir tahun pertama.",
+			"sub": "Kuliah bergerak makin cepat. Tugas berlapis, ujian datang, dan Adwa jarang lagi melihat Hasya. Tapi ingatan itu tidak pernah benar-benar pergi.",
+			"scene": "Calendar"
+		},
+		{
+			"id": "3.1q",
+			"type": "caption",
+			"text": "Ujian tengah semester. Kamar Adwa penuh catatan tempel, dan kopinya sudah dingin tiga kali."
+		},
+		{
 			"id": "3.1o",
 			"type": "objective",
 			"text": "Kumpulkan catatan tempel yang beterbangan",
@@ -44,7 +56,14 @@
 		{
 			"id": "3.1x",
 			"type": "bridge",
-			"text": "Libur semester. Pulang ke rumah."
+			"text": "Libur semester. Pulang ke rumah.",
+			"sub": "Untuk pertama kalinya setelah berbulan-bulan merantau, Adwa pulang. Ibu dan adiknya sudah menunggu."
+		},
+		{
+			"id": "3.2q",
+			"type": "caption",
+			"text": "Pagar, pot bunga, lampu teras: sudut-sudut rumah yang diam-diam Adwa rindukan.",
+			"scene": "Home"
 		},
 		{
 			"id": "3.2o",
@@ -104,7 +123,8 @@
 		{
 			"id": "3.2x",
 			"type": "bridge",
-			"text": "Kembali ke TB2. Waktunya pindahan."
+			"text": "Kembali ke TB2. Waktunya pindahan.",
+			"sub": "Asrama hanya untuk dua semester. Kamar di lantai tiga harus dikosongkan, dan Adwa belum punya tempat tinggal baru."
 		},
 		{
 			"id": "3.3o",
@@ -149,7 +169,8 @@
 		{
 			"id": "3.3x",
 			"type": "bridge",
-			"text": "Di gazebo kampus."
+			"text": "Di gazebo kampus.",
+			"sub": "Kardus-kardus Adwa masih menumpuk tanpa alamat. Lalu seorang teman satu jurusan datang dengan tawaran yang tidak disangka."
 		},
 		{
 			"id": "3.4o",
@@ -203,6 +224,13 @@
 			"scene": "EmptyPath"
 		},
 		{
+			"id": "3.5q",
+			"type": "caption",
+			"text": "Dari rumah barunya, Adwa tidak lagi melewati jalan setapak ini. Pertemuan-pertemuan kecil itu pun berhenti datang.",
+			"scene": "EmptyPath",
+			"hold": 6.5
+		},
+		{
 			"id": "3.5o",
 			"type": "objective",
 			"text": "Temani Adwa menyusuri jalan setapak",
@@ -227,7 +255,8 @@
 		{
 			"id": "3.5x",
 			"type": "bridge",
-			"text": "Malam pertama di kamar baru."
+			"text": "Malam pertama di kamar baru.",
+			"sub": "Kamarnya tenang dan dekat kampus. Tapi tanpa kebetulan-kebetulan kecil itu, Adwa baru sadar betapa ia menunggunya."
 		},
 		{
 			"id": "3.6",
@@ -258,5 +287,6 @@
 			"type": "event",
 			"do": "close_memory"
 		}
-	]
+	],
+	"_narasi": "Beat 3.1i, caption, dan \"sub\" di jembatan adalah narasi penghubung baru, bukan kutipan novel."
 }

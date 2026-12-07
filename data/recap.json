@@ -1,0 +1,12 @@
+{
+	"_catatan": "Ringkasan per kenangan untuk tab Kisah di menu buku. Narasi penghubung baru (bukan kutipan novel), disetujui penulis 2026-12-07.",
+	"recap": [
+		{"id": "prologue", "title": "Setetes Tinta", "text": "Adwa merantau ke ITERA, Lampung, untuk kuliah Teknik Informatika. Ia membawa buku catatan kecil untuk menulis hal-hal yang terlalu kecil untuk diceritakan. Dari setetes tinta di buku itu, lahirlah Kuning, yang menemaninya di setiap kenangan."},
+		{"id": "memory_1", "title": "Embun di Langkah Pertama", "text": "Hari pertama di kampus. Adwa menarik kopernya melewati gerbang, tinggal di asrama TB2 lantai tiga bersama teman sekamar yang selalu tidur larut, dan belajar bahwa sepi tidak selalu buruk."},
+		{"id": "memory_2", "title": "Hampir", "text": "Kuliah dimulai. Setelah dua jam mencari satu titik koma yang hilang, suatu siang di jalan setapak TB2–TB4 Adwa berpapasan dengan Hasya, perempuan berhijab satu program studi. Ia ingin menyapa, sudah menyiapkan kalimatnya, tapi hanya hampir."},
+		{"id": "memory_3", "title": "Rindu yang Belajar Diam", "text": "Ujian, libur pulang ke rumah, lalu pindahan dari asrama. Seorang teman menawarkan kamar di rumahnya. Dari tempat baru, Adwa tidak lagi melewati jalan setapak itu, dan pertemuan-pertemuan kecil dengan Hasya berhenti datang."},
+		{"id": "memory_4", "title": "Di Bawah Langit yang Sama", "text": "Tahun kedua. Di LDOP 7.0 dan kepanitiaan acara angkatan, Adwa kembali berada di lingkar yang sama dengan Hasya. Mereka sempat saling mewawancarai, dan malam sebelum acara, laptop Adwa dipakai Hasya untuk menyusun SOP."},
+		{"id": "memory_5", "title": "Bahasa yang Bisa Disangkal", "text": "Adwa mencoba mengatakannya lewat kode dan cerita, dalam bahasa yang bisa disangkal. Di grup praktikum bertiga, Hasya membalas, \"coba aja dulu\". Adwa memutuskan berhenti menyimpan semuanya sendirian."},
+		{"id": "epilogue", "title": "Untuk Hasya", "text": "8 Desember. Semua catatan itu menjadi sebuah buku, dengan surat di halaman terakhirnya."}
+	]
+}

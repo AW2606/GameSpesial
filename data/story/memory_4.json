@@ -12,6 +12,13 @@
 	"warmth_on_complete": 0.75,
 	"beats": [
 		{
+			"id": "4.1i",
+			"type": "bridge",
+			"text": "Tahun kedua.",
+			"sub": "Adwa ikut LDOP 7.0, masa pendidikan himpunan Informatika. Satu angkatan berbaju hijau, berangkat bersama, harus kompak. Dan di barisan yang sama, ada Hasya.",
+			"scene": "March"
+		},
+		{
 			"id": "4.1o",
 			"type": "objective",
 			"text": "Ikuti langkah barisan angkatan",
@@ -34,6 +41,13 @@
 			"type": "objective_done"
 		},
 		{
+			"id": "4.2q",
+			"type": "caption",
+			"text": "Setiap kegiatan selesai, satu angkatan berkumpul membentuk lingkaran evaluasi. Hasya berdiri di seberang.",
+			"scene": "Circle",
+			"hold": 6.0
+		},
+		{
 			"id": "4.2",
 			"scene": "Circle",
 			"type": "event",
@@ -49,6 +63,13 @@
 			"scene": "Circle",
 			"type": "event",
 			"do": "circle_end"
+		},
+		{
+			"id": "4.3q",
+			"type": "caption",
+			"text": "Tugas dari panitia: saling mewawancarai teman seangkatan. Entah bagaimana, Adwa dan Hasya jadi satu pasangan.",
+			"scene": "Interview",
+			"hold": 6.0
 		},
 		{
 			"id": "4.3",
@@ -98,7 +119,8 @@
 		{
 			"id": "4.3x",
 			"type": "bridge",
-			"text": "Malamnya, pulang ke asrama."
+			"text": "Malamnya, pulang.",
+			"sub": "Lima belas menit wawancara, percakapan terpanjang Adwa dengan Hasya. LDOP berjalan hampir delapan bulan, dan Adwa selalu hadir."
 		},
 		{
 			"id": "4.4o",
@@ -125,7 +147,8 @@
 		{
 			"id": "4.4x",
 			"type": "bridge",
-			"text": "Rapat IGTTPB."
+			"text": "Rapat IGTTPB.",
+			"sub": "Angkatan Adwa menyiapkan acara penyambutan mahasiswa baru. Adwa menjadi sekretaris divisi IT, Hasya sekretaris koordinator lapangan. Sama-sama mencatat, di dua sisi ruangan."
 		},
 		{
 			"id": "4.5o",
@@ -156,7 +179,8 @@
 		{
 			"id": "4.5x",
 			"type": "bridge",
-			"text": "Hari geladi resik."
+			"text": "Hari geladi resik.",
+			"sub": "Sehari sebelum acara. Semua orang sibuk, dan tim koordinator lapangan butuh laptop untuk menyusun SOP."
 		},
 		{
 			"id": "4.6",
@@ -195,6 +219,12 @@
 			"do": "enter_laptop"
 		},
 		{
+			"id": "4.6q",
+			"type": "caption",
+			"text": "Yang mengetik SOP di laptop Adwa malam itu ternyata Hasya.",
+			"scene": "Laptop"
+		},
+		{
 			"id": "4.6d",
 			"scene": "Laptop",
 			"type": "event",
@@ -214,7 +244,8 @@
 		{
 			"id": "4.6x",
 			"type": "bridge",
-			"text": "Hari-H."
+			"text": "Hari-H.",
+			"sub": "Laptop Adwa ikut pulang semalam agar SOP-nya selesai. Pagi ini, Adwa datang tanpa laptopnya."
 		},
 		{
 			"id": "4.7",
@@ -253,7 +284,8 @@
 		{
 			"id": "4.7x",
 			"type": "bridge",
-			"text": "Malamnya, pulang sekali lagi."
+			"text": "Malamnya, pulang sekali lagi.",
+			"sub": "Acaranya berjalan baik. Jarak di antara mereka masih ada, tapi untuk pertama kalinya Adwa tidak merasa harus melawannya."
 		},
 		{
 			"id": "4.8",
@@ -272,5 +304,6 @@
 			"type": "event",
 			"do": "close_memory"
 		}
-	]
+	],
+	"_narasi": "Beat 4.1i, caption, dan \"sub\" di jembatan adalah narasi penghubung baru, bukan kutipan novel."
 }

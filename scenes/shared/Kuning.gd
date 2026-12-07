@@ -13,6 +13,13 @@ signal interacted(target: Node)
 @export var size_scale: float = 1.0
 ## Lompat dua kali (kemampuan K2 ke atas). Dimatikan di panggung kode yang teka-tekinya bergantung pada tinggi lompatan.
 @export var allow_double_jump: bool = true
+## Dash: ketuk/tekan arah (kiri atau kanan) dua kali beruntun → Kuning melesat singkat ke arah itu.
+@export var allow_dash: bool = true
+
+const DASH_TAP_WINDOW := 0.3      ## jarak maksimal dua ketukan (detik)
+const DASH_TIME := 0.17
+const DASH_SPEED_MULT := 2.7      ## kali kecepatan jalan
+const DASH_COOLDOWN := 0.45
 
 @onready var visual: Node2D = $Visual
 @onready var body: KuningArt = $Visual/Body
@@ -30,6 +37,13 @@ var _coyote := 0.0
 var _buffer := 0.0
 var _jump_held_cut := false
 var _air_jumps := 0
+var _last_tap_dir := 0
+var _last_tap_t := -10.0
+var _dash_t := 0.0
+var _dash_cd := 0.0
+var _dash_dir := 1
+var _air_dash := true
+var _ghost_t := 0.0
 var _was_on_floor := true
 var _impulse_scale := Vector2.ONE
 var _scale_tween: Tween
@@ -100,6 +114,7 @@ func _physics_process(delta: float) -> void:
 		dir = clampf(Input.get_axis("move_left", "move_right") + _touch_dir, -1.0, 1.0)
 		if Input.is_action_just_pressed("action"):
 			_on_action_pressed()
+		_check_dash_tap()
 
 	# horizontal: percepatan / perlambatan lembut
 	var k := size_scale
@@ -113,8 +128,22 @@ func _physics_process(delta: float) -> void:
 	if absf(dir) > 0.01:
 		facing = 1 if dir > 0 else -1
 
+	# dash: kecepatan tetap ke satu arah, melayang sebentar di udara
+	_dash_cd -= delta
+	if _dash_t > 0.0:
+		_dash_t -= delta
+		velocity.x = _dash_dir * feel.move_speed * k * DASH_SPEED_MULT
+		velocity.y = minf(velocity.y, 0.0) if not is_on_floor() else velocity.y
+		_ghost_t -= delta
+		if _ghost_t <= 0.0:
+			_ghost_t = 0.035
+			_spawn_ghost()
+		if _dash_t <= 0.0:
+			velocity.x = _dash_dir * feel.move_speed * k
+			_kick_scale(Vector2(0.9, 1.1), 0.25)
+
 	# vertikal
-	var g := feel.gravity * k * (feel.fall_gravity_mult if velocity.y > 0.0 else 1.0)
+	var g := 0.0 if (_dash_t > 0.0 and not is_on_floor()) else feel.gravity * k * (feel.fall_gravity_mult if velocity.y > 0.0 else 1.0)
 	velocity.y = minf(velocity.y + g * delta, feel.max_fall_speed * k)
 
 	if is_on_floor():
@@ -125,6 +154,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_on_floor():
 		_air_jumps = 1 if can_double_jump() else 0
+		_air_dash = true
 	if _buffer > 0.0 and _coyote > 0.0:
 		_do_jump()
 	elif _buffer > 0.0 and _air_jumps > 0 and not is_on_floor():
@@ -174,6 +204,93 @@ func _do_jump() -> void:
 	eyes.flash("happy", 0.35)
 	AudioManager.pip()
 	jumped.emit()
+
+
+func can_dash() -> bool:
+	return allow_dash and allow_double_jump
+
+
+## Dua kali tekan arah yang sama dengan cepat → dash (keyboard ← → maupun tombol sentuh ◀ ▶).
+func _check_dash_tap() -> void:
+	var tap := 0
+	if Input.is_action_just_pressed("move_left"):
+		tap = -1
+	elif Input.is_action_just_pressed("move_right"):
+		tap = 1
+	if tap == 0:
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	if tap == _last_tap_dir and now - _last_tap_t <= DASH_TAP_WINDOW and can_dash() 			and _dash_cd <= 0.0 and (is_on_floor() or _air_dash):
+		_start_dash(tap)
+		_last_tap_dir = 0
+	else:
+		_last_tap_dir = tap
+		_last_tap_t = now
+
+
+signal dashed
+
+func _start_dash(dir: int) -> void:
+	_dash_dir = dir
+	facing = dir
+	_dash_t = DASH_TIME
+	_dash_cd = DASH_COOLDOWN
+	_ghost_t = 0.0
+	if not is_on_floor():
+		_air_dash = false
+		velocity.y = minf(velocity.y, 0.0) * 0.3
+	_wake()
+	# lucu: badan memanjang seperti mochi ditarik, mata tersenyum, debu kecil, bunyi "wus" bernada naik
+	_kick_scale(Vector2(1.45, 0.72), 0.3)
+	eyes.flash("happy", 0.5)
+	AudioManager.play_sfx(Synth.pip(880.0), -10.0, 1.5)
+	if is_on_floor():
+		Fx.dust(get_parent(), global_position, float(-dir))
+	_puff_hearts(dir)
+	dashed.emit()
+
+
+## Bayangan kuning lembut yang tertinggal di belakang saat dash.
+func _spawn_ghost() -> void:
+	var gh := _DashGhost.new()
+	gh.radius = body.r * absf(body.global_transform.get_scale().x)
+	gh.global_position = body.global_position
+	get_parent().add_child(gh)
+
+
+## Dua hati mungil meletup di belakang Kuning.
+func _puff_hearts(dir: int) -> void:
+	for i in 2:
+		var h := _DashHeart.new()
+		h.global_position = global_position + Vector2(-dir * (6.0 + i * 5.0), -10.0 - i * 4.0) * size_scale
+		h.scale = Vector2.ONE * size_scale * (0.9 - i * 0.2)
+		get_parent().add_child(h)
+		var tw := h.create_tween().set_parallel(true)
+		tw.tween_property(h, "global_position", h.global_position + Vector2(-dir * 6.0, -12.0) * size_scale, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(h, "modulate:a", 0.0, 0.6).set_delay(0.15 + i * 0.05)
+		tw.chain().tween_callback(h.queue_free)
+
+
+class _DashGhost extends Node2D:
+	var radius := 6.5
+	var _a := 0.5
+	func _process(delta: float) -> void:
+		_a -= delta * 2.2
+		scale = Vector2.ONE * (0.75 + _a * 0.5)
+		if _a <= 0.0:
+			queue_free()
+		queue_redraw()
+	func _draw() -> void:
+		draw_circle(Vector2.ZERO, radius, Color(1.0, 0.85, 0.3, maxf(_a, 0.0)))
+		draw_circle(Vector2(-radius * 0.3, -radius * 0.3), radius * 0.35, Color(1.0, 0.97, 0.75, maxf(_a, 0.0) * 0.8))
+
+
+class _DashHeart extends Node2D:
+	func _draw() -> void:
+		var c := Color(1.0, 0.55, 0.62, 0.95)
+		draw_circle(Vector2(-1.6, -0.8), 1.9, c)
+		draw_circle(Vector2(1.6, -0.8), 1.9, c)
+		draw_colored_polygon(PackedVector2Array([Vector2(-3.4, -0.2), Vector2(3.4, -0.2), Vector2(0, 3.6)]), c)
 
 
 ## Lompat dua kali: aktif sejak awal (barang di tempat tinggi jadi mudah diambil).
@@ -382,9 +499,20 @@ func emote(text: String, hold: float = 1.2) -> void:
 
 # ---------------------------------------------------------------- sentuhan
 
+func _clear_touch() -> void:
+	_touch_index = -1
+	_touch_dir = 0.0
+	_touch_jump_held = false
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if Controls.pad_active():
-		return       # tombol di layar yang mengatur gerak (lihat autoload/Controls.gd)
+	# Mode tombol di layar (HP): gerak hanya lewat tombol (autoload/Controls.gd). Sentuhan bebas di layar
+	# TIDAK boleh menggerakkan Kuning: dulu sentuhan saat tombol sedang tersembunyi sesaat tercatat sebagai
+	# "jalan ke arah jari", lalu lepasnya jari tidak terbaca → Kuning berjalan sendiri.
+	if Controls.touch or Controls.pad_active():
+		if _touch_index != -1:
+			_clear_touch()
+		return
 	if event is InputEventScreenTouch:
 		if event.pressed and _touch_index == -1:
 			_touch_index = event.index
@@ -396,9 +524,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				_touch_dir = signf(event.position.x - me.x)
 		elif not event.pressed and event.index == _touch_index:
-			_touch_index = -1
-			_touch_dir = 0.0
-			_touch_jump_held = false
+			_clear_touch()
 	elif event is InputEventScreenDrag and event.index == _touch_index and not _touch_jump_held:
 		var me2 := get_global_transform_with_canvas().origin
 		if absf(event.position.x - me2.x) > 10.0:

@@ -18,6 +18,7 @@ var _leaving := false
 
 
 func _ready() -> void:
+	_fit_wide()
 	AudioManager.play_music_files("menu", ["res://audio/music/menu.ogg"], 1)
 	AudioManager.set_ambience("wind", Synth.wind_loop(), -8.0, 3.0)
 	AudioManager.clear_ambience(2.0, ["wind"])
@@ -119,3 +120,19 @@ func _on_continue() -> void:
 	_leaving = true
 	AudioManager.chime(1174.66)
 	StoryRunner.play(GameState.current_memory, GameState.current_beat)
+
+
+## Menu tidak punya kamera: di layar HP yang lebih lebar dari 640, tanah dipanjangkan sampai tepi kanan
+## dan semua lapisan berulang diulang cukup banyak (tidak ada bagian kosong di kanan).
+func _fit_wide() -> void:
+	var vw := get_viewport_rect().size.x
+	for c in get_children():
+		if c is Parallax2D and (c as Parallax2D).repeat_size.x > 0.0:
+			(c as Parallax2D).repeat_times = maxi((c as Parallax2D).repeat_times, 3)
+	var ground := get_node_or_null("Ground") as TerrainPolygon
+	if ground and ground.surface.size() >= 2:
+		var pts := PackedVector2Array(ground.surface)
+		var last := pts[pts.size() - 1]
+		if last.x < vw + 20.0:
+			pts.append(Vector2(vw + 40.0, last.y))
+			ground.surface = pts

@@ -117,9 +117,17 @@ func nod() -> void:
 	await tw.finished
 
 
+## Pengali kecepatan jalan tokoh di adegan cerita (1 = kecepatan lama yang terasa lambat).
+const STORY_PACE := 1.4
+var _tween_speed := 0.0
+
+
 func walk_to(x: float, speed: float = -1.0) -> void:
 	if speed <= 0.0:
 		speed = walk_speed
+	# adegan cerita: tokoh berjalan lebih cepat supaya pemain tidak lama menunggu
+	speed *= STORY_PACE
+	_tween_speed = speed
 	var dist := absf(x - global_position.x)
 	if dist < 0.5:
 		return
@@ -184,7 +192,7 @@ func _process(delta: float) -> void:
 	_update_follow(delta)
 	_t += delta
 	if _walking:
-		_walk_phase += delta * walk_speed * speed_scale / (height * 0.42)
+		_walk_phase += delta * maxf(walk_speed, _tween_speed) * speed_scale / (height * 0.42)
 	queue_redraw()
 
 

@@ -12,9 +12,10 @@
 	"warmth_on_complete": 0.4,
 	"beats": [
 		{
-			"id": "2.0t",
-			"type": "toast",
-			"text": "Kuning kini bisa melompat dua kali",
+			"id": "2.1i",
+			"type": "bridge",
+			"text": "Semester satu dimulai.",
+			"sub": "Adwa mulai kuliah di GKU 1. Hari-harinya berputar di antara kelas, tugas, dan asrama, sampai suatu siang ada satu nama yang mulai sering ia tulis di bukunya.",
 			"scene": "Classroom"
 		},
 		{
@@ -30,6 +31,11 @@
 					"Yang salah selalu kita."
 				]
 			}
+		},
+		{
+			"id": "2.1q",
+			"type": "caption",
+			"text": "Dosennya menjelaskan dengan semangat, dan Adwa ingin mencatat semuanya."
 		},
 		{
 			"id": "2.1o",
@@ -66,7 +72,8 @@
 		{
 			"id": "2.1x",
 			"type": "bridge",
-			"text": "Malamnya, di kamar TB2."
+			"text": "Malamnya, di kamar TB2.",
+			"sub": "Tugas pemrograman pertama. Katanya selesai dua puluh menit. Dua jam kemudian, layar Adwa masih penuh tulisan merah."
 		},
 		{
 			"id": "2.2",
@@ -90,6 +97,11 @@
 					}
 				]
 			}
+		},
+		{
+			"id": "2.2q",
+			"type": "caption",
+			"text": "Kuning bisa masuk ke dalam layar, mencari satu kesalahan kecil yang diam saja."
 		},
 		{
 			"id": "2.2o",
@@ -138,7 +150,15 @@
 		{
 			"id": "2.2x",
 			"type": "bridge",
-			"text": "Siang hari, di jalan setapak TB2–TB4."
+			"text": "Siang hari, di jalan setapak TB2–TB4.",
+			"sub": "Jalan yang setiap hari Adwa lalui menuju kampus. Siang ini, di tikungannya, ia berpapasan dengan seseorang."
+		},
+		{
+			"id": "2.3q",
+			"type": "caption",
+			"text": "Saat Adwa ingin menyapa, tombol Sapa berkilau. Di kenangan-kenangan awal ini, keberaniannya belum cukup.",
+			"scene": "Path",
+			"hold": 7.0
 		},
 		{
 			"id": "2.3o",
@@ -200,7 +220,8 @@
 		{
 			"id": "2.6x",
 			"type": "bridge",
-			"text": "Senja, di taman depan asrama."
+			"text": "Senja, di taman depan asrama.",
+			"sub": "Namanya Hasya, satu program studi dengan Adwa. Sejak siang itu, Adwa jadi lebih cepat menyadari kehadirannya."
 		},
 		{
 			"id": "2.7o",
@@ -231,7 +252,8 @@
 		{
 			"id": "2.7x",
 			"type": "bridge",
-			"text": "Malamnya, di balkon."
+			"text": "Malamnya, di balkon.",
+			"sub": "Ia sudah menyiapkan kalimatnya: dua kata saja. Tapi kalimat itu tidak pernah diucapkan."
 		},
 		{
 			"id": "2.8",
@@ -281,5 +303,6 @@
 			"layang_layang_kuning"
 		]
 	},
-	"_catatan": "2.8b hanya muncul bila almost_count >= 3 (GDD 10)."
+	"_catatan": "2.8b hanya muncul bila almost_count >= 3 (GDD 10).",
+	"_narasi": "Beat 2.1i, caption, dan \"sub\" di jembatan adalah narasi penghubung baru, bukan kutipan novel."
 }

@@ -12,6 +12,13 @@
 	"warmth_on_complete": 1.0,
 	"beats": [
 		{
+			"id": "5.1i",
+			"type": "bridge",
+			"text": "Setelah acara selesai.",
+			"sub": "Hidup kembali seperti biasa, tapi ada yang tidak ikut kembali. Adwa mulai mencari cara untuk mengatakan sesuatu tanpa benar-benar mengatakannya.",
+			"scene": "Desk"
+		},
+		{
 			"id": "5.1",
 			"scene": "Desk",
 			"type": "event",
@@ -26,6 +33,12 @@
 			"scene": "Desk",
 			"type": "event",
 			"do": "enter_screen"
+		},
+		{
+			"id": "5.2q",
+			"type": "caption",
+			"text": "Adwa menulis perasaannya dalam bahasa yang paling ia kuasai: kode.",
+			"scene": "Editor"
 		},
 		{
 			"id": "5.2o",
@@ -66,7 +79,8 @@
 		{
 			"id": "5.3x",
 			"type": "bridge",
-			"text": "Praktikum, meja bertiga."
+			"text": "Praktikum, meja bertiga.",
+			"sub": "Adwa dan Hasya kebetulan satu kelompok praktikum. Di meja yang hanya berisi tiga orang, Adwa tidak bisa lagi bersembunyi di barisan belakang."
 		},
 		{
 			"id": "5.4o",
@@ -94,6 +108,13 @@
 			"scene": "Lab",
 			"type": "event",
 			"do": "leave_lab"
+		},
+		{
+			"id": "5.4x",
+			"type": "bridge",
+			"text": "Malamnya, grup praktikum.",
+			"sub": "Grup WhatsApp bertiga, isinya jadwal dan foto dokumentasi. Adwa tahu Hasya menyukai warna kuning.",
+			"scene": "Phone"
 		},
 		{
 			"id": "5.5o",
@@ -140,7 +161,8 @@
 		{
 			"id": "5.7x",
 			"type": "bridge",
-			"text": "Desember."
+			"text": "Desember.",
+			"sub": "Ada satu tanggal yang sudah lama Adwa lingkari: 8 Desember, hari ulang tahun Hasya. Ia memutuskan berhenti menyimpan semuanya sendirian."
 		},
 		{
 			"id": "5.8",
@@ -157,6 +179,12 @@
 			"scene": "Desk",
 			"type": "event",
 			"do": "enter_screen"
+		},
+		{
+			"id": "5.9q",
+			"type": "caption",
+			"text": "Kali ini, Adwa mengubah satu kata di kodenya.",
+			"scene": "Editor"
 		},
 		{
 			"id": "5.9o",
@@ -178,7 +206,8 @@
 		{
 			"id": "5.9x",
 			"type": "bridge",
-			"text": "Senja, di jalan setapak."
+			"text": "Senja, di jalan setapak.",
+			"sub": "Jalan setapak tempat semuanya bermula. Kali ini, Adwa sudah tahu apa yang ingin ia lakukan."
 		},
 		{
 			"id": "5.10o",
@@ -235,5 +264,6 @@
 			"type": "event",
 			"do": "close_memory"
 		}
-	]
+	],
+	"_narasi": "Beat 5.1i, 5.4x, caption, dan \"sub\" di jembatan adalah narasi penghubung baru, bukan kutipan novel."
 }

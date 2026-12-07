@@ -94,9 +94,17 @@ func bubble_height() -> float:
 
 
 ## Jalan ke x (dunia) dengan kecepatan tetap. Bisa di-await.
+## Pengali kecepatan jalan tokoh di adegan cerita (1 = kecepatan lama yang terasa lambat).
+const STORY_PACE := 1.4
+var _tween_speed := 0.0
+
+
 func walk_to(x: float, speed: float = -1.0) -> void:
 	if speed <= 0.0:
 		speed = walk_speed
+	# adegan cerita: tokoh berjalan lebih cepat supaya pemain tidak lama menunggu
+	speed *= STORY_PACE
+	_tween_speed = speed
 	var dist := absf(x - global_position.x)
 	if dist < 0.5:
 		return

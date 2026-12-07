@@ -33,6 +33,7 @@ func do_home_corners(_beat: Dictionary) -> void:
 		h.position = CORNERS[i] + Vector2(0, -6)
 		h.radius = 1.05
 		h.delay = 0.0
+		h.marker = false   # sudut punya penanda sendiri (_CornerMark)
 		$World.add_child(h)
 		h.activate()
 		var m := _CornerMark.new()

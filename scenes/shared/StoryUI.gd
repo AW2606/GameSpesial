@@ -45,6 +45,17 @@ var _goal_label: Label
 var _goal_box: Line2D
 var _goal_text := ""
 var _goal_hint: Label
+## Petunjuk di bawah tujuan dilipat setelah beberapa detik (layar tidak ramai), dan muncul lagi
+## bila tugasnya belum juga maju selama GOAL_STUCK detik (pemain mungkin bingung) atau petunjuknya berganti.
+## Diam saja TIDAK membuka petunjuk; yang dihitung adalah lama tugas tidak ada kemajuan.
+const GOAL_FOLD_AFTER := 9.0
+const GOAL_STUCK := 12.0
+var _stuck_t := 0.0     # detik sejak tugas/tahap dimulai atau sejak kemajuan terakhir
+var _goal_stay := false # sudah dibuka karena macet: biarkan terbuka sampai tahap berikutnya
+var _goal_folded := false
+## Font bulat yang lucu (Nunito tebal) untuk teks narasi penghubung.
+var _cute: Font = ControlsGuide.cute_font(700)
+var _goal_t := 0.0
 var _choosing := false
 var _waiting_advance := 0
 var _screen_label: Label
@@ -78,6 +89,7 @@ func _ready() -> void:
 	StoryRunner.register_handler("objective_done", func(_b): await complete_objective())
 	StoryRunner.register_handler("bridge", show_bridge)
 	StoryRunner.register_handler("toast", func(b): toast_text(str(b.get("text", ""))))
+	StoryRunner.register_handler("caption", show_caption)
 	GameState.collected.connect(_on_collected)
 	Controls.mode_changed.connect(_on_controls_changed)
 
@@ -221,11 +233,11 @@ func _note_once(text: String) -> void:
 	var h := top + n_lines * line_h + 20.0
 	# keterangan tempat kecil di pojok kanan atas (seperti tanggal di buku harian)
 	var place := _place_text()
-	_note_header.text = place
+	_note_header.text = "catatan Adwa" + ("  ·  " + place if place != "" else "")
 	_note_header.add_theme_font_size_override("font_size", UiFonts.size(11))
 	_note_header.position = Vector2(left, 5)
 	_note_header.size = Vector2(width - left - 14.0, 16)
-	_note_header.visible = place != ""
+	_note_header.visible = true
 	_note_page.setup(Vector2(width, h), {"seed": _note_count + text.length(), "line_spacing": line_h,
 			"line_top": top + line_h - 4.0, "margin": left - 10.0, "tapes": 1 + (_note_count % 2),
 			"doodle": DOODLES_NOTE[_note_count % DOODLES_NOTE.size()], "torn": true})
@@ -273,9 +285,16 @@ func _place_text() -> String:
 
 ## Tampilkan tujuan pemain sekarang: kertas kecil bertuliskan tangan dengan kotak centang.
 ## "hint" = baris kecil di bawahnya yang menjelaskan caranya (mis. "Dorong papan kayu ke genangan").
-func set_objective(text: String, animate: bool = true, hint: String = "") -> void:
+func set_objective(text: String, animate: bool = true, hint: String = "", folded: bool = false) -> void:
+	if text != _goal_text or hint != GameState.objective_hint:
+		_stuck_t = 0.0          # tugas atau tahap baru
+		_goal_stay = false
 	GameState.objective = text
 	GameState.objective_hint = hint
+	_goal_folded = folded
+	_goal_t = 0.0
+	if folded:
+		hint = ""
 	if _goal_page:
 		_goal_page.queue_free()
 		_goal_page = null
@@ -323,13 +342,51 @@ func set_objective(text: String, animate: bool = true, hint: String = "") -> voi
 	_goal_page.content.add_child(_goal_box)
 	add_child(_goal_page)
 	_goal_page.rotation_degrees = 1.2
-	_goal_page.position = Vector2(14, 50)
+	# layar yang isinya penting di kiri atas (mis. baris kode) meminta tujuan di kanan atas
+	var right := _objective_on_right()
+	var gx := (_vw() - w - 18.0) if right else 14.0
+	_goal_page.position = Vector2(gx, 44.0 if right else 50.0)
 	if animate:
 		_goal_page.modulate.a = 0.0
 		AudioManager.pencil()
 		var tw2 := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tw2.tween_property(_goal_page, "position:x", 14.0, 0.5).from(-80.0)
+		tw2.tween_property(_goal_page, "position:x", gx, 0.5).from(gx + (80.0 if right else -80.0))
 		tw2.tween_property(_goal_page, "modulate:a", 1.0, 0.35)
+
+
+func _objective_on_right() -> bool:
+	var cur := get_tree().current_scene
+	return cur != null and str(cur.get("objective_side")) == "right"
+
+
+## Lipat / buka petunjuk tujuan: dilipat setelah GOAL_FOLD_AFTER detik selama pemain bergerak; dibuka lagi
+## (dan dibiarkan terbuka) bila tugasnya tidak maju selama GOAL_STUCK detik.
+func _update_goal_fold(delta: float) -> void:
+	if _goal_page == null or GameState.objective == "" or GameState.objective_hint == "":
+		return
+	_goal_t += delta
+	_stuck_t += delta
+	if _goal_folded:
+		if _stuck_t > GOAL_STUCK:
+			_goal_stay = true
+			set_objective(_goal_text, false, GameState.objective_hint)
+			if _goal_page:
+				var tw := create_tween().set_trans(Tween.TRANS_SINE)
+				tw.tween_property(_goal_page, "rotation_degrees", 2.6, 0.15)
+				tw.tween_property(_goal_page, "rotation_degrees", 1.2, 0.2)
+				AudioManager.pencil()
+		return
+	if _goal_stay or _goal_t <= GOAL_FOLD_AFTER:
+		return
+	var k := get_tree().get_first_node_in_group("player")
+	var moving := Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right") 			or Input.is_action_pressed("action") or (k is CharacterBody2D and (k as CharacterBody2D).velocity.length() > 8.0)
+	if moving:
+		set_objective(_goal_text, false, GameState.objective_hint, true)
+
+
+## Ada kemajuan pada tugas (dipanggil HintGlow.progress): hitungan "macet" diulang.
+func task_progress() -> void:
+	_stuck_t = 0.0
 
 
 ## Pemain berganti keyboard ↔ layar sentuh: tulis ulang petunjuk dengan nama tombol yang sesuai.
@@ -418,12 +475,20 @@ func show_bridge(beat: Dictionary) -> void:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(bg)
 	var text := str(beat.get("text", ""))
+	var sub := str(beat.get("sub", ""))
 	var fs := UiFonts.size(24)
 	var tw := UiFonts.HAND.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	# kalimat konteks (opsional): apa yang terjadi di antara dua adegan
+	var sub_fs := UiFonts.size(12)
+	var page_w := minf(tw + 80.0, 560.0)
+	var sub_h := 0.0
+	if sub != "":
+		page_w = 500.0
+		sub_h = _cute.get_multiline_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, page_w - 70.0, sub_fs, -1, 				TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND).y + 14.0
 	var page := JournalPage.new()
-	page.setup(Vector2(minf(tw + 80.0, 560.0), 90.0), {"seed": text.length(), "lines": true, "line_top": 58.0,
+	page.setup(Vector2(page_w, 90.0 + sub_h), {"seed": text.length(), "lines": sub == "", "line_top": 58.0,
 			"line_spacing": 26.0, "margin": 26.0, "tapes": 2, "doodle": "sparkle", "torn": true})
-	page.position = Vector2((_vw() - page.paper_size.x) / 2.0, 135.0)
+	page.position = Vector2((_vw() - page.paper_size.x) / 2.0, 135.0 - sub_h / 2.0)
 	page.rotation_degrees = -1.0
 	root.add_child(page)
 	var l := Label.new()
@@ -433,15 +498,32 @@ func show_bridge(beat: Dictionary) -> void:
 	l.position = Vector2(40, 28)
 	l.size = Vector2(page.paper_size.x - 60.0, 40)
 	page.content.add_child(l)
+	var sl: Label
+	if sub != "":
+		sl = Label.new()
+		sl.text = sub
+		sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		sl.add_theme_font_override("font", _cute)
+		sl.add_theme_font_size_override("font_size", sub_fs)
+		sl.add_theme_color_override("font_color", Color("#5B4A78"))
+		sl.add_theme_constant_override("line_spacing", 1)
+		sl.position = Vector2(40, 70)
+		sl.size = Vector2(page_w - 70.0, sub_h)
+		sl.modulate.a = 0.0
+		page.content.add_child(sl)
 	root.modulate.a = 0.0
 	var tw2 := create_tween()
 	tw2.tween_property(root, "modulate:a", 1.0, 0.6)
 	await tw2.finished
 	AudioManager.page_flip()
 	await _typewrite(l, text, true)
+	var hold := float(beat.get("hold", 2.2))
+	if sl:
+		create_tween().tween_property(sl, "modulate:a", 1.0, 0.8)
+		hold = maxf(hold, 2.5 + sub.length() * 0.045)   # waktu cukup untuk membaca
 	var t := 0.0
 	_advance_pressed = false
-	while t < float(beat.get("hold", 2.2)) and not _consume_advance():
+	while t < hold and not _consume_advance():
 		t += get_process_delta_time()
 		await get_tree().process_frame
 	var out := create_tween()
@@ -502,6 +584,8 @@ func _intro_name(id: String) -> String:
 
 
 func _check_intros() -> void:
+	if is_showing():
+		return   # jangan ada label nama di atas jembatan / catatan / layar teks
 	var cands: Array = []
 	for n in get_tree().get_nodes_in_group("npc"):
 		var sid := str(n.get("speaker_id"))
@@ -571,6 +655,9 @@ func _update_annotations() -> void:
 		var node: Node2D = a["node"]
 		if not is_instance_valid(node):
 			continue
+		var hide := is_showing()
+		(a["label"] as Label).visible = not hide
+		(a["arrow"] as Line2D).visible = not hide
 		var p := node.get_global_transform_with_canvas().origin
 		var tip := p - Vector2(0, float(a["h"]) + 4.0)
 		var sz: Vector2 = a["size"]
@@ -712,6 +799,8 @@ func _bubble_once(speaker: String, text: String) -> void:
 
 
 func _process(delta: float) -> void:
+	_update_goal_fold(delta)
+	_follow_caption(delta)
 	if _bubble.visible:
 		_place_bubble()
 	if not _annotations.is_empty():
@@ -970,3 +1059,62 @@ func _pop_toast() -> void:
 	_toast_tween.chain().tween_interval(2.4)
 	_toast_tween.chain().tween_property(_toast, "modulate:a", 0.0, 0.8)
 	_toast_tween.chain().tween_callback(func(): _toast.visible = false)
+
+
+# ---------------------------------------------------------------- keterangan cerita (narator)
+
+## Keterangan singkat di atas layar: menjelaskan apa yang sedang terjadi tanpa menghentikan permainan.
+## beat: {text, hold?, wait?}. Tidak mengunci input; "wait": true menunggu sampai keterangan selesai.
+## Keterangan narasi selalu diletakkan CAPTION_GAP di bawah kertas tujuan (yang tingginya berubah saat
+## petunjuknya dilipat/dibuka), supaya dua kartu tidak saling mepet.
+const CAPTION_GAP := 16.0
+const CAPTION_MIN_Y := 64.0
+var _caption: Control
+
+
+func _caption_y() -> float:
+	var y := CAPTION_MIN_Y
+	if _goal_page and is_instance_valid(_goal_page) and _goal_page.visible:
+		y = maxf(y, _goal_page.position.y + _goal_page.size.y + CAPTION_GAP)
+	return y
+
+
+func _follow_caption(delta: float) -> void:
+	if _caption == null or not is_instance_valid(_caption):
+		_caption = null
+		return
+	_caption.position.y = move_toward(_caption.position.y, _caption_y(), delta * 160.0)
+
+
+func show_caption(beat: Dictionary) -> void:
+	var text := str(beat.get("text", ""))
+	if text == "":
+		return
+	var fs := UiFonts.size(11)
+	var w := minf(400.0, _cute.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 40.0)
+	var th := _cute.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w - 32.0, fs, -1, 			TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND).y
+	var page := JournalPage.new()
+	page.setup(Vector2(w, th + 18.0), {"seed": text.length() * 3, "lines": false, "margin": 0.0, "tapes": 0, "torn": false})
+	page.position = Vector2((_vw() - w) / 2.0, _caption_y())   # di bawah kertas tujuan, dengan jarak lega
+	_caption = page
+	page.rotation_degrees = 0.0
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(page)
+	var l := Label.new()
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_override("font", _cute)
+	l.add_theme_font_size_override("font_size", fs)
+	l.add_theme_color_override("font_color", Color("#5B4A78"))
+	l.position = Vector2(16, 8)
+	l.size = Vector2(w - 32.0, th)
+	page.content.add_child(l)
+	page.modulate.a = 0.0
+	var hold := float(beat.get("hold", 3.0 + text.length() * 0.05))
+	var tw := create_tween()
+	tw.tween_property(page, "modulate:a", 1.0, 0.6)
+	tw.tween_interval(hold)
+	tw.tween_property(page, "modulate:a", 0.0, 0.8)
+	tw.tween_callback(page.queue_free)
+	if beat.get("wait", false):
+		await tw.finished

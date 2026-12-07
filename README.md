@@ -153,3 +153,43 @@ Partikel memakai `CPUParticles2D`, bukan GPU, supaya aman di ekspor web dan rend
 - `scenes/shared/ControlsGuide.gd`: gelembung kuning (font Nunito tebal, wajah Kuning kecil) muncul saat Kuning pertama bisa digerakkan di Pembuka. HP: menunjuk tombol ◀ ▶ dan lompat; PC: kartu di kanan atas. Isi: jalan, lompat, 2× = lompat dua kali, tahan = lebih tinggi. Hilang setelah ±4 lompatan (min. 5 dtk), maks. 30 dtk, atau ketuk "Oke!".
 - Tombol sentuh bawaan diperbesar (`R_MOVE` 32, `R_JUMP` 38) dan ◀ ▶ diberi celah `MOVE_GAP` 22.
 - Uji singkat: `-s scenes/test/test_guide.gd [-- --mobile]`.
+
+## Dash + sinar petunjuk lebih jelas
+- Dash: tekan/ketuk arah yang sama 2× dalam 0,3 dtk (← → atau ◀ ▶) → Kuning melesat ±0,17 dtk (2,7× kecepatan jalan), sekali di udara, jeda 0,45 dtk. Efek: badan memanjang seperti mochi, mata ^^, bayangan kuning tertinggal, dua hati merah muda, bunyi "wus". Mati bersama lompat dua kali di Laptop/Phone. Tercantum di `ControlsGuide`.
+- `HintGlow`: bila tujuan/petunjuk yang tampil menyebut "bersinar/bercahaya/cahaya/berkilau", kilau langsung muncul (tanpa jeda 10 dtk), lebih terang, plus kilau naik dan bintang mungil (`marker`).
+- Uji singkat: `-s scenes/test/test_dash.gd`.
+
+## Lapisan cerita penghubung (narasi baru, bukan kutipan novel)
+- Disetujui penulis 2026-12-07: boleh menulis kalimat penghubung baru agar alur jelas bagi pemain baru. Kutipan novel tetap tidak diubah.
+- `bridge` kini punya `"sub"`: kalimat konteks di bawah judul waktu/tempat (StoryUI.show_bridge).
+- Tipe beat baru `caption`: keterangan narator singkat di bawah kertas tujuan, tidak mengunci permainan (StoryUI.show_caption).
+- Tiap kenangan dibuka dengan jembatan pengantar (`*.0i`/`*.1i`), Pembuka punya dua layar perkenalan (Adwa, buku catatan) dan keterangan lahirnya Kuning.
+- Catatan menampilkan "catatan Adwa · tempat" supaya jelas siapa yang menulis.
+- Menu buku punya tab **Kisah** (bawaan saat dibuka): ringkasan per kenangan dari `data/recap.json`.
+- Notifikasi lama "Kuning kini bisa melompat dua kali" dihapus.
+- Uji singkat: `-s scenes/test/test_story_layer.gd -- --mobile`.
+
+## Tempo & kerapian (revisi 2026-12-08)
+- `Figure`/`Npc.walk_to`: kecepatan dikali `STORY_PACE` 1,4 (semula 1,0 terlalu lambat, 1,8 terasa terburu-buru); WalkHome 30→16 px/dtk.
+- Kertas tujuan: petunjuk dilipat setelah 9 dtk bergerak, muncul lagi bila pemain diam 5 dtk. Scene bisa meminta `objective_side = "right"` (Editor) supaya baris kode tidak tertutup.
+- Teks narasi (sub jembatan, keterangan, tab Kisah) memakai Nunito tebal (`ControlsGuide.cute_font`); keterangan tanpa selotip/garis.
+- Label nama tokoh disembunyikan saat jembatan/catatan/layar teks tampil.
+- Android: mode layar penuh dipasang ulang setiap pindah adegan (status bar sempat muncul lagi).
+
+## Tombol sentuh tidak macet lagi + lebih besar (2026-12-08)
+- Penyebab "jalan sendiri": sentuhan yang tercatat Kuning saat tombol layar sedang tersembunyi tidak pernah dilepas setelah tombol muncul. Kini Kuning mengabaikan sentuhan bebas saat tombol layar aktif dan membuang arah lama.
+- `Controls.gd`: lepasan jari selalu diproses (walau tombol sedang disembunyikan), semua tombol dilepas saat aplikasi kehilangan fokus/dijeda, dan penjaga (`_watchdog`) melepas aksi yang masih tertekan tanpa jari/tombol fisik.
+- Ukuran bawaan: gerak `R_MOVE` 36, lompat `R_JUMP` 42; jarak tepi ◀ ▶ `MOVE_GAP` 30.
+- Uji: `scenes/test/test_stuck.gd -- --mobile` (+ `test_controls.gd`).
+
+## Petunjuk tugas muncul lagi saat tugas macet (2026-12-08)
+- Kertas tujuan tetap melipat petunjuknya setelah 9 detik pemain bergerak (layar tidak ramai).
+- Dulu petunjuk baru terbuka bila pemain DIAM 5 detik, sehingga pemain yang sibuk mencoba (mis. menyundul papan arah TB2) tidak pernah melihatnya. Kini petunjuk terbuka bila tugas/tahapnya tidak maju selama `GOAL_STUCK` = 12 detik, walau pemain terus bergerak, lalu tetap terbuka sampai tahap berikutnya.
+- Kemajuan dihitung dari `HintGlow.progress()` (→ `StoryUI.task_progress()`); tahap baru (`task_hint`) langsung menampilkan petunjuknya dan mengulang hitungan.
+- Semua tujuan di `data/story/*.json` punya `hint`.
+- Uji: `scenes/test/test_hint_visible.gd` (mode keyboard).
+
+## Kartu tidak mepet (2026-12-08)
+- `CodeStage.gd`: `objective_side = "right"` → kertas tujuan di kanan atas, tidak menutupi baris 1 kode.
+- `StoryUI.show_caption`: keterangan narasi diletakkan `CAPTION_GAP` (16) di bawah tepi bawah kertas tujuan dan mengikuti tingginya saat petunjuk dilipat/dibuka (`_follow_caption`).
+- Uji: `scenes/test/test_cards.gd -- --mobile` (kelas) dan `-- --mobile --kode` (CodeStage).

@@ -41,6 +41,8 @@ const C_TXT := Color("#F7EEDC")
 @onready var slot_zone: Area2D = $World/Slot/Zone
 @onready var hint: HintGlow = $World/Semicolon/Hint
 
+## Baris kode ada di kiri atas: kertas tujuan pindah ke kanan atas supaya tidak menutupi baris 1.
+var objective_side := "right"
 var _status: Label
 var _line_nodes: Array[Node2D] = []
 var _line_end: Array[float] = []

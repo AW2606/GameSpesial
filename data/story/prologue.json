@@ -1,0 +1,45 @@
+{
+	"id": "prologue",
+	"title": "Setetes Tinta",
+	"_sumber": "GDD 9.0",
+	"beats": [
+		{
+			"id": "0.1",
+			"type": "screen",
+			"style": "hand",
+			"size": 30,
+			"text": "Untuk dimainkan pelan-pelan.",
+			"ambience": "rain_then_silence",
+			"pause_after": 2.0,
+			"scene": "Prologue"
+		},
+		{
+			"id": "0.2",
+			"type": "event",
+			"scene": "Prologue",
+			"do": "show_desk"
+		},
+		{
+			"id": "0.3",
+			"type": "note",
+			"text": "Hari pertama. Gerbangnya lebih kecil dari di foto, tapi aku tetap masuk.",
+			"pause_after": 2.0
+		},
+		{
+			"id": "0.4",
+			"type": "event",
+			"do": "ink_drop_birth"
+		},
+		{
+			"id": "0.5",
+			"type": "event",
+			"do": "enter_page"
+		},
+		{
+			"id": "0.6",
+			"type": "scene_change",
+			"path": "res://scenes/menu/MainMenu.tscn",
+			"duration": 1.8
+		}
+	]
+}

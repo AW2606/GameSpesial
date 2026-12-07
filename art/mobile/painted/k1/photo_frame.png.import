@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c0bt4io18yp7n"
+path="res://.godot/imported/photo_frame.png-07c6e9cdb2a288499e87215882251e1d.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/k1/photo_frame.png"
+dest_files=["res://.godot/imported/photo_frame.png-07c6e9cdb2a288499e87215882251e1d.image"]
+
+[params]
+

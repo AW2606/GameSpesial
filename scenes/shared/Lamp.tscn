@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/shared/YellowableNode.gd" id="1_y"]
+[ext_resource type="Texture2D" path="res://art/sprites/lamp_post.png" id="2_post"]
+[ext_resource type="Texture2D" path="res://art/sprites/lamp_glass.png" id="3_glass"]
+[ext_resource type="Texture2D" path="res://art/fx/glow.png" id="4_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Grad_l"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_l"]
+gradient = SubResource("Grad_l")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Lamp" type="Node2D"]
+script = ExtResource("1_y")
+threshold = 0.4
+cold_color = Color(0.55, 0.57, 0.72, 1)
+target_path = NodePath("Glass")
+light_path = NodePath("Light")
+light_energy_cold = 0.0
+light_energy_warm = 0.85
+
+[node name="Post" type="Sprite2D" parent="."]
+texture = ExtResource("2_post")
+offset = Vector2(0, -32)
+
+[node name="Glass" type="Sprite2D" parent="."]
+position = Vector2(0, -57)
+texture = ExtResource("3_glass")
+
+[node name="Halo" type="Sprite2D" parent="Glass"]
+texture_filter = 2
+material = SubResource("Mat_add")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_glow")
+self_modulate = Color(1, 1, 1, 0.35)
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -55)
+color = Color(1, 0.86, 0.5, 1)
+energy = 0.0
+texture = SubResource("Tex_l")
+texture_scale = 1.4

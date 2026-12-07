@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/memory_4/Laptop.gd" id="1_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/Kuning.tscn" id="2_r"]
+[ext_resource type="Script" path="res://scenes/shared/CameraRig.gd" id="3_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="4_r"]
+[ext_resource type="Script" path="res://scenes/shared/StoryUI.gd" id="5_r"]
+[ext_resource type="Script" path="res://scenes/shared/LaptopHud.gd" id="6_r"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="7_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(400, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(20, 900)
+
+[node name="Laptop" type="Node2D"]
+script = ExtResource("1_r")
+memory_id = "memory_4"
+room = Rect2(0, 0, 640, 360)
+music_key = "k4"
+music_paths = PackedStringArray("res://audio/music/k4_piano.ogg", "res://audio/music/k4_melody.ogg", "res://audio/music/k4_pad.ogg")
+music_layers = 1
+ambience = {"typing": ["res://audio/ambience/typing.ogg", -14.0]}
+
+[node name="Bezel" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.08, 0.09, 0.19, 1.0)
+
+[node name="Page" type="ColorRect" parent="."]
+offset_left = 140.0
+offset_top = 26.0
+offset_right = 500.0
+offset_bottom = 318.0
+color = Color(0.95, 0.93, 0.89, 1.0)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Lines" type="Node2D" parent="World"]
+
+[node name="Cursor" type="ColorRect" parent="World"]
+offset_right = 2.0
+offset_bottom = 7.0
+color = Color(0.17, 0.15, 0.27, 1.0)
+
+[node name="Bottom" type="StaticBody2D" parent="World"]
+position = Vector2(320, 318)
+
+[node name="Shape" type="CollisionShape2D" parent="World/Bottom"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="PageSpot" type="Node2D" parent="World"]
+position = Vector2(420, 304)
+
+[node name="Kuning" parent="World" instance=ExtResource("2_r")]
+allow_double_jump = false
+position = Vector2(320, 310)
+surface = "tile"
+[node name="WallL" type="StaticBody2D" parent="World"]
+position = Vector2(130, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallL"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="WallR" type="StaticBody2D" parent="World"]
+position = Vector2(510, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallR"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("3_r")
+position = Vector2(320, 180)
+target_path = NodePath("../World/Kuning")
+
+[node name="WorldGrade" parent="." instance=ExtResource("4_r")]
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("5_r")
+
+[node name="LaptopHud" type="CanvasLayer" parent="."]
+script = ExtResource("6_r")
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("7_r")

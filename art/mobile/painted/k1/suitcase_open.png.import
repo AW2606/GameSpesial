@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://27fmoyjvkg3y"
+path="res://.godot/imported/suitcase_open.png-911d36d6cf88c3e0c968569695bd09b9.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/k1/suitcase_open.png"
+dest_files=["res://.godot/imported/suitcase_open.png-911d36d6cf88c3e0c968569695bd09b9.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b7fubjv0dvupg"
+path="res://.godot/imported/lamp_glass.png-c05cc68668246892609c9786fe664066.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/lamp_glass.png"
+dest_files=["res://.godot/imported/lamp_glass.png-c05cc68668246892609c9786fe664066.image"]
+
+[params]
+

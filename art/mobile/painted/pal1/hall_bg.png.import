@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://3svgei2oekro"
+path="res://.godot/imported/hall_bg.png-0bd6faffccb9434068afea43ffc0462c.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/pal1/hall_bg.png"
+dest_files=["res://.godot/imported/hall_bg.png-0bd6faffccb9434068afea43ffc0462c.image"]
+
+[params]
+

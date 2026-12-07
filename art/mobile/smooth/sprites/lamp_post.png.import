@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://m128nhvvfig5"
+path="res://.godot/imported/lamp_post.png-2e28d93bdd134d81d8b634775017ca20.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/lamp_post.png"
+dest_files=["res://.godot/imported/lamp_post.png-2e28d93bdd134d81d8b634775017ca20.image"]
+
+[params]
+

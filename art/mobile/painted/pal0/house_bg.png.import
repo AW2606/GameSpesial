@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://vnsx3xcy3yst"
+path="res://.godot/imported/house_bg.png-3e0092de2510bfb359a4b56e0cd23cf1.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/pal0/house_bg.png"
+dest_files=["res://.godot/imported/house_bg.png-3e0092de2510bfb359a4b56e0cd23cf1.image"]
+
+[params]
+

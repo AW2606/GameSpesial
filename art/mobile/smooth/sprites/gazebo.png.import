@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://lpo7jd7gnet4"
+path="res://.godot/imported/gazebo.png-16c0220172d13d04a9bb2aeea332f2c6.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/gazebo.png"
+dest_files=["res://.godot/imported/gazebo.png-16c0220172d13d04a9bb2aeea332f2c6.image"]
+
+[params]
+

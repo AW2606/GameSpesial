@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c5a1mgg30qavp"
+path="res://.godot/imported/sticky_notes.png-cdbb38758f48be76d4fe46651b4ced4c.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/sticky_notes.png"
+dest_files=["res://.godot/imported/sticky_notes.png-cdbb38758f48be76d4fe46651b4ced4c.image"]
+
+[params]
+

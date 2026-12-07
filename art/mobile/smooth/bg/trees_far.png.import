@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://ckb23owpjm7mo"
+path="res://.godot/imported/trees_far.png-9a24aab0cb9ed44762ab322deac2c306.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/bg/trees_far.png"
+dest_files=["res://.godot/imported/trees_far.png-9a24aab0cb9ed44762ab322deac2c306.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c1j7ifij4wceh"
+path="res://.godot/imported/sky.png-d49165a7476de0cd2081c74ae528d60d.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/k1/sky.png"
+dest_files=["res://.godot/imported/sky.png-d49165a7476de0cd2081c74ae528d60d.image"]
+
+[params]
+

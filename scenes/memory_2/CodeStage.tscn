@@ -1,0 +1,145 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/memory_2/CodeStage.gd" id="1_c"]
+[ext_resource type="PackedScene" path="res://scenes/shared/Kuning.tscn" id="2_k"]
+[ext_resource type="Texture2D" path="res://art/sprites/semicolon.png" id="3_semi"]
+[ext_resource type="Texture2D" path="res://art/sprites/code_slot.png" id="4_slot"]
+[ext_resource type="Script" path="res://scenes/shared/HintGlow.gd" id="5_hint"]
+[ext_resource type="Script" path="res://scenes/shared/CameraRig.gd" id="6_cam"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="7_grade"]
+[ext_resource type="Script" path="res://scenes/shared/StoryUI.gd" id="8_ui"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="9_menu"]
+
+[sub_resource type="CircleShape2D" id="Shape_semi"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="Shape_slot"]
+radius = 10.0
+
+[sub_resource type="RectangleShape2D" id="Shape_floor"]
+size = Vector2(700, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(20, 900)
+
+[node name="CodeStage" type="Node2D"]
+script = ExtResource("1_c")
+memory_id = "memory_2"
+music_key = "k2"
+music_paths = PackedStringArray("res://audio/music/k2_piano.ogg", "res://audio/music/k2_melody.ogg", "res://audio/music/k2_pad.ogg")
+music_layers = 2
+
+[node name="Editor" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.19, 1)
+
+[node name="Gutter" type="ColorRect" parent="."]
+offset_top = 18.0
+offset_right = 46.0
+offset_bottom = 340.0
+mouse_filter = 2
+color = Color(0.115, 0.125, 0.25, 1)
+
+[node name="TopBar" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.31, 1)
+
+[node name="Dot1" type="ColorRect" parent="TopBar"]
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 12.0
+offset_bottom = 11.0
+mouse_filter = 2
+color = Color(0.66, 0.43, 0.53, 1)
+
+[node name="Dot2" type="ColorRect" parent="TopBar"]
+offset_left = 16.0
+offset_top = 7.0
+offset_right = 20.0
+offset_bottom = 11.0
+mouse_filter = 2
+color = Color(0.96, 0.83, 0.57, 1)
+
+[node name="Dot3" type="ColorRect" parent="TopBar"]
+offset_left = 24.0
+offset_top = 7.0
+offset_right = 28.0
+offset_bottom = 11.0
+mouse_filter = 2
+color = Color(0.5, 0.83, 0.54, 1)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Lines" type="Node2D" parent="World"]
+
+[node name="StatusBar" type="StaticBody2D" parent="World"]
+position = Vector2(320, 352)
+
+[node name="Rect" type="ColorRect" parent="World/StatusBar"]
+offset_left = -350.0
+offset_top = -12.0
+offset_right = 350.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.16, 0.16, 0.31, 1)
+
+[node name="Shape" type="CollisionShape2D" parent="World/StatusBar"]
+shape = SubResource("Shape_floor")
+
+[node name="Slot" type="Sprite2D" parent="World"]
+visible = false
+texture = ExtResource("4_slot")
+
+[node name="Zone" type="Area2D" parent="World/Slot"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="World/Slot/Zone"]
+shape = SubResource("Shape_slot")
+
+[node name="Semicolon" type="Sprite2D" parent="World"]
+z_index = 3
+texture = ExtResource("3_semi")
+hframes = 3
+
+[node name="Catch" type="Area2D" parent="World/Semicolon"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="World/Semicolon/Catch"]
+shape = SubResource("Shape_semi")
+
+[node name="Hint" type="Node2D" parent="World/Semicolon"]
+script = ExtResource("5_hint")
+radius = 0.5
+
+[node name="Kuning" parent="World" instance=ExtResource("2_k")]
+position = Vector2(90, 338)
+surface = "tile"
+[node name="WallL" type="StaticBody2D" parent="World"]
+position = Vector2(36, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallL"]
+shape = SubResource("Shape_wall")
+
+[node name="WallR" type="StaticBody2D" parent="World"]
+position = Vector2(650, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallR"]
+shape = SubResource("Shape_wall")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("6_cam")
+
+[node name="WorldGrade" parent="." instance=ExtResource("7_grade")]
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("8_ui")
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("9_menu")

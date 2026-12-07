@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dur57bpkqnfed"
+path="res://.godot/imported/lock_screen.png-0785734d09d0cacfa580f6ad7d430239.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/lock_screen.png"
+dest_files=["res://.godot/imported/lock_screen.png-0785734d09d0cacfa580f6ad7d430239.image"]
+
+[params]
+

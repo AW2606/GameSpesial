@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://biyl4qu58mf7w"
+path="res://.godot/imported/box_front.png-2b4d73e94e17d25774b3b7e07755bb24.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/box_front.png"
+dest_files=["res://.godot/imported/box_front.png-2b4d73e94e17d25774b3b7e07755bb24.image"]
+
+[params]
+

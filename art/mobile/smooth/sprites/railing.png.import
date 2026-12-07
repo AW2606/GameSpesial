@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c0xsn6d4tvavs"
+path="res://.godot/imported/railing.png-81cc7d90a95977dfd930a526da1db863.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/railing.png"
+dest_files=["res://.godot/imported/railing.png-81cc7d90a95977dfd930a526da1db863.image"]
+
+[params]
+

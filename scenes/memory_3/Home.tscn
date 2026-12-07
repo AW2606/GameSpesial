@@ -1,0 +1,164 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/memory_3/Home.gd" id="1_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/ParallaxSky.tscn" id="2_r"]
+[ext_resource type="Texture2D" path="res://art/bg/clouds.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://art/bg/far_city.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://art/bg/trees_far.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://art/bg/house_bg.png" id="6_r"]
+[ext_resource type="Script" path="res://scenes/shared/TerrainPolygon.gd" id="7_r"]
+[ext_resource type="Script" path="res://scenes/shared/Figure.gd" id="8_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/Kuning.tscn" id="9_r"]
+[ext_resource type="Texture2D" path="res://art/bg/grass_front.png" id="10_r"]
+[ext_resource type="Script" path="res://scenes/shared/CameraRig.gd" id="11_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="12_r"]
+[ext_resource type="Script" path="res://scenes/shared/StoryUI.gd" id="13_r"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="14_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(20, 900)
+
+[node name="Home" type="Node2D"]
+script = ExtResource("1_r")
+memory_id = "memory_3"
+room = Rect2(0, 0, 640, 360)
+music_key = "k3"
+music_paths = PackedStringArray("res://audio/music/k3_piano.ogg", "res://audio/music/k3_pad.ogg")
+music_layers = 2
+ambience = {"birds": ["res://audio/ambience/birds.ogg", -16.0]}
+
+[node name="ParallaxSky" parent="." instance=ExtResource("2_r")]
+palette = 0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(1.0, 0.94, 0.9, 1.0)
+
+[node name="Clouds" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.05, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+autoscroll = Vector2(2, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+modulate = Color(1.53, 1.53, 1.62, 0.55)
+position = Vector2(0, 18)
+texture = ExtResource("3_r")
+centered = false
+
+[node name="FarCity" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.15, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="FarCity"]
+modulate = Color(1.8, 1.8, 1.935, 1)
+position = Vector2(0, 94)
+texture = ExtResource("4_r")
+centered = false
+
+[node name="TreesFar" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="TreesFar"]
+modulate = Color(1.62, 1.71, 1.845, 1)
+position = Vector2(0, 134)
+texture = ExtResource("5_r")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="House" type="Sprite2D" parent="World"]
+position = Vector2(0, 0)
+texture = ExtResource("6_r")
+centered = false
+
+[node name="Ground" type="StaticBody2D" parent="World"]
+script = ExtResource("7_r")
+surface = PackedVector2Array(-20, 300, 660, 300)
+bottom = 380.0
+top_color = Color(0.22, 0.2, 0.33, 1.0)
+bottom_color = Color(0.07, 0.08, 0.16, 1.0)
+path_colors = PackedColorArray(0.88, 0.72, 0.66, 1.0, 0.55, 0.44, 0.52, 1.0, 0.23, 0.21, 0.34, 1.0)
+path_surface = "asphalt"
+
+[node name="Ibu" type="Node2D" parent="World"]
+script = ExtResource("8_r")
+kind = "ibu"
+height = 42.0
+body_color = Color(0.17, 0.14, 0.25, 1)
+rim_color = Color(1, 0.73, 0.54, 1)
+rim_strength = 1.0
+walk_speed = 34.0
+position = Vector2(396, 300)
+speaker_id = "ibu"
+start_animation = "idle"
+facing = -1
+
+[node name="Adik" type="Node2D" parent="World"]
+script = ExtResource("8_r")
+kind = "adik"
+height = 32.0
+body_color = Color(0.17, 0.14, 0.25, 1)
+rim_color = Color(1, 0.73, 0.54, 1)
+rim_strength = 1.0
+walk_speed = 34.0
+position = Vector2(408, 300)
+speaker_id = "adik"
+start_animation = "idle"
+facing = -1
+visible = false
+
+[node name="Adwa" type="Node2D" parent="World"]
+script = ExtResource("8_r")
+kind = "adwa"
+height = 44.0
+body_color = Color(0.17, 0.14, 0.25, 1)
+rim_color = Color(1, 0.73, 0.54, 1)
+rim_strength = 1.0
+position = Vector2(60, 300)
+speaker_id = "adwa"
+start_animation = "idle"
+facing = 1
+walk_speed = 26.0
+
+[node name="Kuning" parent="World" instance=ExtResource("9_r")]
+position = Vector2(30, 298)
+surface = "asphalt"
+size_scale = 1.25
+[node name="WallL" type="StaticBody2D" parent="World"]
+position = Vector2(-10, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallL"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="WallR" type="StaticBody2D" parent="World"]
+position = Vector2(650, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallR"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="FrontGrass" type="Parallax2D" parent="."]
+scroll_scale = Vector2(1.3, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 4
+
+[node name="Sprite" type="Sprite2D" parent="FrontGrass"]
+modulate = Color(1, 1, 1, 0.9)
+position = Vector2(0, 318)
+texture = ExtResource("10_r")
+centered = false
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("11_r")
+position = Vector2(320, 180)
+target_path = NodePath("../World/Kuning")
+
+[node name="WorldGrade" parent="." instance=ExtResource("12_r")]
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("13_r")
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("14_r")

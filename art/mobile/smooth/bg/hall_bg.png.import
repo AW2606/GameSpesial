@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cj17rmgkjay6x"
+path="res://.godot/imported/hall_bg.png-a43f38a335721ca1f7f53b04570e0c52.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/bg/hall_bg.png"
+dest_files=["res://.godot/imported/hall_bg.png-a43f38a335721ca1f7f53b04570e0c52.image"]
+
+[params]
+

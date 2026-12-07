@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dkgxki06lxfi"
+path="res://.godot/imported/chair.png-0fd0243c09974b567e746e585a98365f.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/chair.png"
+dest_files=["res://.godot/imported/chair.png-0fd0243c09974b567e746e585a98365f.image"]
+
+[params]
+

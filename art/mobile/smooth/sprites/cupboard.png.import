@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cw7xi2p87j40v"
+path="res://.godot/imported/cupboard.png-28907b0a7afe5ff55b85067597a8bca8.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/cupboard.png"
+dest_files=["res://.godot/imported/cupboard.png-28907b0a7afe5ff55b85067597a8bca8.image"]
+
+[params]
+

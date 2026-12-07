@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="FeelConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://config/feel_config.gd" id="1_feel"]
+
+[resource]
+script = ExtResource("1_feel")
+move_speed = 70.0
+acceleration = 520.0
+deceleration = 700.0
+air_control = 0.8
+jump_velocity = -170.0
+gravity = 520.0
+fall_gravity_mult = 1.15
+jump_cut_mult = 0.55
+max_fall_speed = 260.0
+input_buffer_time = 0.12
+coyote_time = 0.1
+squash_on_land = Vector2(1.25, 0.78)
+squash_return_time = 0.12
+stretch_on_jump = Vector2(0.85, 1.18)
+stretch_return_time = 0.18
+bob_amplitude = 1.0
+bob_freq_per_speed = 0.06
+breath_scale = 0.03
+breath_period = 2.4
+idle_look_after = 6.0
+idle_sit_after = 15.0
+trail_lifetime = 0.6
+camera_smoothing = 4.0
+camera_lookahead = 18.0
+camera_lookahead_speed = 2.5
+focus_zoom = 1.15
+focus_time = 1.2

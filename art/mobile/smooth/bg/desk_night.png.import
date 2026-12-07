@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://byfrv5dy7mfv5"
+path="res://.godot/imported/desk_night.png-d1b0926c25ad3d592d2d3da154b7f9e2.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/bg/desk_night.png"
+dest_files=["res://.godot/imported/desk_night.png-d1b0926c25ad3d592d2d3da154b7f9e2.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://d3c8hr1meay5u"
+path="res://.godot/imported/pen.png-f69a0b0821873a19e64b1b307dd4afc9.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/pen.png"
+dest_files=["res://.godot/imported/pen.png-f69a0b0821873a19e64b1b307dd4afc9.image"]
+
+[params]
+

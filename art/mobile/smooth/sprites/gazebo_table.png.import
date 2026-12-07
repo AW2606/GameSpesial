@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b4eqpwmgj3t5t"
+path="res://.godot/imported/gazebo_table.png-d065540300f949ca5824c477527508c9.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/gazebo_table.png"
+dest_files=["res://.godot/imported/gazebo_table.png-d065540300f949ca5824c477527508c9.image"]
+
+[params]
+

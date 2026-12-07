@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cnfjdjumpg4nr"
+path="res://.godot/imported/lab_table.png-0ec8a7379d28c0a06ab564d3b325cd39.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/lab_table.png"
+dest_files=["res://.godot/imported/lab_table.png-0ec8a7379d28c0a06ab564d3b325cd39.image"]
+
+[params]
+

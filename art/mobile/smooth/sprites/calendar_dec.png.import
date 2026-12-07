@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dyfdfg77y3rty"
+path="res://.godot/imported/calendar_dec.png-f770f5ee3cfc5097bf09e740c9727fad.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/calendar_dec.png"
+dest_files=["res://.godot/imported/calendar_dec.png-f770f5ee3cfc5097bf09e740c9727fad.image"]
+
+[params]
+

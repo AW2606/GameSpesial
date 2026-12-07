@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://n0h28wop60y0"
+path="res://.godot/imported/bed.png-67b024ed23c3592fdbdb48923b8c1449.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/bed.png"
+dest_files=["res://.godot/imported/bed.png-67b024ed23c3592fdbdb48923b8c1449.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://ddvjx8xlht4o6"
+path="res://.godot/imported/suitcase.png-d783e3e58257482e2f9424f2ad9e8b42.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/suitcase.png"
+dest_files=["res://.godot/imported/suitcase.png-d783e3e58257482e2f9424f2ad9e8b42.image"]
+
+[params]
+

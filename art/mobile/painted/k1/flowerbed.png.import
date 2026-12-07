@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://crary6hrs6i4o"
+path="res://.godot/imported/flowerbed.png-e507e4ab63fdf35b4ae6c681aa648c5c.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/k1/flowerbed.png"
+dest_files=["res://.godot/imported/flowerbed.png-e507e4ab63fdf35b4ae6c681aa648c5c.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dd7yfuxc1rxq1"
+path="res://.godot/imported/tote_bag.png-fc871c1b84de2be7b06d92c53e0f73a4.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/tote_bag.png"
+dest_files=["res://.godot/imported/tote_bag.png-fc871c1b84de2be7b06d92c53e0f73a4.image"]
+
+[params]
+

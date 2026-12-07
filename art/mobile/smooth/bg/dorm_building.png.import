@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cwpofslyle23w"
+path="res://.godot/imported/dorm_building.png-a5a6fc87c047171e666c8eac8fe26e49.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/bg/dorm_building.png"
+dest_files=["res://.godot/imported/dorm_building.png-a5a6fc87c047171e666c8eac8fe26e49.image"]
+
+[params]
+

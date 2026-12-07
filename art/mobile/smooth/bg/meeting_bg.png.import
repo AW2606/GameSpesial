@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://d1de2rt481vir"
+path="res://.godot/imported/meeting_bg.png-8071d067dcdfa3690d706a7d3fe76aee.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/bg/meeting_bg.png"
+dest_files=["res://.godot/imported/meeting_bg.png-8071d067dcdfa3690d706a7d3fe76aee.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://brjtfndp30x60"
+path="res://.godot/imported/window_frame.png-d97837987c32fd3a48f77eef6eef79f9.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/window_frame.png"
+dest_files=["res://.godot/imported/window_frame.png-d97837987c32fd3a48f77eef6eef79f9.image"]
+
+[params]
+

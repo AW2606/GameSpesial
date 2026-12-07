@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bnh7dvr6q0xo4"
+path="res://.godot/imported/dorm_building.png-ce9e43c5d9129ab2afab4c8ff2417983.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/pal2/dorm_building.png"
+dest_files=["res://.godot/imported/dorm_building.png-ce9e43c5d9129ab2afab4c8ff2417983.image"]
+
+[params]
+

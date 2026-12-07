@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bs5jva2ahpbg8"
+path="res://.godot/imported/clouds.png-bf56fc0a559e35d2ad0fed8fedc52d50.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/pal3/clouds.png"
+dest_files=["res://.godot/imported/clouds.png-bf56fc0a559e35d2ad0fed8fedc52d50.image"]
+
+[params]
+

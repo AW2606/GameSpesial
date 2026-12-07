@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cmjatgfnwk0tv"
+path="res://.godot/imported/table_small.png-651b4191ba0cebeb5ea7c7b4b29c1284.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/table_small.png"
+dest_files=["res://.godot/imported/table_small.png-651b4191ba0cebeb5ea7c7b4b29c1284.image"]
+
+[params]
+

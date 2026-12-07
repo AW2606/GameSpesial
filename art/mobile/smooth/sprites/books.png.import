@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://pnhnkvcvdt5h"
+path="res://.godot/imported/books.png-16256be45c9dee5c3f8173c6d1e227b2.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/books.png"
+dest_files=["res://.godot/imported/books.png-16256be45c9dee5c3f8173c6d1e227b2.image"]
+
+[params]
+

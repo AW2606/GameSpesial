@@ -1,0 +1,218 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scenes/memory_2/Classroom.gd" id="1_c"]
+[ext_resource type="PackedScene" path="res://scenes/shared/ParallaxSky.tscn" id="2_sky"]
+[ext_resource type="Texture2D" path="res://art/bg/classroom_bg.png" id="3_bg"]
+[ext_resource type="Script" path="res://scenes/shared/TerrainPolygon.gd" id="4_terrain"]
+[ext_resource type="PackedScene" path="res://scenes/shared/Kuning.tscn" id="5_k"]
+[ext_resource type="Script" path="res://scenes/shared/Figure.gd" id="6_npc"]
+[ext_resource type="Texture2D" path="res://art/sprites/desk_row.png" id="7_row"]
+[ext_resource type="Texture2D" path="res://art/sprites/lecturer_table.png" id="8_table"]
+[ext_resource type="Texture2D" path="res://art/sprites/cupboard.png" id="9_cup"]
+[ext_resource type="Texture2D" path="res://art/sprites/laptop_stickers.png" id="10_lap"]
+[ext_resource type="Script" path="res://scenes/shared/Collectible.gd" id="11_col"]
+[ext_resource type="Script" path="res://scenes/shared/TriggerZone.gd" id="12_tz"]
+[ext_resource type="Script" path="res://scenes/shared/HintGlow.gd" id="13_hint"]
+[ext_resource type="Script" path="res://scenes/shared/CameraRig.gd" id="14_cam"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="15_grade"]
+[ext_resource type="Script" path="res://scenes/shared/StoryUI.gd" id="16_ui"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="17_menu"]
+
+[sub_resource type="RectangleShape2D" id="Shape_row"]
+size = Vector2(70, 2)
+
+[sub_resource type="RectangleShape2D" id="Shape_table"]
+size = Vector2(56, 2)
+
+[sub_resource type="RectangleShape2D" id="Shape_cupboard"]
+size = Vector2(30, 42)
+
+[sub_resource type="RectangleShape2D" id="Shape_door"]
+size = Vector2(26, 34)
+
+[sub_resource type="CircleShape2D" id="Shape_col"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(20, 900)
+
+[node name="Classroom" type="Node2D"]
+script = ExtResource("1_c")
+memory_id = "memory_2"
+music_key = "k2"
+music_paths = PackedStringArray("res://audio/music/k2_piano.ogg", "res://audio/music/k2_melody.ogg", "res://audio/music/k2_pad.ogg")
+ambience = {"classroom": ["res://audio/ambience/classroom.ogg", -12.0]}
+
+[node name="ParallaxSky" parent="." instance=ExtResource("2_sky")]
+palette = 1
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.98, 0.97, 1, 1)
+
+[node name="Walls" type="Sprite2D" parent="."]
+texture = ExtResource("3_bg")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+script = ExtResource("4_terrain")
+surface = PackedVector2Array(-20, 300, 330, 300, 330, 288, 410, 288, 410, 276, 490, 276, 490, 264, 570, 264, 570, 252, 660, 252)
+bottom = 380.0
+top_color = Color(0.22, 0.2, 0.36, 1)
+bottom_color = Color(0.09, 0.09, 0.19, 1)
+path_colors = PackedColorArray(0.6, 0.56, 0.72, 1, 0.31, 0.29, 0.49, 1)
+path_surface = "tile"
+
+[node name="Row1" type="StaticBody2D" parent="World"]
+position = Vector2(372, 280)
+
+[node name="Sprite" type="Sprite2D" parent="World/Row1"]
+texture = ExtResource("7_row")
+
+[node name="Top" type="CollisionShape2D" parent="World/Row1"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_row")
+one_way_collision = true
+
+[node name="Row2" type="StaticBody2D" parent="World"]
+position = Vector2(452, 268)
+
+[node name="Sprite" type="Sprite2D" parent="World/Row2"]
+texture = ExtResource("7_row")
+
+[node name="Top" type="CollisionShape2D" parent="World/Row2"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_row")
+one_way_collision = true
+
+[node name="Row3" type="StaticBody2D" parent="World"]
+position = Vector2(532, 256)
+
+[node name="Sprite" type="Sprite2D" parent="World/Row3"]
+texture = ExtResource("7_row")
+
+[node name="Top" type="CollisionShape2D" parent="World/Row3"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_row")
+one_way_collision = true
+
+[node name="Table" type="StaticBody2D" parent="World"]
+position = Vector2(140, 290)
+
+[node name="Sprite" type="Sprite2D" parent="World/Table"]
+texture = ExtResource("8_table")
+
+[node name="Top" type="CollisionShape2D" parent="World/Table"]
+position = Vector2(0, -9)
+shape = SubResource("Shape_table")
+one_way_collision = true
+
+[node name="Cupboard" type="StaticBody2D" parent="World"]
+position = Vector2(82, 279)
+
+[node name="Sprite" type="Sprite2D" parent="World/Cupboard"]
+texture = ExtResource("9_cup")
+
+[node name="Shape" type="CollisionShape2D" parent="World/Cupboard"]
+shape = SubResource("Shape_cupboard")
+
+[node name="Laptop" type="Sprite2D" parent="World"]
+position = Vector2(150, 273)
+texture = ExtResource("10_lap")
+
+[node name="Student1" type="Node2D" parent="World"]
+position = Vector2(392, 288)
+script = ExtResource("6_npc")
+kind = "woman"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+walk_speed = 34.0
+start_animation = "sit"
+facing = -1
+
+[node name="Student2" type="Node2D" parent="World"]
+position = Vector2(550, 264)
+script = ExtResource("6_npc")
+kind = "man"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+walk_speed = 34.0
+start_animation = "sit"
+facing = -1
+
+[node name="Adwa" type="Node2D" parent="World"]
+position = Vector2(472, 276)
+script = ExtResource("6_npc")
+kind = "adwa"
+height = 44.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+walk_speed = 34.0
+speaker_id = "adwa"
+start_animation = "sit"
+facing = -1
+
+[node name="Dosen" type="Node2D" parent="World"]
+position = Vector2(-20, 300)
+script = ExtResource("6_npc")
+kind = "man"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+speaker_id = "dosen"
+walk_speed = 30.0
+
+[node name="Pencil" type="Area2D" parent="World"]
+position = Vector2(82, 249)
+script = ExtResource("11_col")
+id = "pensil_kuning"
+
+[node name="Shape" type="CollisionShape2D" parent="World/Pencil"]
+shape = SubResource("Shape_col")
+
+[node name="DoorZone" type="Area2D" parent="World"]
+position = Vector2(619, 236)
+script = ExtResource("12_tz")
+
+[node name="Shape" type="CollisionShape2D" parent="World/DoorZone"]
+shape = SubResource("Shape_door")
+
+[node name="DoorHint" type="Node2D" parent="World"]
+position = Vector2(619, 230)
+script = ExtResource("13_hint")
+radius = 0.9
+
+[node name="Kuning" parent="World" instance=ExtResource("5_k")]
+position = Vector2(520, 262)
+surface = "tile"
+size_scale = 1.25
+[node name="WallL" type="StaticBody2D" parent="World"]
+position = Vector2(-10, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallL"]
+shape = SubResource("Shape_wall")
+
+[node name="WallR" type="StaticBody2D" parent="World"]
+position = Vector2(650, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallR"]
+shape = SubResource("Shape_wall")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("14_cam")
+
+[node name="WorldGrade" parent="." instance=ExtResource("15_grade")]
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("16_ui")
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("17_menu")

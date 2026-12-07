@@ -1,0 +1,88 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/epilogue/Ending.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://art/fx/glow.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://art/sprites/jar.png" id="3_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/Kuning.tscn" id="4_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="5_r"]
+[ext_resource type="Script" path="res://scenes/shared/StoryUI.gd" id="6_r"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="7_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(640, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(20, 900)
+
+[node name="Ending" type="Node2D"]
+script = ExtResource("1_r")
+memory_id = "epilogue"
+room = Rect2(0, 0, 640, 360)
+music_key = "credits"
+music_paths = PackedStringArray("res://audio/music/credits.ogg")
+music_layers = 1
+ambience = {}
+
+[node name="Back" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.1, 0.08, 0.16, 1.0)
+
+[node name="Glow" type="Sprite2D" parent="."]
+position = Vector2(320, 176)
+scale = Vector2(4.2, 4.2)
+modulate = Color(1, 0.82, 0.4, 0.0)
+texture = ExtResource("2_r")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Jar" type="Sprite2D" parent="World"]
+position = Vector2(320, 176)
+scale = Vector2(2, 2)
+texture = ExtResource("3_r")
+modulate = Color(1, 1, 1, 0)
+
+[node name="Items" type="Node2D" parent="World"]
+
+[node name="Shelf" type="StaticBody2D" parent="World"]
+position = Vector2(320, 264)
+
+[node name="Shape" type="CollisionShape2D" parent="World/Shelf"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ShelfLine" type="ColorRect" parent="World"]
+offset_left = 120.0
+offset_top = 260.0
+offset_right = 520.0
+offset_bottom = 262.0
+color = Color(0.91, 0.77, 0.42, 0.0)
+
+[node name="Kuning" parent="World" instance=ExtResource("4_r")]
+position = Vector2(410, 258)
+surface = "wood"
+[node name="WallL" type="StaticBody2D" parent="World"]
+position = Vector2(100, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallL"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="WallR" type="StaticBody2D" parent="World"]
+position = Vector2(540, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallR"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Cam" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="WorldGrade" parent="." instance=ExtResource("5_r")]
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("6_r")
+
+[node name="Cards" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("7_r")
+show_icon = false

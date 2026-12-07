@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dbekeiuxpuoxv"
+path="res://.godot/imported/desk_row.png-2feada61235fd9adb413a1928800e3e1.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/desk_row.png"
+dest_files=["res://.godot/imported/desk_row.png-2feada61235fd9adb413a1928800e3e1.image"]
+
+[params]
+

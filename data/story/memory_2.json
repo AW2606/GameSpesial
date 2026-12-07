@@ -1,0 +1,285 @@
+{
+	"id": "memory_2",
+	"title": "Hampir",
+	"card": {
+		"heading": "Kenangan Kedua",
+		"chapters": "Bab 3–5",
+		"quote": "Hari pertama kuliah, aku datang tiga puluh menit lebih awal.",
+		"when": "Semester satu · GKU 1, TB2, dan jalan setapak ke TB4",
+		"seed": 23
+	},
+	"_sumber": "GDD 9.2 (Bab 3–5). Teks kutipan persis dari novel. Dialog titik koma: teman sekamar (novel Bab 3).",
+	"warmth_on_complete": 0.4,
+	"beats": [
+		{
+			"id": "2.0t",
+			"type": "toast",
+			"text": "Kuning kini bisa melompat dua kali",
+			"scene": "Classroom"
+		},
+		{
+			"id": "2.1",
+			"scene": "Classroom",
+			"type": "event",
+			"do": "class_intro",
+			"after": {
+				"type": "dialog",
+				"speaker": "dosen",
+				"lines": [
+					"Selamat datang di dunia di mana komputer tidak pernah salah.",
+					"Yang salah selalu kita."
+				]
+			}
+		},
+		{
+			"id": "2.1o",
+			"type": "objective",
+			"text": "Tangkap catatan kuliah untuk Adwa",
+			"hint": "Sentuh simbol-simbol yang melayang di kelas; lompat dua kali ({lompat} lagi di udara) untuk yang tinggi"
+		},
+		{
+			"id": "2.1c",
+			"scene": "Classroom",
+			"type": "event",
+			"do": "catch_notes"
+		},
+		{
+			"id": "2.1z",
+			"type": "objective_done"
+		},
+		{
+			"id": "2.1p",
+			"type": "objective",
+			"text": "Keluar dari kelas",
+			"hint": "Berjalan ke pintu kelas yang bersinar"
+		},
+		{
+			"id": "2.1b",
+			"scene": "Classroom",
+			"type": "event",
+			"do": "leave_class"
+		},
+		{
+			"id": "2.1y",
+			"type": "objective_done"
+		},
+		{
+			"id": "2.1x",
+			"type": "bridge",
+			"text": "Malamnya, di kamar TB2."
+		},
+		{
+			"id": "2.2",
+			"scene": "DeskNight",
+			"type": "event",
+			"do": "red_screen",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "teman_sekamar",
+						"text": "Sudah dicek titik komanya?"
+					},
+					{
+						"speaker": "adwa",
+						"text": "Sudah."
+					},
+					{
+						"speaker": "teman_sekamar",
+						"text": "Dicek lagi."
+					}
+				]
+			}
+		},
+		{
+			"id": "2.2o",
+			"type": "objective",
+			"text": "Masuk ke layar laptop Adwa",
+			"hint": "Lompat ke layar laptop yang menyala"
+		},
+		{
+			"id": "2.2b",
+			"scene": "DeskNight",
+			"type": "event",
+			"do": "enter_screen"
+		},
+		{
+			"id": "2.2y",
+			"type": "objective_done"
+		},
+		{
+			"id": "2.2p",
+			"type": "objective",
+			"text": "Temukan titik koma yang hilang",
+			"scene": "CodeStage",
+			"hint": "Cari titik koma kecil yang bersembunyi, sentuh, lalu bawa ke ujung baris yang berkedip"
+		},
+		{
+			"id": "2.2c",
+			"scene": "CodeStage",
+			"type": "minigame",
+			"do": "find_semicolon"
+		},
+		{
+			"id": "2.2z",
+			"type": "objective_done"
+		},
+		{
+			"id": "2.2d",
+			"scene": "DeskNight",
+			"type": "event",
+			"do": "laugh",
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"text": "Hari ini aku belajar bahwa komputer hanya melakukan apa yang kita perintahkan."
+			}
+		},
+		{
+			"id": "2.2x",
+			"type": "bridge",
+			"text": "Siang hari, di jalan setapak TB2–TB4."
+		},
+		{
+			"id": "2.3o",
+			"type": "objective",
+			"text": "Temani Adwa menyusuri jalan setapak",
+			"scene": "Path",
+			"hint": "Hampiri Adwa, lalu berjalanlah di sampingnya ke kanan"
+		},
+		{
+			"id": "2.3",
+			"scene": "Path",
+			"type": "event",
+			"do": "walk_together"
+		},
+		{
+			"id": "2.4",
+			"scene": "Path",
+			"type": "sapa",
+			"do": "papasan_siang",
+			"mode": "ALMOST",
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"text": "Setelah mereka lewat, barulah aku sadar bahwa aku menahan napas."
+			}
+		},
+		{
+			"id": "2.5",
+			"scene": "Path",
+			"type": "event",
+			"do": "look_back",
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"text": "Siang ini aku berpapasan dengan seseorang. Tidak ada yang terjadi. Tapi aku ingat caranya berjalan pulang."
+			}
+		},
+		{
+			"id": "2.6",
+			"scene": "Path",
+			"type": "event",
+			"do": "lock_screen",
+			"after": {
+				"type": "note",
+				"pause_after": 1.5,
+				"text": "…seorang mahasiswa Teknik Informatika berjalan perlahan sambil membaca layar ponsel yang jelas-jelas sedang menampilkan layar kunci."
+			}
+		},
+		{
+			"id": "2.6b",
+			"scene": "Path",
+			"type": "event",
+			"do": "leave_path"
+		},
+		{
+			"id": "2.6z",
+			"type": "objective_done"
+		},
+		{
+			"id": "2.6x",
+			"type": "bridge",
+			"text": "Senja, di taman depan asrama."
+		},
+		{
+			"id": "2.7o",
+			"type": "objective",
+			"text": "Semangati Adwa: melompatlah di dekatnya",
+			"scene": "Garden",
+			"hint": "Lompat ({lompat}) di dekat Adwa; saat tombol Sapa menyala, {sapa}"
+		},
+		{
+			"id": "2.7",
+			"scene": "Garden",
+			"type": "sapa",
+			"do": "papasan_senja",
+			"mode": "ALMOST",
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"lines": [
+					"Dua kata saja. \"Hai, Hasya.\" Cukup.",
+					"Tapi program itu tidak pernah dijalankan."
+				]
+			}
+		},
+		{
+			"id": "2.7z",
+			"type": "objective_done"
+		},
+		{
+			"id": "2.7x",
+			"type": "bridge",
+			"text": "Malamnya, di balkon."
+		},
+		{
+			"id": "2.8",
+			"scene": "Balcony",
+			"type": "event",
+			"do": "settle"
+		},
+		{
+			"id": "2.8a",
+			"scene": "Balcony",
+			"type": "note",
+			"pause_after": 3.0,
+			"lines": [
+				"Hari ini aku hampir menyapanya. Hampir. Kata paling berbahaya di dunia.",
+				"Besok kucoba lagi. Mungkin."
+			]
+		},
+		{
+			"id": "2.8b",
+			"scene": "Balcony",
+			"type": "note",
+			"if_almost_min": 2,
+			"pause_after": 2.0,
+			"text": "Tentu saja, besoknya aku tidak mencoba."
+		},
+		{
+			"id": "2.9",
+			"type": "warmth",
+			"value": 0.4,
+			"duration": 1.5
+		},
+		{
+			"id": "2.10",
+			"scene": "Balcony",
+			"type": "event",
+			"do": "close_memory"
+		}
+	],
+	"collectibles": {
+		"notes": [
+			"n03",
+			"n04",
+			"n05"
+		],
+		"items": [
+			"pensil_kuning",
+			"layang_layang_kuning"
+		]
+	},
+	"_catatan": "2.8b hanya muncul bila almost_count >= 3 (GDD 10)."
+}

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://caxlr1fu0ac2y"
+path="res://.godot/imported/cup.png-6f366d67960d90d2e26893b79263573a.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/cup.png"
+dest_files=["res://.godot/imported/cup.png-6f366d67960d90d2e26893b79263573a.image"]
+
+[params]
+

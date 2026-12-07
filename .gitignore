@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Exported build artifacts (exceeds GitHub 100 MB file limit; upload via GitHub Releases instead)
+build/
+
+# Python cache (for tools/)
+__pycache__/
+*.py[cod]
+
+# OS / temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log

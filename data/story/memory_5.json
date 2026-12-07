@@ -1,0 +1,239 @@
+{
+	"id": "memory_5",
+	"title": "Bahasa yang Bisa Disangkal",
+	"card": {
+		"heading": "Kenangan Kelima",
+		"chapters": "Bab 13–22",
+		"quote": "Perasaan pun tidak melakukan apa-apa kalau kita tidak pernah memerintahkannya untuk bergerak.",
+		"when": "Kamar baru · praktikum · Desember",
+		"seed": 53
+	},
+	"_sumber": "GDD 9.5 (Bab 13–22). Teks kutipan persis dari GDD dan novel. Kode if-else persis dari novel Bab 13 (ditulis di Editor.gd).",
+	"warmth_on_complete": 1.0,
+	"beats": [
+		{
+			"id": "5.1",
+			"scene": "Desk",
+			"type": "event",
+			"do": "open_laptop",
+			"after": {
+				"type": "note",
+				"text": "…kalau ada sesuatu yang tidak bisa kuucapkan dengan kata-kata biasa, aku mencari bahasa lain untuk mengucapkannya."
+			}
+		},
+		{
+			"id": "5.1b",
+			"scene": "Desk",
+			"type": "event",
+			"do": "enter_screen"
+		},
+		{
+			"id": "5.2o",
+			"type": "objective",
+			"text": "Jalankan kode Adwa",
+			"scene": "Editor",
+			"hint": "Berdiri di tombol [Jalankan ▶] lalu tekan {aksi} (atau {klik} tombolnya)"
+		},
+		{
+			"id": "5.2",
+			"scene": "Editor",
+			"type": "minigame",
+			"do": "run_silent"
+		},
+		{
+			"id": "5.2z",
+			"type": "objective_done"
+		},
+		{
+			"id": "5.3",
+			"scene": "Desk",
+			"type": "event",
+			"do": "upload",
+			"after": {
+				"type": "note",
+				"lines": [
+					"Aku mengatakannya dalam bahasa yang hanya sedikit orang mengerti. Mungkin itu cara paling jujur sekaligus paling pengecut untuk berkata.",
+					"Sayangnya, hidup tidak sesederhana if-else."
+				]
+			}
+		},
+		{
+			"id": "5.3b",
+			"scene": "Desk",
+			"type": "event",
+			"do": "leave_desk"
+		},
+		{
+			"id": "5.3x",
+			"type": "bridge",
+			"text": "Praktikum, meja bertiga."
+		},
+		{
+			"id": "5.4o",
+			"type": "objective",
+			"text": "Temani Adwa di meja praktikum",
+			"scene": "Lab",
+			"hint": "Lompat ke meja praktikum yang bersinar"
+		},
+		{
+			"id": "5.4",
+			"scene": "Lab",
+			"type": "event",
+			"do": "sit_table",
+			"after": {
+				"type": "note",
+				"text": "Sejujurnya, setiap kali ia ada di dekatku, aku justru berusaha untuk tidak melihatnya."
+			}
+		},
+		{
+			"id": "5.4z",
+			"type": "objective_done"
+		},
+		{
+			"id": "5.4b",
+			"scene": "Lab",
+			"type": "event",
+			"do": "leave_lab"
+		},
+		{
+			"id": "5.5o",
+			"type": "objective",
+			"text": "Dorong benda kuning ke kolom chat",
+			"scene": "Phone",
+			"hint": "Dorong tiap benda kuning ke kanan sampai masuk ke kolom chat"
+		},
+		{
+			"id": "5.5",
+			"scene": "Phone",
+			"type": "minigame",
+			"do": "yellow_group"
+		},
+		{
+			"id": "5.5z",
+			"type": "objective_done"
+		},
+		{
+			"id": "5.6",
+			"scene": "Phone",
+			"type": "event",
+			"do": "reply"
+		},
+		{
+			"id": "5.7",
+			"scene": "Phone",
+			"type": "event",
+			"do": "realize",
+			"after": {
+				"type": "note",
+				"lines": [
+					"Sepertinya ia sudah tahu sejak lama.",
+					"Aku bingung. Tapi aku tidak ingin memaksa kebingungan ini menjadi keputusan."
+				]
+			}
+		},
+		{
+			"id": "5.7b",
+			"type": "warmth",
+			"value": 0.85,
+			"duration": 2.0
+		},
+		{
+			"id": "5.7x",
+			"type": "bridge",
+			"text": "Desember."
+		},
+		{
+			"id": "5.8",
+			"scene": "Desk",
+			"type": "event",
+			"do": "december",
+			"after": {
+				"type": "note",
+				"text": "Aku ingin menyelesaikannya. Bukan dengan cara yang membuat siapa pun terluka, tapi dengan cara yang paling jujur yang bisa kupikirkan."
+			}
+		},
+		{
+			"id": "5.8b",
+			"scene": "Desk",
+			"type": "event",
+			"do": "enter_screen"
+		},
+		{
+			"id": "5.9o",
+			"type": "objective",
+			"text": "Ubah kodenya sekali lagi",
+			"scene": "Editor",
+			"hint": "Sentuh kata False sampai berubah menjadi True, lalu jalankan kodenya"
+		},
+		{
+			"id": "5.9",
+			"scene": "Editor",
+			"type": "minigame",
+			"do": "run_brave"
+		},
+		{
+			"id": "5.9z",
+			"type": "objective_done"
+		},
+		{
+			"id": "5.9x",
+			"type": "bridge",
+			"text": "Senja, di jalan setapak."
+		},
+		{
+			"id": "5.10o",
+			"type": "objective",
+			"text": "Temani Adwa di jalan setapak",
+			"scene": "FinalPath",
+			"hint": "Berjalan ke kanan bersama Adwa; saat tombol Sapa menyala terang, {sapa}"
+		},
+		{
+			"id": "5.10",
+			"scene": "FinalPath",
+			"type": "sapa",
+			"do": "final_walk"
+		},
+		{
+			"id": "5.11",
+			"scene": "FinalPath",
+			"type": "event",
+			"do": "greet",
+			"after": {
+				"type": "dialog",
+				"speaker": "adwa",
+				"lines": [
+					"Hai, Hasya."
+				]
+			}
+		},
+		{
+			"id": "5.11b",
+			"scene": "FinalPath",
+			"type": "event",
+			"do": "nod"
+		},
+		{
+			"id": "5.12",
+			"scene": "FinalPath",
+			"type": "event",
+			"do": "part_ways",
+			"after": {
+				"type": "note",
+				"lines": [
+					"Takdir, rupanya, memang tidak pernah menyapa.",
+					"Maka biarlah aku yang menyapa lebih dulu, walau hanya lewat halaman-halaman ini."
+				]
+			}
+		},
+		{
+			"id": "5.12z",
+			"type": "objective_done"
+		},
+		{
+			"id": "5.12b",
+			"scene": "FinalPath",
+			"type": "event",
+			"do": "close_memory"
+		}
+	]
+}

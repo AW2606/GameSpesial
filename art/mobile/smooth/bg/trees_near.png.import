@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cd465p6v7fmuh"
+path="res://.godot/imported/trees_near.png-940ec567af091b0bf37d25e291c5b374.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/bg/trees_near.png"
+dest_files=["res://.godot/imported/trees_near.png-940ec567af091b0bf37d25e291c5b374.image"]
+
+[params]
+

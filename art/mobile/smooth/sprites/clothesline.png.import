@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bs33iuwmb56gi"
+path="res://.godot/imported/clothesline.png-d2edd5cac141d04204f21b653e6913d3.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/clothesline.png"
+dest_files=["res://.godot/imported/clothesline.png-d2edd5cac141d04204f21b653e6913d3.image"]
+
+[params]
+

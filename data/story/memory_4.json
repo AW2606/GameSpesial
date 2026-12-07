@@ -1,0 +1,276 @@
+{
+	"id": "memory_4",
+	"title": "Di Bawah Langit yang Sama",
+	"card": {
+		"heading": "Kenangan Keempat",
+		"chapters": "Bab 9–12",
+		"quote": "Waktu punya cara aneh untuk mempertemukan dua orang tanpa rencana.",
+		"when": "Tahun kedua · LDOP 7.0 dan IGTTPB",
+		"seed": 41
+	},
+	"_sumber": "GDD 9.4 (Bab 9–12). Teks kutipan persis dari novel. Pilihan pertanyaan 4.3 dari GDD; jawaban Hasya tidak ditampilkan sebagai teks.",
+	"warmth_on_complete": 0.75,
+	"beats": [
+		{
+			"id": "4.1o",
+			"type": "objective",
+			"text": "Ikuti langkah barisan angkatan",
+			"scene": "March",
+			"hint": "Berjalan ke kanan di dalam barisan; barisan menunggu kalau kamu tertinggal"
+		},
+		{
+			"id": "4.1",
+			"scene": "March",
+			"type": "minigame",
+			"do": "march",
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"text": "…untuk pertama kalinya aku merasa menjadi bagian dari satu barisan yang sama."
+			}
+		},
+		{
+			"id": "4.1z",
+			"type": "objective_done"
+		},
+		{
+			"id": "4.2",
+			"scene": "Circle",
+			"type": "event",
+			"do": "evaluation",
+			"after": {
+				"type": "note",
+				"pause_after": 2.5,
+				"text": "Lucu, betapa aku bisa sedekat ini tanpa benar-benar mengenalnya."
+			}
+		},
+		{
+			"id": "4.2b",
+			"scene": "Circle",
+			"type": "event",
+			"do": "circle_end"
+		},
+		{
+			"id": "4.3",
+			"scene": "Interview",
+			"type": "event",
+			"do": "sit_down",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "hasya",
+						"text": "Mulai dari siapa?"
+					},
+					{
+						"speaker": "adwa",
+						"text": "Boleh aku dulu."
+					}
+				]
+			}
+		},
+		{
+			"id": "4.3o",
+			"type": "objective",
+			"text": "Pilih pertanyaan untuk wawancara",
+			"hint": "{Klik} salah satu pertanyaan yang muncul"
+		},
+		{
+			"id": "4.3b",
+			"scene": "Interview",
+			"type": "event",
+			"do": "questions",
+			"options": [
+				"Asal daerah?",
+				"Hobi?",
+				"Kenapa Informatika?"
+			],
+			"after": {
+				"type": "note",
+				"pause_after": 2.5,
+				"text": "Pertanyaannya biasa saja, jawabannya pun biasa saja. Tapi justru interaksi sesederhana itulah yang membuatku tersenyum hari itu."
+			}
+		},
+		{
+			"id": "4.3z",
+			"type": "objective_done"
+		},
+		{
+			"id": "4.3x",
+			"type": "bridge",
+			"text": "Malamnya, pulang ke asrama."
+		},
+		{
+			"id": "4.4o",
+			"type": "objective",
+			"text": "Kumpulkan kunang-kunang untuk menerangi jalan",
+			"scene": "WalkHome",
+			"hint": "Sentuh kunang-kunang di sepanjang jalan untuk menerangi langkah Adwa"
+		},
+		{
+			"id": "4.4",
+			"scene": "WalkHome",
+			"type": "event",
+			"do": "walk_slow",
+			"after": {
+				"type": "note",
+				"pause_after": 2.5,
+				"text": "Beberapa jarak tidak untuk ditempuh, tapi cukup dijaga agar tetap ada."
+			}
+		},
+		{
+			"id": "4.4z",
+			"type": "objective_done"
+		},
+		{
+			"id": "4.4x",
+			"type": "bridge",
+			"text": "Rapat IGTTPB."
+		},
+		{
+			"id": "4.5o",
+			"type": "objective",
+			"text": "Nyalakan lampu sesuai giliran bicara",
+			"scene": "Meeting",
+			"hint": "Datangi lampu di meja kiri dan meja kanan untuk menyalakannya"
+		},
+		{
+			"id": "4.5",
+			"scene": "Meeting",
+			"type": "minigame",
+			"do": "two_lamps",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "adwa",
+						"text": "Kalau tidak dicatat, berarti tidak pernah terjadi."
+					}
+				]
+			}
+		},
+		{
+			"id": "4.5z",
+			"type": "objective_done"
+		},
+		{
+			"id": "4.5x",
+			"type": "bridge",
+			"text": "Hari geladi resik."
+		},
+		{
+			"id": "4.6",
+			"scene": "Rehearsal",
+			"type": "event",
+			"do": "rehearsal",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "koorlap",
+						"text": "Siapa yang bawa laptop sekarang? Kami butuh untuk penyusunan SOP."
+					}
+				]
+			}
+		},
+		{
+			"id": "4.6b",
+			"scene": "Rehearsal",
+			"type": "event",
+			"do": "offer_laptop",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "adwa",
+						"text": "Pakai punyaku saja."
+					}
+				]
+			}
+		},
+		{
+			"id": "4.6c",
+			"scene": "Rehearsal",
+			"type": "event",
+			"do": "enter_laptop"
+		},
+		{
+			"id": "4.6d",
+			"scene": "Laptop",
+			"type": "event",
+			"do": "sop_montage",
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"text": "Hari ini laptopku dipinjam. Tidak ada yang terjadi. Tapi entah kenapa aku ingin mengingatnya."
+			}
+		},
+		{
+			"id": "4.6e",
+			"scene": "Laptop",
+			"type": "event",
+			"do": "leave_laptop"
+		},
+		{
+			"id": "4.6x",
+			"type": "bridge",
+			"text": "Hari-H."
+		},
+		{
+			"id": "4.7",
+			"scene": "EventDay",
+			"type": "event",
+			"do": "laptop_back",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "teman",
+						"text": "Nih, laptopmu. Ada ucapan terima kasih dari anak Koorlap."
+					}
+				]
+			}
+		},
+		{
+			"id": "4.7b",
+			"scene": "EventDay",
+			"type": "event",
+			"do": "jump_out",
+			"after": {
+				"type": "note",
+				"pause_after": 2.5,
+				"lines": [
+					"Mungkin begitulah cara takdir bekerja kadang-kadang. Ia tidak selalu datang mengetuk pintu, tidak selalu menyapa dengan suara."
+				]
+			}
+		},
+		{
+			"id": "4.7c",
+			"scene": "EventDay",
+			"type": "event",
+			"do": "leave_hall"
+		},
+		{
+			"id": "4.7x",
+			"type": "bridge",
+			"text": "Malamnya, pulang sekali lagi."
+		},
+		{
+			"id": "4.8",
+			"scene": "WalkHome",
+			"type": "event",
+			"do": "evening_home"
+		},
+		{
+			"id": "4.9",
+			"type": "warmth",
+			"value": 0.75
+		},
+		{
+			"id": "4.10",
+			"scene": "WalkHome",
+			"type": "event",
+			"do": "close_memory"
+		}
+	]
+}

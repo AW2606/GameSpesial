@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://ck1k8obxdtt60"
+path="res://.godot/imported/flower_stem.png-027272034cc684284488ad4da0d7a4b8.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/flower_stem.png"
+dest_files=["res://.godot/imported/flower_stem.png-027272034cc684284488ad4da0d7a4b8.image"]
+
+[params]
+

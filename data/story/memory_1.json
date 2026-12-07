@@ -1,0 +1,292 @@
+{
+	"id": "memory_1",
+	"title": "Embun di Langkah Pertama",
+	"card": {
+		"heading": "Kenangan Pertama",
+		"chapters": "Bab 1–2",
+		"quote": "Gerbang itu ternyata lebih kecil dari yang kubayangkan.",
+		"when": "Agustus 2024 · hari pertama di ITERA",
+		"seed": 11
+	},
+	"_sumber": "GDD 9.1 (Bab 1–2). Teks kutipan persis dari novel.",
+	"warmth_on_complete": 0.2,
+	"beats": [
+		{
+			"id": "1.0",
+			"scene": "Campus",
+			"type": "objective",
+			"text": "Bantu Adwa menarik kopernya",
+			"hint": "Berjalan ke kanan sambil menempel di koper untuk mendorongnya ({gerak})"
+		},
+		{
+			"id": "1.1",
+			"scene": "Campus",
+			"type": "minigame",
+			"do": "push_suitcase",
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"text": "Satu langkah. Dua langkah. Tidak ada musik yang tiba-tiba mengalun, tidak ada angin yang meniup rambutku seperti di film."
+			}
+		},
+		{
+			"id": "1.1z",
+			"type": "objective_done"
+		},
+		{
+			"id": "1.2",
+			"scene": "Campus",
+			"type": "dialog",
+			"speaker": "kakak_tingkat",
+			"lines": [
+				"Jauh juga ya. Semangat, Dik. Nanti betah kok."
+			],
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"text": "Kata \"nanti betah\" itu terdengar seperti janji."
+			}
+		},
+		{
+			"id": "1.2a",
+			"scene": "Campus",
+			"type": "objective",
+			"text": "Antar Adwa ke asrama TB2",
+			"hint": "Ikuti Adwa ke kanan menuju asrama TB2"
+		},
+		{
+			"id": "1.2b",
+			"scene": "Campus",
+			"type": "event",
+			"do": "campus_walk"
+		},
+		{
+			"id": "1.2c",
+			"scene": "Campus",
+			"type": "event",
+			"do": "signpost"
+		},
+		{
+			"id": "1.2d",
+			"scene": "Campus",
+			"type": "event",
+			"do": "puddle"
+		},
+		{
+			"id": "1.2e",
+			"scene": "Campus",
+			"type": "event",
+			"do": "reach_tb2"
+		},
+		{
+			"id": "1.2f",
+			"type": "objective_done"
+		},
+		{
+			"id": "1.3o",
+			"scene": "Dorm",
+			"type": "objective",
+			"text": "Naiki tangga sampai lantai tiga",
+			"hint": "Lompat ({lompat}) dari anak tangga ke anak tangga sampai lorong lantai tiga"
+		},
+		{
+			"id": "1.3",
+			"scene": "Dorm",
+			"type": "event",
+			"do": "musical_stairs"
+		},
+		{
+			"id": "1.3oz",
+			"type": "objective_done"
+		},
+		{
+			"id": "1.3p",
+			"type": "objective",
+			"text": "Susul Adwa ke kamarnya",
+			"hint": "Berjalan ke pintu kamar Adwa di ujung lorong yang bersinar"
+		},
+		{
+			"id": "1.3b",
+			"scene": "Dorm",
+			"type": "event",
+			"do": "enter_room"
+		},
+		{
+			"id": "1.3pz",
+			"type": "objective_done"
+		},
+		{
+			"id": "1.3q",
+			"type": "objective",
+			"text": "Tata barang-barang Adwa",
+			"hint": "Sentuh koper yang terbuka untuk mengambil barang, lalu bawa ke tempat yang bersinar"
+		},
+		{
+			"id": "1.3c",
+			"scene": "Dorm",
+			"type": "event",
+			"do": "arrange_room"
+		},
+		{
+			"id": "1.3qz",
+			"type": "objective_done"
+		},
+		{
+			"id": "1.3d",
+			"scene": "Dorm",
+			"type": "event",
+			"do": "roommate_arrives"
+		},
+		{
+			"id": "1.4",
+			"scene": "Dorm",
+			"type": "dialog",
+			"lines": [
+				{
+					"speaker": "teman_sekamar",
+					"text": "Aku peringatkan dari sekarang ya. Aku orangnya tidur larut."
+				},
+				{
+					"speaker": "adwa",
+					"text": "Seberapa larut?"
+				},
+				{
+					"speaker": "teman_sekamar",
+					"text": "Sampai tugasnya selesai. Atau sampai aku menyerah. Mana yang lebih dulu."
+				}
+			]
+		},
+		{
+			"id": "1.5o",
+			"type": "objective",
+			"text": "Geser kopi dingin Adwa",
+			"hint": "Naik ke meja lewat kursi, lalu dorong cangkir kopi ke kanan sampai ke meja teman sekamar"
+		},
+		{
+			"id": "1.5",
+			"scene": "Dorm",
+			"type": "event",
+			"do": "push_cup",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "teman_sekamar",
+						"text": "Itu kopi atau pajangan?"
+					},
+					{
+						"speaker": "adwa",
+						"text": "Dua-duanya."
+					}
+				],
+				"after": {
+					"type": "note",
+					"pause_after": 2.0,
+					"text": "Dan begitulah, kopi dinginku menemukan pemilik barunya."
+				}
+			}
+		},
+		{
+			"id": "1.5z",
+			"type": "objective_done"
+		},
+		{
+			"id": "1.5b",
+			"type": "bridge",
+			"text": "Di depan asrama, sore hari."
+		},
+		{
+			"id": "1.6o",
+			"type": "objective",
+			"text": "Lindungi buku catatan dari hujan",
+			"scene": "RainMinigame",
+			"hint": "Sentuh tetes hujan besar sebelum jatuh ke buku: berlari dan lompat ({lompat}) ke arahnya"
+		},
+		{
+			"id": "1.6",
+			"scene": "RainMinigame",
+			"type": "minigame",
+			"do": "catch_rain",
+			"drops": 12,
+			"after": {
+				"type": "note",
+				"pause_after": 2.0,
+				"text": "Hujan turun tiba-tiba sore tadi. Aku lari ke gedung asrama dengan tas di atas kepala dan, anehnya, tertawa sepanjang jalan."
+			}
+		},
+		{
+			"id": "1.6z",
+			"type": "objective_done"
+		},
+		{
+			"id": "1.6y",
+			"type": "bridge",
+			"text": "Malamnya, di balkon lantai tiga."
+		},
+		{
+			"id": "1.6p",
+			"type": "objective",
+			"text": "Temani Adwa di balkon",
+			"scene": "Balcony",
+			"hint": "Berdiri tenang di samping Adwa sebentar"
+		},
+		{
+			"id": "1.6b",
+			"scene": "Balcony",
+			"type": "event",
+			"do": "settle"
+		},
+		{
+			"id": "1.7",
+			"scene": "Balcony",
+			"type": "dialog",
+			"style": "phone",
+			"lines": [
+				{
+					"speaker": "ibu",
+					"text": "Sudah makan?"
+				},
+				{
+					"speaker": "adwa",
+					"text": "Sudah, Bu."
+				},
+				{
+					"speaker": "ibu",
+					"text": "Makan apa?"
+				}
+			],
+			"after": {
+				"type": "note",
+				"pause_after": 3.0,
+				"text": "Kadang, dari sepi itulah kita belajar mendengarkan diri sendiri."
+			}
+		},
+		{
+			"id": "1.7z",
+			"type": "objective_done"
+		},
+		{
+			"id": "1.8",
+			"type": "warmth",
+			"value": 0.2,
+			"duration": 1.5
+		},
+		{
+			"id": "1.9",
+			"scene": "Balcony",
+			"type": "event",
+			"do": "close_memory"
+		}
+	],
+	"collectibles": {
+		"notes": [
+			"n01",
+			"n02"
+		],
+		"items": [
+			"bunga_kuning",
+			"kaus_kaki_kuning"
+		]
+	},
+	"_catatan": "Beat berakhiran huruf (1.2b, 1.3b, 1.6b) dan 1.9 hanya adegan tanpa teks, untuk alur antar-ruang."
+}

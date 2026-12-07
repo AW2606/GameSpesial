@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://2oogci0dcddx"
+path="res://.godot/imported/semicolon.png-1ef8292d72cf5f4f1c0631c6fe418951.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/semicolon.png"
+dest_files=["res://.godot/imported/semicolon.png-1ef8292d72cf5f4f1c0631c6fe418951.image"]
+
+[params]
+

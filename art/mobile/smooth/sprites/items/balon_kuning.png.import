@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bi8wdurib1ifr"
+path="res://.godot/imported/balon_kuning.png-a6a475f1c2fb14c6f011619ea8e15b13.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/items/balon_kuning.png"
+dest_files=["res://.godot/imported/balon_kuning.png-a6a475f1c2fb14c6f011619ea8e15b13.image"]
+
+[params]
+

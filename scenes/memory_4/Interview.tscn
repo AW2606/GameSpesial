@@ -1,0 +1,189 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scenes/memory_4/Interview.gd" id="1_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/ParallaxSky.tscn" id="2_r"]
+[ext_resource type="Texture2D" path="res://art/bg/classroom_bg.png" id="3_r"]
+[ext_resource type="Script" path="res://scenes/shared/TerrainPolygon.gd" id="4_r"]
+[ext_resource type="Texture2D" path="res://art/sprites/chair.png" id="5_r"]
+[ext_resource type="Script" path="res://scenes/shared/Figure.gd" id="6_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/Kuning.tscn" id="7_r"]
+[ext_resource type="Script" path="res://scenes/shared/CameraRig.gd" id="8_r"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="9_r"]
+[ext_resource type="Script" path="res://scenes/shared/StoryUI.gd" id="10_r"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="11_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(20, 900)
+
+[node name="Interview" type="Node2D"]
+script = ExtResource("1_r")
+memory_id = "memory_4"
+room = Rect2(0, 0, 640, 360)
+music_key = "k4"
+music_paths = PackedStringArray("res://audio/music/k4_piano.ogg", "res://audio/music/k4_melody.ogg", "res://audio/music/k4_pad.ogg")
+music_layers = 1
+ambience = {"room": ["res://audio/ambience/classroom.ogg", -24.0]}
+
+[node name="ParallaxSky" parent="." instance=ExtResource("2_r")]
+palette = 1
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.92, 0.9, 0.98, 1.0)
+
+[node name="Walls" type="Sprite2D" parent="."]
+texture = ExtResource("3_r")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+script = ExtResource("4_r")
+surface = PackedVector2Array(-20, 300, 660, 300)
+bottom = 380.0
+top_color = Color(0.22, 0.2, 0.36, 1.0)
+bottom_color = Color(0.09, 0.09, 0.19, 1.0)
+path_colors = PackedColorArray(0.55, 0.5, 0.66, 1.0, 0.31, 0.29, 0.49, 1.0)
+path_surface = "tile"
+
+[node name="ChairA" type="Sprite2D" parent="World"]
+position = Vector2(282, 292)
+texture = ExtResource("5_r")
+
+[node name="ChairB" type="Sprite2D" parent="World"]
+position = Vector2(360, 292)
+texture = ExtResource("5_r")
+flip_h = true
+
+[node name="Adwa" type="Node2D" parent="World"]
+script = ExtResource("6_r")
+kind = "adwa"
+height = 44.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+accent = Color(0.42, 0.68, 0.46, 1)
+walk_speed = 34.0
+position = Vector2(286, 300)
+speaker_id = "adwa"
+start_animation = "sit"
+facing = 1
+
+[node name="Hasya" type="Node2D" parent="World"]
+script = ExtResource("6_r")
+kind = "hasya"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(0.96, 0.66, 0.75, 1)
+aura = true
+rim_strength = 1.0
+accent = Color(0.42, 0.68, 0.46, 1)
+walk_speed = 34.0
+position = Vector2(356, 300)
+speaker_id = "hasya"
+start_animation = "sit"
+facing = -1
+aura = true
+
+[node name="P0" type="Node2D" parent="World"]
+script = ExtResource("6_r")
+kind = "man"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+accent = Color(0.42, 0.68, 0.46, 1)
+walk_speed = 34.0
+position = Vector2(70, 300)
+speaker_id = ""
+start_animation = "idle"
+facing = 1
+modulate = Color(0.85, 0.85, 0.95, 1.0)
+
+[node name="P1" type="Node2D" parent="World"]
+script = ExtResource("6_r")
+kind = "woman"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+accent = Color(0.42, 0.68, 0.46, 1)
+walk_speed = 34.0
+position = Vector2(96, 300)
+speaker_id = ""
+start_animation = "idle"
+facing = -1
+modulate = Color(0.85, 0.85, 0.95, 1.0)
+
+[node name="P2" type="Node2D" parent="World"]
+script = ExtResource("6_r")
+kind = "woman"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+accent = Color(0.42, 0.68, 0.46, 1)
+walk_speed = 34.0
+position = Vector2(520, 300)
+speaker_id = ""
+start_animation = "idle"
+facing = 1
+modulate = Color(0.85, 0.85, 0.95, 1.0)
+
+[node name="P3" type="Node2D" parent="World"]
+script = ExtResource("6_r")
+kind = "man"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+accent = Color(0.42, 0.68, 0.46, 1)
+walk_speed = 34.0
+position = Vector2(548, 300)
+speaker_id = ""
+start_animation = "idle"
+facing = -1
+modulate = Color(0.85, 0.85, 0.95, 1.0)
+
+[node name="P4" type="Node2D" parent="World"]
+script = ExtResource("6_r")
+kind = "woman"
+height = 42.0
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+accent = Color(0.42, 0.68, 0.46, 1)
+walk_speed = 34.0
+position = Vector2(590, 300)
+speaker_id = ""
+start_animation = "idle"
+facing = -1
+modulate = Color(0.85, 0.85, 0.95, 1.0)
+
+[node name="Kuning" parent="World" instance=ExtResource("7_r")]
+position = Vector2(200, 298)
+surface = "tile"
+size_scale = 1.25
+[node name="WallL" type="StaticBody2D" parent="World"]
+position = Vector2(-10, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallL"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="WallR" type="StaticBody2D" parent="World"]
+position = Vector2(650, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallR"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("8_r")
+position = Vector2(320, 180)
+target_path = NodePath("../World/Kuning")
+
+[node name="WorldGrade" parent="." instance=ExtResource("9_r")]
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("10_r")
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("11_r")

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cbfn2il8k1dlu"
+path="res://.godot/imported/desk_lamp.png-b587e7f2b46d5a22fac14c4a12c78482.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/desk_lamp.png"
+dest_files=["res://.godot/imported/desk_lamp.png-b587e7f2b46d5a22fac14c4a12c78482.image"]
+
+[params]
+

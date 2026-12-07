@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dqlqejrea5ypq"
+path="res://.godot/imported/flower_petals.png-e849ec23a47eca7e170e4b6e00b151e4.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/flower_petals.png"
+dest_files=["res://.godot/imported/flower_petals.png-e849ec23a47eca7e170e4b6e00b151e4.image"]
+
+[params]
+

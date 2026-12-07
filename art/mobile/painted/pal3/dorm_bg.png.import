@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bauu5vbxra3l6"
+path="res://.godot/imported/dorm_bg.png-40305f38186f0f8e65fb7c85de0fbab9.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/pal3/dorm_bg.png"
+dest_files=["res://.godot/imported/dorm_bg.png-40305f38186f0f8e65fb7c85de0fbab9.image"]
+
+[params]
+

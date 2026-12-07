@@ -1,0 +1,262 @@
+{
+	"id": "memory_3",
+	"title": "Rindu yang Belajar Diam",
+	"card": {
+		"heading": "Kenangan Ketiga",
+		"chapters": "Bab 6–8",
+		"quote": "Kadang, kita bisa merindukan dua rumah sekaligus.",
+		"when": "Akhir tahun pertama · ujian, libur, dan pindahan",
+		"seed": 37
+	},
+	"_sumber": "GDD 9.3 (Bab 6–8). Teks kutipan persis dari novel. 'Terima kasih, Nov.' ditambahkan dari Bab 7 (novel) supaya 'Sama-sama' punya pasangan.",
+	"warmth_on_complete": 0.55,
+	"beats": [
+		{
+			"id": "3.1o",
+			"type": "objective",
+			"text": "Kumpulkan catatan tempel yang beterbangan",
+			"scene": "Calendar",
+			"hint": "Sentuh catatan tempel yang melayang, semuanya akan menempel di sekitar kalender"
+		},
+		{
+			"id": "3.1",
+			"scene": "Calendar",
+			"type": "minigame",
+			"do": "sticky_notes",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "adwa",
+						"text": "Itu bukan kasus kriminal. Itu manajemen waktu."
+					},
+					{
+						"speaker": "teman_sekamar",
+						"text": "Kalau begitu, tersangkanya kamu."
+					}
+				]
+			}
+		},
+		{
+			"id": "3.1z",
+			"type": "objective_done"
+		},
+		{
+			"id": "3.1x",
+			"type": "bridge",
+			"text": "Libur semester. Pulang ke rumah."
+		},
+		{
+			"id": "3.2o",
+			"type": "objective",
+			"text": "Sapa sudut-sudut rumah",
+			"scene": "Home",
+			"hint": "Datangi tiap sudut yang bersinar, diam sebentar, lalu tekan {aksi}"
+		},
+		{
+			"id": "3.2a",
+			"scene": "Home",
+			"type": "event",
+			"do": "home_corners"
+		},
+		{
+			"id": "3.2z",
+			"type": "objective_done"
+		},
+		{
+			"id": "3.2",
+			"scene": "Home",
+			"type": "event",
+			"do": "arrive",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "ibu",
+						"text": "Kok kurus?"
+					},
+					{
+						"speaker": "adwa",
+						"text": "Masih sama, Bu."
+					},
+					{
+						"speaker": "ibu",
+						"text": "Itu kurus. Ibu tahu."
+					},
+					{
+						"speaker": "adik",
+						"text": "Kamar Kakak masih ada."
+					}
+				],
+				"after": {
+					"type": "note",
+					"pause_after": 2.0,
+					"text": "Kadang, kita bisa merindukan dua rumah sekaligus."
+				}
+			}
+		},
+		{
+			"id": "3.2b",
+			"scene": "Home",
+			"type": "event",
+			"do": "go_inside"
+		},
+		{
+			"id": "3.2x",
+			"type": "bridge",
+			"text": "Kembali ke TB2. Waktunya pindahan."
+		},
+		{
+			"id": "3.3o",
+			"type": "objective",
+			"text": "Masukkan barang-barang ke kardus",
+			"scene": "Packing",
+			"hint": "Sentuh kalender, lampu, cangkir, dan buku (atau {klik} barangnya) untuk memasukkannya ke kardus"
+		},
+		{
+			"id": "3.3",
+			"scene": "Packing",
+			"type": "minigame",
+			"do": "pack_boxes",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "teman_sekamar",
+						"text": "Matamu merah."
+					},
+					{
+						"speaker": "adwa",
+						"text": "Itu debu."
+					},
+					{
+						"speaker": "teman_sekamar",
+						"text": "Debu yang sama dengan punyaku, berarti."
+					}
+				]
+			}
+		},
+		{
+			"id": "3.3z",
+			"type": "objective_done"
+		},
+		{
+			"id": "3.3b",
+			"scene": "Packing",
+			"type": "event",
+			"do": "part_ways"
+		},
+		{
+			"id": "3.3x",
+			"type": "bridge",
+			"text": "Di gazebo kampus."
+		},
+		{
+			"id": "3.4o",
+			"type": "objective",
+			"text": "Temui Adwa di gazebo",
+			"scene": "Gazebo",
+			"hint": "Berjalan ke gazebo tempat Adwa menunggu"
+		},
+		{
+			"id": "3.4",
+			"scene": "Gazebo",
+			"type": "event",
+			"do": "offer",
+			"after": {
+				"type": "dialog",
+				"lines": [
+					{
+						"speaker": "novalino",
+						"text": "Di rumahku ada satu kamar yang bisa dipakai."
+					},
+					{
+						"speaker": "adwa",
+						"text": "Terima kasih, Nov."
+					},
+					{
+						"speaker": "novalino",
+						"text": "Sama-sama. Tapi jangan lupa bayar listriknya."
+					}
+				],
+				"after": {
+					"type": "note",
+					"pause_after": 2.0,
+					"text": "Kadang pertolongan datang dari orang yang bahkan tidak sadar bahwa ia sedang menolong."
+				}
+			}
+		},
+		{
+			"id": "3.4z",
+			"type": "objective_done"
+		},
+		{
+			"id": "3.4b",
+			"scene": "Gazebo",
+			"type": "event",
+			"do": "leave_gazebo"
+		},
+		{
+			"id": "3.5t",
+			"type": "toast",
+			"text": "Cahaya Kuning bisa menerangi jejak yang memudar",
+			"scene": "EmptyPath"
+		},
+		{
+			"id": "3.5o",
+			"type": "objective",
+			"text": "Temani Adwa menyusuri jalan setapak",
+			"hint": "Berjalan terus ke kanan menyusuri jalan setapak"
+		},
+		{
+			"id": "3.5",
+			"scene": "EmptyPath",
+			"type": "sapa",
+			"do": "walk_empty",
+			"mode": "EMPTY",
+			"after": {
+				"type": "note",
+				"pause_after": 2.5,
+				"text": "Dulu, aku bisa melihatnya hanya dengan berjalan. Sekarang, aku harus berharap."
+			}
+		},
+		{
+			"id": "3.5z",
+			"type": "objective_done"
+		},
+		{
+			"id": "3.5x",
+			"type": "bridge",
+			"text": "Malam pertama di kamar baru."
+		},
+		{
+			"id": "3.6",
+			"scene": "NewRoom",
+			"type": "event",
+			"do": "night_desk",
+			"after": {
+				"type": "note",
+				"pause_after": 1.5,
+				"lines": [
+					"Aku mencoba tidak menunggu. Tapi hati tidak pernah benar-benar bisa diperintah, ia hanya bisa dibujuk."
+				],
+				"after": {
+					"type": "note",
+					"pause_after": 3.0,
+					"text": "Bahwa mungkin, beberapa rasa memang tidak diciptakan untuk dimiliki."
+				}
+			}
+		},
+		{
+			"id": "3.7",
+			"type": "warmth",
+			"value": 0.55
+		},
+		{
+			"id": "3.8",
+			"scene": "NewRoom",
+			"type": "event",
+			"do": "close_memory"
+		}
+	]
+}

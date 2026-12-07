@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://georjcpkaw46"
+path="res://.godot/imported/meeting_bg.png-de13837b7cfd405e8588d375fb4af154.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/pal3/meeting_bg.png"
+dest_files=["res://.godot/imported/meeting_bg.png-de13837b7cfd405e8588d375fb4af154.image"]
+
+[params]
+

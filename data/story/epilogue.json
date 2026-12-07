@@ -1,0 +1,69 @@
+{
+	"id": "epilogue",
+	"title": "Untuk Hasya",
+	"card": {
+		"heading": "Penutup",
+		"chapters": "Bab 21",
+		"quote": "Aku tidak ingin memaksakan takdir.",
+		"when": "8 Desember",
+		"seed": 67
+	},
+	"_sumber": "GDD 9.6. Surat: baris-baris Bab 21 persis seperti daftar di GDD (tanpa mengubah kalimat). Teks UI: GDD Lampiran A.3. Kredit dari GameConfig.",
+	"beats": [
+		{
+			"id": "E.1",
+			"scene": "Letter",
+			"type": "event",
+			"do": "desk_cover"
+		},
+		{
+			"id": "E.2",
+			"scene": "Letter",
+			"type": "event",
+			"do": "letter",
+			"lines": [
+				"Untuk Hasya,",
+				"Aku telah mengagumimu. Sudah cukup lama, lebih lama dari yang berani kuakui.",
+				"Terima kasih, karena sudah menjadi alasanku untuk mengagumi.",
+				"Kamu pernah bilang, coba aja dulu.",
+				"Buku ini adalah caraku mencoba.",
+				"Kamu boleh membalasnya, boleh juga tidak.",
+				"Selamat ulang tahun, Hasya.",
+				"Semoga kamu selalu bahagia. Sungguh.",
+				"Adwa"
+			]
+		},
+		{
+			"id": "E.3",
+			"scene": "Letter",
+			"type": "event",
+			"do": "fireflies"
+		},
+		{
+			"id": "E.4",
+			"scene": "Ending",
+			"type": "event",
+			"do": "jar",
+			"text": "Semua yang kuning, untukmu."
+		},
+		{
+			"id": "E.5",
+			"scene": "Ending",
+			"type": "event",
+			"do": "cream",
+			"text": "Sisanya ada di halaman-halaman yang kutulis untukmu."
+		},
+		{
+			"id": "E.6",
+			"scene": "Ending",
+			"type": "event",
+			"do": "credits"
+		},
+		{
+			"id": "E.7",
+			"scene": "Ending",
+			"type": "event",
+			"do": "to_menu"
+		}
+	]
+}

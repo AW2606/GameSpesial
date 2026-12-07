@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/memory_1/Campus.gd" id="1_c"]
+[ext_resource type="PackedScene" path="res://scenes/shared/Kuning.tscn" id="2_k"]
+[ext_resource type="Script" path="res://scenes/shared/Figure.gd" id="3_fig"]
+[ext_resource type="Script" path="res://scenes/shared/CameraRig.gd" id="4_cam"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="5_grade"]
+[ext_resource type="Script" path="res://scenes/shared/StoryUI.gd" id="6_ui"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="7_menu"]
+
+[node name="Campus" type="Node2D"]
+script = ExtResource("1_c")
+memory_id = "memory_1"
+room = Rect2(0, 0, 2600, 360)
+music_key = "k1"
+music_paths = PackedStringArray("res://audio/music/k1_piano.ogg", "res://audio/music/k1_melody.ogg", "res://audio/music/k1_pad.ogg")
+ambience = {"birds": ["res://audio/ambience/birds.ogg", -8.0], "wind": ["synth:wind", -14.0]}
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Kakak" type="Node2D" parent="World"]
+position = Vector2(500, 300)
+script = ExtResource("3_fig")
+speaker_id = "kakak_tingkat"
+kind = "woman"
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+height = 60.0
+facing = -1
+holding = "books"
+
+[node name="Adwa" type="Node2D" parent="World"]
+position = Vector2(140, 300)
+script = ExtResource("3_fig")
+speaker_id = "adwa"
+kind = "adwa"
+body_color = Color(0.25, 0.22, 0.35, 1)
+rim_color = Color(1, 0.89, 0.74, 1)
+rim_strength = 1.0
+height = 62.0
+walk_speed = 62.0
+
+[node name="Kuning" parent="World" instance=ExtResource("2_k")]
+position = Vector2(52, 286)
+surface = "asphalt"
+size_scale = 1.7
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 262)
+script = ExtResource("4_cam")
+target_path = NodePath("../World/Kuning")
+
+[node name="WorldGrade" parent="." instance=ExtResource("5_grade")]
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("6_ui")
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("7_menu")

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://btuu0s6tjy58p"
+path="res://.godot/imported/laptop_letters.png-1d816db898cbe070c2e2021312a4f75b.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/laptop_letters.png"
+dest_files=["res://.godot/imported/laptop_letters.png-1d816db898cbe070c2e2021312a4f75b.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cwq4qysgiube6"
+path="res://.godot/imported/ground.png-d8f158dc5987c226a7fb0202f4cdba68.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/k1/ground.png"
+dest_files=["res://.godot/imported/ground.png-d8f158dc5987c226a7fb0202f4cdba68.image"]
+
+[params]
+

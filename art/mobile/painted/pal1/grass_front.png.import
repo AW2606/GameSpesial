@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b76t7i2jboe1w"
+path="res://.godot/imported/grass_front.png-be7e8c0ede323e3bee830167df646a86.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/pal1/grass_front.png"
+dest_files=["res://.godot/imported/grass_front.png-be7e8c0ede323e3bee830167df646a86.image"]
+
+[params]
+

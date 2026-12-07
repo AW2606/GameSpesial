@@ -1,0 +1,171 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scenes/prologue/Prologue.gd" id="1_p"]
+[ext_resource type="Texture2D" path="res://art/bg/desk_night.png" id="2_desk"]
+[ext_resource type="Texture2D" path="res://art/sprites/notebook_spread.png" id="3_nb"]
+[ext_resource type="Texture2D" path="res://art/sprites/gate_sketch.png" id="4_gate"]
+[ext_resource type="Texture2D" path="res://art/sprites/pen.png" id="5_pen"]
+[ext_resource type="Texture2D" path="res://art/fx/dot.png" id="6_dot"]
+[ext_resource type="Texture2D" path="res://art/fx/glow.png" id="7_glow"]
+[ext_resource type="PackedScene" path="res://scenes/shared/Kuning.tscn" id="8_k"]
+[ext_resource type="Script" path="res://scenes/shared/CameraRig.gd" id="9_cam"]
+[ext_resource type="Script" path="res://scenes/shared/TriggerZone.gd" id="10_tz"]
+[ext_resource type="Script" path="res://scenes/shared/HintGlow.gd" id="11_hint"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="12_grade"]
+[ext_resource type="Script" path="res://scenes/shared/StoryUI.gd" id="13_ui"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="14_menu"]
+[ext_resource type="Texture2D" path="res://art/painted/items/desk_lamp_hd.png" id="15_lamp"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Grad_l"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_l"]
+gradient = SubResource("Grad_l")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="Shape_page"]
+size = Vector2(368, 10)
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_l"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_r"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="RectangleShape2D" id="Shape_gate"]
+size = Vector2(20, 24)
+
+[node name="Prologue" type="Node2D"]
+script = ExtResource("1_p")
+memory_id = "prologue"
+
+[node name="Room" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.0627451, 0.0705882, 0.152941, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.62, 0.6, 0.74, 1)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Desk" type="Sprite2D" parent="World"]
+position = Vector2(0, 230)
+texture = ExtResource("2_desk")
+centered = false
+
+[node name="Lamp" type="Sprite2D" parent="World"]
+texture_filter = 2
+position = Vector2(73, 233)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("15_lamp")
+
+[node name="LampLight" type="PointLight2D" parent="World"]
+position = Vector2(80, 222)
+color = Color(1, 0.86, 0.6, 1)
+energy = 0.9
+texture = SubResource("Tex_l")
+texture_scale = 2.6
+
+[node name="LampGlow" type="Sprite2D" parent="World"]
+modulate = Color(1, 0.86, 0.6, 0.4)
+texture_filter = 2
+material = SubResource("Mat_add")
+position = Vector2(80, 222)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("7_glow")
+
+[node name="Notebook" type="Sprite2D" parent="World"]
+position = Vector2(320, 158)
+texture = ExtResource("3_nb")
+
+[node name="Written" type="Label" parent="World/Notebook"]
+offset_left = -172.0
+offset_top = -88.0
+offset_right = -18.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+
+[node name="GateSketch" type="Sprite2D" parent="World/Notebook"]
+position = Vector2(118, 54)
+texture = ExtResource("4_gate")
+
+[node name="GateGlow" type="Sprite2D" parent="World/Notebook"]
+modulate = Color(1, 0.86, 0.4, 0)
+texture_filter = 2
+material = SubResource("Mat_add")
+position = Vector2(118, 58)
+scale = Vector2(1.5, 1.2)
+texture = ExtResource("7_glow")
+
+[node name="Page" type="StaticBody2D" parent="World"]
+position = Vector2(320, 255)
+
+[node name="Shape" type="CollisionShape2D" parent="World/Page"]
+shape = SubResource("Shape_page")
+
+[node name="WallL" type="StaticBody2D" parent="World"]
+position = Vector2(138, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallL"]
+shape = SubResource("Shape_l")
+
+[node name="WallR" type="StaticBody2D" parent="World"]
+position = Vector2(502, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="World/WallR"]
+shape = SubResource("Shape_r")
+
+[node name="Kuning" parent="World" instance=ExtResource("8_k")]
+position = Vector2(246, 250)
+[node name="Drop" type="Sprite2D" parent="World"]
+modulate = Color(1, 0.824, 0.247, 1)
+texture = ExtResource("6_dot")
+
+[node name="Pen" type="Sprite2D" parent="World"]
+position = Vector2(470, 190)
+rotation = 0.35
+texture = ExtResource("5_pen")
+
+[node name="GateZone" type="Area2D" parent="World"]
+position = Vector2(438, 238)
+script = ExtResource("10_tz")
+
+[node name="Shape" type="CollisionShape2D" parent="World/GateZone"]
+shape = SubResource("Shape_gate")
+
+[node name="GateHint" type="Node2D" parent="World"]
+position = Vector2(438, 226)
+script = ExtResource("11_hint")
+radius = 1.2
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("9_cam")
+
+[node name="WorldGrade" parent="." instance=ExtResource("12_grade")]
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 60
+
+[node name="Black" type="ColorRect" parent="Overlay"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.0235294, 0.027451, 0.0627451, 1)
+
+[node name="StoryUI" type="CanvasLayer" parent="."]
+script = ExtResource("13_ui")
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("14_menu")
+show_icon = false

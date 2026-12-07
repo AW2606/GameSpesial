@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://brn3fs3d23qsk"
+path="res://.godot/imported/code_slot.png-2ecbe19c7d4dfbc48269d03d136e0e03.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/code_slot.png"
+dest_files=["res://.godot/imported/code_slot.png-2ecbe19c7d4dfbc48269d03d136e0e03.image"]
+
+[params]
+

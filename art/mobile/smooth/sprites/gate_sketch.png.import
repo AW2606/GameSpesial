@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://jln5t0e25v36"
+path="res://.godot/imported/gate_sketch.png-969b650819225fbc415593f7d10151e3.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/gate_sketch.png"
+dest_files=["res://.godot/imported/gate_sketch.png-969b650819225fbc415593f7d10151e3.image"]
+
+[params]
+

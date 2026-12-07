@@ -1,0 +1,15 @@
+{
+	"_sumber": "GDD 11.2 — benda umum saja, label berupa nama benda (Lampiran A.3).",
+	"items": [
+		{ "id": "bunga_kuning", "memory": "memory_1", "label": "bunga kuning" },
+		{ "id": "kaus_kaki_kuning", "memory": "memory_1", "label": "kaus kaki kuning" },
+		{ "id": "pensil_kuning", "memory": "memory_2", "label": "pensil kuning" },
+		{ "id": "layang_layang_kuning", "memory": "memory_2", "label": "layang-layang kuning" },
+		{ "id": "selotip_kuning", "memory": "memory_3", "label": "selotip kuning" },
+		{ "id": "bunga_di_jendela", "memory": "memory_3", "label": "bunga di jendela" },
+		{ "id": "pita_kuning", "memory": "memory_4", "label": "pita kuning" },
+		{ "id": "gantungan_kunci_rajut_kuning", "memory": "memory_4", "label": "gantungan kunci rajut kuning" },
+		{ "id": "balon_kuning", "memory": "memory_5", "label": "balon kuning" },
+		{ "id": "bintang_kertas_kuning", "memory": "memory_5", "label": "bintang kertas kuning" }
+	]
+}

@@ -1,0 +1,526 @@
+{
+"res://art/painted/k1/bench.png": [
+140,
+66
+],
+"res://art/painted/k1/branch.png": [
+150,
+50
+],
+"res://art/painted/k1/clouds.png": [
+1273,
+720
+],
+"res://art/painted/k1/dorm_a.png": [
+2800,
+720
+],
+"res://art/painted/k1/dorm_b.png": [
+1280,
+720
+],
+"res://art/painted/k1/far.png": [
+2142,
+720
+],
+"res://art/painted/k1/flowerbed.png": [
+180,
+60
+],
+"res://art/painted/k1/front.png": [
+5984,
+720
+],
+"res://art/painted/k1/ground.png": [
+5200,
+720
+],
+"res://art/painted/k1/mid.png": [
+3240,
+720
+],
+"res://art/painted/k1/mug.png": [
+44,
+44
+],
+"res://art/painted/k1/notebook.png": [
+56,
+40
+],
+"res://art/painted/k1/photo_frame.png": [
+56,
+64
+],
+"res://art/painted/k1/plank.png": [
+220,
+25
+],
+"res://art/painted/k1/puddle.png": [
+300,
+34
+],
+"res://art/painted/k1/sign_board_0.png": [
+150,
+50
+],
+"res://art/painted/k1/sign_board_1.png": [
+150,
+50
+],
+"res://art/painted/k1/sign_board_2.png": [
+150,
+50
+],
+"res://art/painted/k1/sign_post.png": [
+40,
+190
+],
+"res://art/painted/k1/sky.png": [
+1280,
+720
+],
+"res://art/painted/k1/suitcase.png": [
+64,
+95
+],
+"res://art/painted/k1/suitcase_open.png": [
+130,
+70
+],
+"res://art/painted/pal0/clouds.png": [
+2560,
+560
+],
+"res://art/painted/pal0/dorm_building.png": [
+2560,
+1000
+],
+"res://art/painted/pal0/far_city.png": [
+2560,
+800
+],
+"res://art/painted/pal0/grass_front.png": [
+2560,
+176
+],
+"res://art/painted/pal0/house_bg.png": [
+2560,
+1440
+],
+"res://art/painted/pal0/new_room_bg.png": [
+2560,
+1440
+],
+"res://art/painted/pal0/trees_far.png": [
+2560,
+680
+],
+"res://art/painted/pal0/trees_near.png": [
+2560,
+1040
+],
+"res://art/painted/pal1/classroom_bg.png": [
+2560,
+1440
+],
+"res://art/painted/pal1/clouds.png": [
+2560,
+560
+],
+"res://art/painted/pal1/dorm_bg.png": [
+6560,
+1440
+],
+"res://art/painted/pal1/dorm_building.png": [
+2560,
+1000
+],
+"res://art/painted/pal1/far_city.png": [
+2560,
+800
+],
+"res://art/painted/pal1/grass_front.png": [
+2560,
+176
+],
+"res://art/painted/pal1/hall_bg.png": [
+3840,
+1440
+],
+"res://art/painted/pal1/trees_far.png": [
+2560,
+680
+],
+"res://art/painted/pal1/trees_near.png": [
+2560,
+1040
+],
+"res://art/painted/pal2/clouds.png": [
+2560,
+560
+],
+"res://art/painted/pal2/dorm_building.png": [
+2560,
+1000
+],
+"res://art/painted/pal2/far_city.png": [
+2560,
+800
+],
+"res://art/painted/pal2/grass_front.png": [
+2560,
+176
+],
+"res://art/painted/pal2/trees_far.png": [
+2560,
+680
+],
+"res://art/painted/pal2/trees_near.png": [
+2560,
+1040
+],
+"res://art/painted/pal3/clouds.png": [
+2560,
+560
+],
+"res://art/painted/pal3/desk_night.png": [
+2560,
+520
+],
+"res://art/painted/pal3/dorm_bg.png": [
+6560,
+1440
+],
+"res://art/painted/pal3/dorm_building.png": [
+2560,
+1000
+],
+"res://art/painted/pal3/far_city.png": [
+2560,
+800
+],
+"res://art/painted/pal3/grass_front.png": [
+2560,
+176
+],
+"res://art/painted/pal3/meeting_bg.png": [
+2560,
+1440
+],
+"res://art/painted/pal3/new_room_bg.png": [
+2560,
+1440
+],
+"res://art/painted/pal3/trees_far.png": [
+2560,
+680
+],
+"res://art/painted/pal3/trees_near.png": [
+2560,
+1040
+],
+"res://art/smooth/bg/classroom_bg.png": [
+2560,
+1440
+],
+"res://art/smooth/bg/clouds.png": [
+2560,
+560
+],
+"res://art/smooth/bg/desk_night.png": [
+2560,
+520
+],
+"res://art/smooth/bg/dorm_bg.png": [
+6560,
+1440
+],
+"res://art/smooth/bg/dorm_building.png": [
+2560,
+1000
+],
+"res://art/smooth/bg/far_city.png": [
+2560,
+800
+],
+"res://art/smooth/bg/grass_front.png": [
+2560,
+176
+],
+"res://art/smooth/bg/hall_bg.png": [
+3840,
+1440
+],
+"res://art/smooth/bg/house_bg.png": [
+2560,
+1440
+],
+"res://art/smooth/bg/meeting_bg.png": [
+2560,
+1440
+],
+"res://art/smooth/bg/new_room_bg.png": [
+2560,
+1440
+],
+"res://art/smooth/bg/trees_far.png": [
+2560,
+680
+],
+"res://art/smooth/bg/trees_near.png": [
+2560,
+1040
+],
+"res://art/smooth/sprites/banner.png": [
+720,
+104
+],
+"res://art/smooth/sprites/bed.png": [
+280,
+104
+],
+"res://art/smooth/sprites/bench.png": [
+192,
+80
+],
+"res://art/smooth/sprites/book_bound.png": [
+56,
+72
+],
+"res://art/smooth/sprites/books.png": [
+56,
+40
+],
+"res://art/smooth/sprites/box_back.png": [
+176,
+120
+],
+"res://art/smooth/sprites/box_front.png": [
+176,
+56
+],
+"res://art/smooth/sprites/calendar.png": [
+120,
+136
+],
+"res://art/smooth/sprites/calendar_circle.png": [
+52,
+52
+],
+"res://art/smooth/sprites/calendar_dec.png": [
+136,
+152
+],
+"res://art/smooth/sprites/chair.png": [
+48,
+64
+],
+"res://art/smooth/sprites/clothesline.png": [
+480,
+104
+],
+"res://art/smooth/sprites/code_slot.png": [
+24,
+48
+],
+"res://art/smooth/sprites/cup.png": [
+32,
+32
+],
+"res://art/smooth/sprites/cupboard.png": [
+120,
+168
+],
+"res://art/smooth/sprites/desk_lamp.png": [
+48,
+64
+],
+"res://art/smooth/sprites/desk_long.png": [
+1040,
+128
+],
+"res://art/smooth/sprites/desk_mid.png": [
+240,
+112
+],
+"res://art/smooth/sprites/desk_row.png": [
+288,
+64
+],
+"res://art/smooth/sprites/door.png": [
+88,
+160
+],
+"res://art/smooth/sprites/flower_petals.png": [
+28,
+28
+],
+"res://art/smooth/sprites/flower_stem.png": [
+28,
+48
+],
+"res://art/smooth/sprites/gate.png": [
+880,
+520
+],
+"res://art/smooth/sprites/gate_sketch.png": [
+384,
+304
+],
+"res://art/smooth/sprites/gazebo.png": [
+720,
+448
+],
+"res://art/smooth/sprites/gazebo_table.png": [
+280,
+72
+],
+"res://art/smooth/sprites/hang_lamp.png": [
+48,
+160
+],
+"res://art/smooth/sprites/items/balon_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/bintang_kertas_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/bunga_di_jendela.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/bunga_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/gantungan_kunci_rajut_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/kaus_kaki_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/layang_layang_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/pensil_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/pita_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/items/selotip_kuning.png": [
+48,
+48
+],
+"res://art/smooth/sprites/jar.png": [
+256,
+336
+],
+"res://art/smooth/sprites/lab_table.png": [
+720,
+120
+],
+"res://art/smooth/sprites/lamp_glass.png": [
+24,
+16
+],
+"res://art/smooth/sprites/lamp_post.png": [
+56,
+256
+],
+"res://art/smooth/sprites/laptop_closed.png": [
+72,
+16
+],
+"res://art/smooth/sprites/laptop_dark.png": [
+80,
+60
+],
+"res://art/smooth/sprites/laptop_green.png": [
+80,
+60
+],
+"res://art/smooth/sprites/laptop_letters.png": [
+80,
+60
+],
+"res://art/smooth/sprites/laptop_red.png": [
+80,
+60
+],
+"res://art/smooth/sprites/laptop_stickers.png": [
+80,
+60
+],
+"res://art/smooth/sprites/lecturer_table.png": [
+224,
+80
+],
+"res://art/smooth/sprites/lock_screen.png": [
+88,
+144
+],
+"res://art/smooth/sprites/notebook_closed.png": [
+184,
+36
+],
+"res://art/smooth/sprites/notebook_small.png": [
+56,
+20
+],
+"res://art/smooth/sprites/notebook_spread.png": [
+1520,
+840
+],
+"res://art/smooth/sprites/page.png": [
+40,
+48
+],
+"res://art/smooth/sprites/pen.png": [
+24,
+184
+],
+"res://art/smooth/sprites/phone_glow.png": [
+12,
+16
+],
+"res://art/smooth/sprites/railing.png": [
+2560,
+184
+],
+"res://art/smooth/sprites/semicolon.png": [
+120,
+56
+],
+"res://art/smooth/sprites/sticky_notes.png": [
+96,
+32
+],
+"res://art/smooth/sprites/suitcase.png": [
+64,
+88
+],
+"res://art/smooth/sprites/table_small.png": [
+240,
+72
+],
+"res://art/smooth/sprites/tote_bag.png": [
+56,
+64
+],
+"res://art/smooth/sprites/tree_big.png": [
+480,
+680
+],
+"res://art/smooth/sprites/window_frame.png": [
+192,
+176
+]
+}

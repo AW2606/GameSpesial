@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://d35hvqjtbtorj"
+path="res://.godot/imported/door.png-ee053ff4684f521d034164368a540712.image"
+
+[deps]
+
+source_file="res://art/mobile/smooth/sprites/door.png"
+dest_files=["res://.godot/imported/door.png-ee053ff4684f521d034164368a540712.image"]
+
+[params]
+

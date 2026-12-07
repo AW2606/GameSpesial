@@ -1,0 +1,169 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/MainMenu.gd" id="1_m"]
+[ext_resource type="PackedScene" path="res://scenes/shared/ParallaxSky.tscn" id="2_sky"]
+[ext_resource type="Texture2D" path="res://art/bg/clouds.png" id="3_clouds"]
+[ext_resource type="Texture2D" path="res://art/bg/far_city.png" id="4_city"]
+[ext_resource type="Texture2D" path="res://art/bg/trees_far.png" id="5_tfar"]
+[ext_resource type="Texture2D" path="res://art/bg/trees_near.png" id="6_tnear"]
+[ext_resource type="Texture2D" path="res://art/bg/grass_front.png" id="7_grass"]
+[ext_resource type="Script" path="res://scenes/shared/TerrainPolygon.gd" id="8_terrain"]
+[ext_resource type="PackedScene" path="res://scenes/shared/WorldGrade.tscn" id="9_grade"]
+[ext_resource type="Script" path="res://scenes/shared/NotebookMenu.gd" id="10_menu"]
+[ext_resource type="Texture2D" path="res://art/sprites/kuning_body.png" id="11_body"]
+[ext_resource type="Script" path="res://scenes/shared/KuningEyes.gd" id="12_eyes"]
+[ext_resource type="Texture2D" path="res://art/fx/glow.png" id="13_glow"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="StyleBoxEmpty" id="SB_empty"]
+
+[sub_resource type="LabelSettings" id="LS_title"]
+font_size = 44
+font_color = Color(0.969, 0.933, 0.863, 1)
+shadow_size = 6
+shadow_color = Color(0.0431373, 0.0745098, 0.188235, 0.55)
+shadow_offset = Vector2(0, 2)
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_m")
+
+[node name="ParallaxSky" parent="." instance=ExtResource("2_sky")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.86, 0.84, 0.96, 1)
+
+[node name="Clouds" type="Parallax2D" parent="."]
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-3, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="Clouds"]
+modulate = Color(1, 1, 1, 0.85)
+position = Vector2(0, 18)
+texture = ExtResource("3_clouds")
+centered = false
+
+[node name="FarCity" type="Parallax2D" parent="."]
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-1.5, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="FarCity"]
+position = Vector2(0, 94)
+texture = ExtResource("4_city")
+centered = false
+
+[node name="TreesFar" type="Parallax2D" parent="."]
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-3, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="TreesFar"]
+position = Vector2(0, 134)
+texture = ExtResource("5_tfar")
+centered = false
+
+[node name="TreesNear" type="Parallax2D" parent="."]
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-6, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="TreesNear"]
+position = Vector2(0, 52)
+texture = ExtResource("6_tnear")
+centered = false
+
+[node name="Ground" type="StaticBody2D" parent="."]
+script = ExtResource("8_terrain")
+surface = PackedVector2Array(-20, 302, 160, 300, 320, 296, 480, 300, 660, 302)
+bottom = 380.0
+
+[node name="FrontGrass" type="Parallax2D" parent="."]
+repeat_size = Vector2(640, 0)
+autoscroll = Vector2(-12, 0)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="FrontGrass"]
+modulate = Color(1, 1, 1, 0.92)
+position = Vector2(0, 318)
+texture = ExtResource("7_grass")
+centered = false
+
+[node name="WorldGrade" parent="." instance=ExtResource("9_grade")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 60
+
+[node name="Title" type="Label" parent="UI"]
+offset_left = 40.0
+offset_top = 42.0
+offset_right = 600.0
+offset_bottom = 110.0
+text = "Takdir yang Tak Menyapa"
+label_settings = SubResource("LS_title")
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="UI"]
+offset_left = 245.0
+offset_top = 168.0
+offset_right = 395.0
+offset_bottom = 290.0
+theme_override_constants/separation = 12
+
+[node name="Mulai" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(0, 26)
+theme_override_colors/font_color = Color(0.969, 0.933, 0.863, 0.85)
+theme_override_colors/font_focus_color = Color(1, 0.945, 0.659, 1)
+theme_override_colors/font_hover_color = Color(1, 0.945, 0.659, 1)
+theme_override_colors/font_disabled_color = Color(0.6, 0.58, 0.7, 0.4)
+theme_override_styles/focus = SubResource("SB_empty")
+text = "Mulai"
+flat = true
+
+[node name="Lanjutkan" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(0, 26)
+theme_override_colors/font_color = Color(0.969, 0.933, 0.863, 0.85)
+theme_override_colors/font_focus_color = Color(1, 0.945, 0.659, 1)
+theme_override_colors/font_hover_color = Color(1, 0.945, 0.659, 1)
+theme_override_colors/font_disabled_color = Color(0.6, 0.58, 0.7, 0.4)
+theme_override_styles/focus = SubResource("SB_empty")
+text = "Lanjutkan"
+flat = true
+
+[node name="Pengaturan" type="Button" parent="UI/Buttons"]
+custom_minimum_size = Vector2(0, 26)
+theme_override_colors/font_color = Color(0.969, 0.933, 0.863, 0.85)
+theme_override_colors/font_focus_color = Color(1, 0.945, 0.659, 1)
+theme_override_colors/font_hover_color = Color(1, 0.945, 0.659, 1)
+theme_override_colors/font_disabled_color = Color(0.6, 0.58, 0.7, 0.4)
+theme_override_styles/focus = SubResource("SB_empty")
+text = "Pengaturan"
+flat = true
+
+[node name="Hopper" type="Node2D" parent="UI"]
+position = Vector2(320, 160)
+
+[node name="Glow" type="Sprite2D" parent="UI/Hopper"]
+modulate = Color(1, 0.824, 0.247, 0.35)
+texture_filter = 2
+material = SubResource("Mat_add")
+position = Vector2(0, -8)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("13_glow")
+
+[node name="Body" type="Node2D" parent="UI/Hopper"]
+
+[node name="Sprite" type="Sprite2D" parent="UI/Hopper/Body"]
+position = Vector2(0, -8)
+texture = ExtResource("11_body")
+
+[node name="Eyes" type="Node2D" parent="UI/Hopper/Body"]
+position = Vector2(0, -8)
+script = ExtResource("12_eyes")
+
+[node name="NotebookMenu" type="CanvasLayer" parent="."]
+script = ExtResource("10_menu")
+show_icon = false
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c6r83yhku1cx"
+path="res://.godot/imported/new_room_bg.png-90a7450df54b590656ae5613455d7ed9.image"
+
+[deps]
+
+source_file="res://art/mobile/painted/pal3/new_room_bg.png"
+dest_files=["res://.godot/imported/new_room_bg.png-90a7450df54b590656ae5613455d7ed9.image"]
+
+[params]
+

@@ -31,11 +31,18 @@ func do_home_corners(_beat: Dictionary) -> void:
 		$World.add_child(t)
 		var h := HintGlow.new()
 		h.position = CORNERS[i] + Vector2(0, -6)
-		h.radius = 0.8
+		h.radius = 1.05
 		h.delay = 0.0
 		$World.add_child(h)
 		h.activate()
-		t.touched.connect(func(_k): _light_corner(t, h, i))
+		var m := _CornerMark.new()
+		m.position = CORNERS[i]
+		m.phase = i * 0.9
+		$World.add_child(m)
+		t.touched.connect(func(_k):
+			if t.enabled:
+				m.fade()
+			_light_corner(t, h, i))
 		_corner_nodes.append(t)
 	while _corners_done < CORNERS.size():
 		await get_tree().process_frame
@@ -98,3 +105,54 @@ func debug_complete() -> void:
 		return
 	if adwa.global_position.x < 350.0:
 		adwa.global_position.x = 350.0
+
+
+## Penanda sudut yang lebih jelas tapi tetap lembut: riak cahaya di tanah, kilau kecil naik,
+## dan bintang mungil yang mengangguk di atasnya. Memudar saat sudut sudah disapa.
+class _CornerMark extends Node2D:
+	const C := Color(1.0, 0.8, 0.3)
+	var phase := 0.0
+	var _t := 0.0
+	var _a := 0.0
+	var _target := 1.0
+
+	func _ready() -> void:
+		z_index = 2
+
+	func fade() -> void:
+		_target = 0.0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		_a = move_toward(_a, _target, delta * 1.2)
+		if _a <= 0.0 and _target == 0.0:
+			queue_free()
+			return
+		queue_redraw()
+
+	func _draw() -> void:
+		var t := _t + phase
+		# riak di tanah: dua elips mengembang lalu memudar
+		for k in 2:
+			var u := fmod(t / 1.8 + k * 0.5, 1.0)
+			var rx := 8.0 + 22.0 * u
+			var col := Color(C, _a * 0.75 * (1.0 - u))
+			draw_set_transform(Vector2(0, 2), 0.0, Vector2(1.0, 0.32))
+			draw_arc(Vector2.ZERO, rx, 0.0, TAU, 40, col, 2.0 / 0.32 * 0.5, true)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		# kilau kecil naik pelan
+		for k in 4:
+			var v := fmod(t * 0.45 + k * 0.25, 1.0)
+			var x := sin(k * 2.1 + t * 1.3) * 9.0
+			var p := Vector2(x, -4.0 - v * 34.0)
+			draw_circle(p, 1.3, Color(C, _a * 0.7 * sin(v * PI)))
+		# bintang mungil yang mengangguk
+		var sy := -40.0 + sin(t * 2.6) * 2.5
+		var r := 4.2 + 0.6 * sin(t * 2.6)
+		var pts := PackedVector2Array()
+		for k in 8:
+			var ang := k * PI / 4.0 - PI / 2.0
+			var rr := r if k % 2 == 0 else r * 0.38
+			pts.append(Vector2(0, sy) + Vector2(cos(ang), sin(ang)) * rr)
+		draw_circle(Vector2(0, sy), r * 1.6, Color(C, _a * 0.18))
+		draw_colored_polygon(pts, Color(1.0, 0.86, 0.35, _a * 0.9))

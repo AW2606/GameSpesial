@@ -86,7 +86,7 @@ func _initialize() -> void:
 	await _shot("3_atur")
 	var moved: Vector2 = controls.button_pos("jump")
 	_check(moved.distance_to(jump0 + Vector2(-90, -50)) < 3.0, "tombol lompat ikut digeser jari (%s → %s)" % [jump0, moved])
-	_check(absf(float(controls._button("jump")["r"]) - 32.0 * 1.4) < 0.1, "ukuran tombol membesar")
+	_check(absf(float(controls._button("jump")["r"]) - controls.R_JUMP * 1.4) < 0.1, "ukuran tombol membesar")
 
 	# 4. Back saat mengatur = selesai, kembali ke menu, tersimpan
 	root.propagate_notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)

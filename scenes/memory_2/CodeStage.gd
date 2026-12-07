@@ -60,7 +60,8 @@ func _ready() -> void:
 	_build_lines()
 	_place_semi(0)
 	var sy := LINE_Y0 - SLOT_LINE * LINE_GAP
-	slot.position = Vector2(_line_end[SLOT_LINE] + 6.0, sy - 6.0)
+	slot.position = Vector2(_line_end[SLOT_LINE] + 4.0, sy + 6.0)   # tepat di ujung kode, sejajar huruf
+	slot_zone.position = Vector2(2.0, -12.0)                          # area sentuh tetap di atas baris, tempat Kuning berdiri
 	semi_area.body_entered.connect(_on_semi_touched)
 	slot_zone.body_entered.connect(_on_slot_entered)
 
@@ -270,5 +271,5 @@ func debug_complete() -> void:
 	if not _caught:
 		_catch()
 	if not _placed:
-		kuning.global_position = slot.global_position + Vector2(0, 4)
+		kuning.global_position = slot_zone.global_position
 		_place()

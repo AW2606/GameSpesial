@@ -143,3 +143,13 @@ Mengikuti GDD 13.1. Ada beberapa tambahan:
 - `shaders/page_turn.gdshader` untuk transisi halaman
 
 Partikel memakai `CPUParticles2D`, bukan GPU, supaya aman di ekspor web dan renderer Compatibility.
+
+## Lompat dua kali (sejak awal)
+- `Kuning.can_double_jump()` kini hanya mengikuti `allow_double_jump` (bawaan `true`), jadi aktif sejak Pembuka/Kenangan 1. Layar puzzle Laptop (K4) dan Phone (K5) tetap mematikannya.
+- Lompatan kedua memakai `_double_jump_fx()`: salto 360° ke arah hadap, badan "pop" memantul, mata tersenyum, kilau kuning, bunyi pip tinggi. Salto dilewati bila "kurangi gerakan" aktif.
+- Uji singkat: `--path . --resolution 1280x720 -s scenes/test/test_double_jump.gd`.
+
+## Panduan kontrol pertama + tombol lebih besar
+- `scenes/shared/ControlsGuide.gd`: gelembung kuning (font Nunito tebal, wajah Kuning kecil) muncul saat Kuning pertama bisa digerakkan di Pembuka. HP: menunjuk tombol ◀ ▶ dan lompat; PC: kartu di kanan atas. Isi: jalan, lompat, 2× = lompat dua kali, tahan = lebih tinggi. Hilang setelah ±4 lompatan (min. 5 dtk), maks. 30 dtk, atau ketuk "Oke!".
+- Tombol sentuh bawaan diperbesar (`R_MOVE` 32, `R_JUMP` 38) dan ◀ ▶ diberi celah `MOVE_GAP` 22.
+- Uji singkat: `-s scenes/test/test_guide.gd [-- --mobile]`.

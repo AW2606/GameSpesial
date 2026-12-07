@@ -131,6 +131,7 @@ func _physics_process(delta: float) -> void:
 		_air_jumps -= 1
 		_do_jump()
 		_ink_splash()
+		_double_jump_fx()
 
 	# lepas tombol lebih awal = lompatan pendek
 	var holding := (can_control and Input.is_action_pressed("action")) or _touch_jump_held
@@ -175,12 +176,34 @@ func _do_jump() -> void:
 	jumped.emit()
 
 
-## Kemampuan lompat dua kali: mulai Kenangan Kedua.
+## Lompat dua kali: aktif sejak awal (barang di tempat tinggi jadi mudah diambil).
+## Hanya dimatikan di layar yang puzzle-nya bergantung padanya (allow_double_jump = false).
 func can_double_jump() -> bool:
-	if not allow_double_jump:
-		return false
-	var m := StoryRunner.current_memory
-	return m in ["memory_2", "memory_3", "memory_4", "memory_5", "epilogue"] or GameState.get_flag("ability_double_jump", false)
+	return allow_double_jump
+
+
+var _flip_tween: Tween
+
+## Lompatan kedua yang lucu: salto kecil ke arah hadap, badan "pop" memantul, mata tersenyum,
+## kilau kuning dan bunyi pip bernada tinggi.
+func _double_jump_fx() -> void:
+	_kick_scale(Vector2(1.32, 0.72), 0.34)
+	eyes.flash("happy", 0.6)
+	AudioManager.play_sfx(Synth.pip(1174.66), -9.0)
+	Fx.burst(get_parent(), global_position + Vector2(0, -8) * size_scale, Color(1.0, 0.9, 0.5), 6)
+	if GameState.reduce_motion():
+		return
+	if _flip_tween:
+		_flip_tween.kill()
+	body.rotation = 0.0
+	eyes.rotation = 0.0
+	var turn := TAU * float(facing)
+	_flip_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_flip_tween.tween_property(body, "rotation", turn, 0.42)
+	_flip_tween.tween_property(eyes, "rotation", turn, 0.42)
+	_flip_tween.chain().tween_callback(func():
+		body.rotation = 0.0
+		eyes.rotation = 0.0)
 
 
 ## Cipratan tinta kecil saat lompat kedua.

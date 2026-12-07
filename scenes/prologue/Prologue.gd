@@ -16,6 +16,8 @@ extends MemoryScene
 
 const PEN_REST := Vector2(470, 190)
 
+var _guide: ControlsGuide
+
 
 func _ready() -> void:
 	memory_id = "prologue"
@@ -156,6 +158,7 @@ func do_ink_drop_birth(_beat: Dictionary) -> void:
 	kuning.set_process(true)
 	kuning.control_enabled = true
 	unlock()
+	_guide = ControlsGuide.show_for(kuning)   # panduan kontrol pertama: jalan, lompat, 2×, tahan
 
 
 # 0.5 — bermain sebentar, lalu gambar gerbang berkilau dan Kuning masuk ke dalamnya
@@ -170,6 +173,8 @@ func do_enter_page(_beat: Dictionary) -> void:
 	await gate_zone.wait_enter()
 	objective_done()
 	hint.deactivate()
+	if is_instance_valid(_guide):
+		_guide.close()
 	lock()
 	kuning.emote("!")
 	AudioManager.chime(1479.98)

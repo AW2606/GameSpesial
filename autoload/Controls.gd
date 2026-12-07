@@ -32,8 +32,10 @@ const TOUCH := {
 	"Klik": "Ketuk",
 }
 
-const R_MOVE := 27.0
-const R_JUMP := 32.0
+const R_MOVE := 32.0
+const R_JUMP := 38.0
+## Jarak kosong antar tepi tombol ◀ dan ▶ supaya jari tidak mengenai keduanya
+const MOVE_GAP := 22.0
 ## Kelonggaran sentuhan di luar lingkaran tombol (satuan layar 360-tinggi; ±40 px di HP 1080p)
 const TOUCH_SLACK := 13.0
 
@@ -126,7 +128,7 @@ func _layout() -> void:
 	var rj := R_JUMP * k
 	var defaults := {
 		"left": Vector2(19.0 + rm, 345.0 - rm),
-		"right": Vector2(19.0 + rm * 3.0 + 12.0, 345.0 - rm),
+		"right": Vector2(19.0 + rm * 3.0 + MOVE_GAP, 345.0 - rm),
 		"jump": Vector2(vw - 18.0 - rj, 342.0 - rj),
 	}
 	for b in _buttons:
@@ -149,7 +151,8 @@ func _separate(custom: Dictionary, vw: float) -> void:
 			for j in range(i + 1, _buttons.size()):
 				var a: Dictionary = _buttons[i]
 				var b: Dictionary = _buttons[j]
-				var need := float(a["r"]) + float(b["r"]) + 8.0
+				var both_move := str(a["name"]) != "jump" and str(b["name"]) != "jump"
+				var need := float(a["r"]) + float(b["r"]) + (MOVE_GAP if both_move else 8.0)
 				var d: Vector2 = b["pos"] - a["pos"]
 				if d.length() >= need:
 					continue

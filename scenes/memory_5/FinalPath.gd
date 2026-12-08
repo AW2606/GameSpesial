@@ -41,13 +41,28 @@ func do_final_walk(_beat: Dictionary) -> void:
 	hasya.walk_to(MEET_HASYA, 18.0)
 	var motif := false
 	var shown := false
+	var echo_idx := 0
+	var echoes := [
+		[260.0, "Gerbang pertama di pagi yang dingin…"],
+		[175.0, "Titik koma yang akhirnya ketemu…"],
+		[95.0, "Hampir — yang kali ini tidak berhenti di tengah jalan."],
+	]
+	var ov := Fx.create_romance_overlay(self)
 	while true:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 		var d := hasya.global_position.x - adwa.global_position.x
+		Fx.set_romance_intensity(ov, clampf(1.0 - absf(d) / 220.0, 0.0, 1.0))
+		if echo_idx < echoes.size() and d < float(echoes[echo_idx][0]):
+			_spawn_memory_echo(str(echoes[echo_idx][1]), Vector2((adwa.global_position.x + hasya.global_position.x) * 0.5, 198.0 - (echo_idx % 2) * 18.0))
+			AudioManager.piano_note(AudioManager.HASYA_THEME[echo_idx % AudioManager.HASYA_THEME.size()], -15.0)
+			echo_idx += 1
 		if not motif and d < MOTIF_DIST:
 			motif = true
 			AudioManager.duck_music(-10.0, 2.0)
 			await wait(0.8)
+			if not is_inside_tree():
+				return
 			AudioManager.hasya_motif3()           # dua nada… lalu nada ketiga
 		if not shown and d < SAPA_DIST:
 			shown = true
@@ -58,16 +73,54 @@ func do_final_walk(_beat: Dictionary) -> void:
 			break
 	adwa.play("down")              # menatap sepatu, seperti dulu
 	hasya.play("idle")
+	var wait_spark := 0.0
 	while not _pressed:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
+		wait_spark += get_process_delta_time()
+		if wait_spark >= 1.1:
+			wait_spark = 0.0
+			Fx.burst($World, adwa.global_position + Vector2(randf_range(-12.0, 18.0), -28.0), Color("#FFE28A"), 5)
+	AudioManager.haptic(45)
+	if kuning:
+		kuning.emote("♪", 2.2)
 	sapa.bloom()
+	Fx.set_romance_intensity(ov, 0.0)
+	if is_instance_valid(ov.get("layer")):
+		(ov.get("layer") as Node).queue_free()
+
+
+func _spawn_memory_echo(text: String, pos: Vector2) -> void:
+	var l := Label.new()
+	l.text = "“%s”" % text
+	l.add_theme_font_override("font", UiFonts.HAND)
+	l.add_theme_font_size_override("font_size", 14)
+	l.add_theme_color_override("font_color", Color("#FFF3D0"))
+	l.add_theme_color_override("font_outline_color", Color(0.12, 0.1, 0.22, 0.72))
+	l.add_theme_constant_override("outline_size", 3)
+	l.position = pos - Vector2(120.0, 0.0)
+	l.size = Vector2(240.0, 24.0)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.modulate.a = 0.0
+	$World.add_child(l)
+	var tw := l.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(l, "modulate:a", 0.78, 0.7)
+	tw.tween_property(l, "position:y", pos.y - 24.0, 3.6)
+	tw.chain().tween_property(l, "modulate:a", 0.0, 0.9)
+	tw.chain().tween_callback(l.queue_free)
 
 
 func do_greet(_beat: Dictionary) -> void:
 	lock()
+	adwa.face_target(hasya)
+	hasya.face_target(adwa)
 	adwa.play("idle")              # mengangkat kepala
 	await wait(0.6)
 	adwa.play("wave")
+	var mid := Vector2((adwa.global_position.x + hasya.global_position.x) * 0.5, 294.0)
+	Fx.ripple($World, mid)
+	Fx.heartbeat_vignette(self, 2.4)
+	Fx.hasya_petals($World, Rect2(adwa.global_position.x - 100.0, 80.0, 320.0, 200.0), 28)
 	AudioManager.chime(1174.66)
 	await wait(1.0)
 	unlock()
@@ -78,12 +131,18 @@ func do_nod(_beat: Dictionary) -> void:
 	adwa.play("idle")
 	await wait(0.6)
 	await hasya.nod()
+	hasya.play("wave")
 	await wait(0.2)
 	# melodi utuh untuk pertama kalinya; langit berubah keemasan
 	AudioManager.play_hasya_theme()
 	AudioManager.warm_swell()
 	GameState.set_warmth(1.0, 4.0)
-	await camera.focus_on(Vector2((adwa.global_position.x + hasya.global_position.x) / 2.0, 250), 1.25, 3.0)
+	Fx.heartbeat_vignette(self, 3.0)
+	var center := Vector2((adwa.global_position.x + hasya.global_position.x) / 2.0, 250)
+	Fx.ripple($World, Vector2(center.x, 294.0))
+	Fx.celebrate($World, center + Vector2(0, -14))
+	Fx.ambient_motes($World, Rect2(adwa.global_position.x - 160.0, 60.0, 360.0, 220.0), "fireflies", 26)
+	await camera.focus_on(center, 1.25, 3.0)
 	await wait(1.6)
 	kuning.emote("♪", 2.0)
 	await wait(3.0)

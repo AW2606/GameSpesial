@@ -9,6 +9,10 @@ extends MemoryScene
 
 
 func do_sit_down(_beat: Dictionary) -> void:
+	adwa.face_target(hasya)
+	hasya.face_target(adwa)
+	Fx.sunbeam($World, Vector2(321.0, 60.0), 96.0, 210.0, 240.0, 0.0, Color("#FFE8B8"), 0.14)
+	Fx.ambient_motes($World, Rect2(180.0, 110.0, 280.0, 160.0), "dust", 18)
 	await wait(1.4)
 	lock()
 	AudioManager.duck_music(-6.0, 2.0)
@@ -27,6 +31,7 @@ func do_questions(beat: Dictionary) -> void:
 		await wait(0.5)
 		_note_emote()
 		await ui.show_wave("hasya")
+		Fx.burst($World, (adwa.global_position + hasya.global_position) * 0.5 + Vector2(0, -34), Color("#FFD89E"), 7)
 		await hasya.nod()
 		adwa.play("sit")
 		await wait(0.6)

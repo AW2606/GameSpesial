@@ -314,7 +314,11 @@ func _sparkle(at: Vector2) -> void:
 	p.position = at
 	code_root.add_child(p)
 	p.emitting = true
-	get_tree().create_timer(2.0).timeout.connect(p.queue_free)
+	var tree := get_tree()
+	if tree:
+		tree.create_timer(2.0).timeout.connect(func():
+			if is_instance_valid(p):
+				p.queue_free())
 
 
 func _try_run() -> void:
@@ -360,7 +364,8 @@ func do_run_silent(_beat: Dictionary) -> void:
 	_run_enabled = true
 	run_hint.activate()
 	while not _ran:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	await _execute(false)
 	await wait(1.0)
 	kuning.emote("…", 1.8)
@@ -372,7 +377,8 @@ func do_run_brave(_beat: Dictionary) -> void:
 	_run_enabled = false
 	_bool_hint.activate()
 	while not _ran:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	await _execute(true)
 	await wait(1.0)
 	kuning.emote("♪")

@@ -9,6 +9,15 @@ const CREDIT_STORY := "Adwa"
 const CREDIT_FOR := "Hasya"
 const CREDIT_DATE := "8 Desember 2026"
 
+const DEDICATION_TITLE := "Untukmu, di balik layar ini"
+const DEDICATION_LINES: Array[String] = [
+	"Terima kasih sudah berjalan pelan bersama Kuning, menyusuri setiap kenangan dari gerbang pertama sampai senja di jalan setapak.",
+	"Setiap hal kuning kecil yang kamu kumpulkan di sini adalah pengingat betapa detail-detail sederhana tentangmu selalu tinggal lebih lama.",
+	"Tidak ada yang perlu buru-buru. Kamu boleh memutar ulang kenangan atau lagunya kapan saja kamu mau.",
+	"Selamat ulang tahun, Hasya. Semoga langkahmu selalu ringan, hangat, dan dikelilingi hal-hal baik.",
+]
+const DEDICATION_SIGN := "— %s · %s"
+
 const SAVE_PATH := "user://save.json"
 const SETTINGS_PATH := "user://settings.json"
 const SAVE_VERSION := 1

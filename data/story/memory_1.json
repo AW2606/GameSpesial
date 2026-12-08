@@ -90,6 +90,13 @@
 			"type": "objective_done"
 		},
 		{
+			"id": "1.2g",
+			"type": "bridge",
+			"text": "Asrama TB2, siang menjelang sore.",
+			"sub": "Bangunan empat lantai di antara pepohonan yang bergerak pelan. Di lantai tiga nanti, kamar kecil itu akan menjadi rumah baru Adwa.",
+			"scene": "Dorm"
+		},
+		{
 			"id": "1.3o",
 			"scene": "Dorm",
 			"type": "objective",
@@ -224,6 +231,7 @@
 			"drops": 12,
 			"after": {
 				"type": "note",
+				"if_note_missing": "n02",
 				"pause_after": 2.0,
 				"text": "Hujan turun tiba-tiba sore tadi. Aku lari ke gedung asrama dengan tas di atas kepala dan, anehnya, tertawa sepanjang jalan."
 			}
@@ -236,7 +244,7 @@
 			"id": "1.6y",
 			"type": "bridge",
 			"text": "Malamnya, di balkon lantai tiga.",
-			"sub": "Setiap akhir pekan ada telepon dari rumah. Adwa selalu mencari sudut yang agak sepi untuk mengangkatnya."
+			"sub": "Setiap akhir pekan ada telepon dari rumah. Dari sini terlihat asrama TB4 dan lampu-lampu kota di kejauhan."
 		},
 		{
 			"id": "1.6p",

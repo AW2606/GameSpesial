@@ -10,6 +10,7 @@ extends Node2D
 @onready var menu: NotebookMenu = $NotebookMenu
 
 const STROLL := "res://scenes/epilogue/Stroll.tscn"
+const DEDICATION_ENVELOPE := preload("res://scenes/shared/DedicationEnvelope.gd")
 
 var _target: Button
 var _hop_t := 0.0
@@ -24,18 +25,33 @@ func _ready() -> void:
 	AudioManager.clear_ambience(2.0, ["wind"])
 	title.add_theme_font_override("font", UiFonts.HAND)
 	var all: Array[Button] = [btn_start, btn_continue, btn_settings]
-	# setelah Penutup (GDD 9.6 langkah 7): "Baca catatan" dan "Jalan-jalan"
+	# setelah Penutup (GDD 9.6 langkah 7): "Baca catatan", "Jalan-jalan", "Musik", "Surat penutup"
 	var finished: bool = GameState.get_flag("epilogue_done")
+	if finished or GameState.can_continue() or GameState.get_flag("prologue_done"):
+		var chapters := _extra_button("Pilih kenangan")
+		chapters.pressed.connect(func(): menu.open("kisah"))
+		all.append(chapters)
 	if finished:
 		var read := _extra_button("Baca catatan")
 		read.pressed.connect(func(): menu.open("catatan"))
+		var music_btn := _extra_button("Musik")
+		music_btn.pressed.connect(func(): menu.open("musik"))
+		var letter_btn := _extra_button("Surat penutup")
+		letter_btn.pressed.connect(_on_dedication)
 		var stroll := _extra_button("Jalan-jalan")
 		stroll.pressed.connect(_on_stroll)
 		all.append(read)
+		all.append(music_btn)
+		all.append(letter_btn)
 		all.append(stroll)
+	if all.size() >= 5:
+		buttons.add_theme_constant_override("separation", 3)
+		buttons.position.y = 152.0
 	for b in all:
 		b.add_theme_font_override("font", UiFonts.UI)
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_size_override("font_size", 12 if all.size() >= 5 else 14)
+		if all.size() >= 5:
+			b.custom_minimum_size.y = 20
 		b.focus_entered.connect(_on_focus.bind(b))
 		b.mouse_entered.connect(_on_hover.bind(b))
 	btn_continue.disabled = finished or not (GameState.can_continue() and StoryRunner.has_beats(GameState.current_memory))
@@ -71,6 +87,20 @@ func _on_stroll() -> void:
 	_leaving = true
 	AudioManager.chime(1174.66)
 	SceneRouter.goto(STROLL, 1.2)
+
+
+func _on_dedication() -> void:
+	if _leaving:
+		return
+	var cl := CanvasLayer.new()
+	cl.layer = 90
+	add_child(cl)
+	var env := DEDICATION_ENVELOPE.new()
+	cl.add_child(env)
+	AudioManager.piano_note(587.33, -12.0)
+	await env.present()
+	if is_instance_valid(cl):
+		cl.queue_free()
 
 
 func _on_hover(b: Button) -> void:

@@ -145,7 +145,8 @@ func _spawn_tape() -> void:
 func do_pack_boxes(_beat: Dictionary) -> void:
 	_hint.activate()
 	while _packed < ITEMS.size():
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	_hint.deactivate()
 	await wait(2.6)
 	_spawn_tape()

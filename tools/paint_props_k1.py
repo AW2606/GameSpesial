@@ -104,13 +104,58 @@ def bench():
 
 
 def branch():
-    im = Image.new("RGBA", (150, 50), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.line([(0, 30), (60, 24), (148, 22)], fill=(90, 70, 72), width=10)
-    d.line([(0, 28), (60, 22), (148, 20)], fill=(140, 112, 100), width=3)
-    for (x, y, r) in [(30, 14, 12), (70, 10, 14), (110, 12, 12), (140, 16, 9)]:
-        d.ellipse((x - r, y - r, x + r, y + r * 0.8), fill=(120, 170, 120))
-        d.ellipse((x - r * 0.6, y - r, x + r * 0.4, y), fill=(176, 214, 150))
+    # Pohon rendah kampus (skala 0.5 di x=905, y=236; tanah di y_world=300 -> iy=128; platform iy=24).
+    im = Image.new("RGBA", (220, 144), (0, 0, 0, 0))
+    leaf_layer = Image.new("RGBA", (220, 144), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(leaf_layer)
+    # Rimbun daun belakang lembut bergaya cat air
+    blobs_back = [
+        (140, 18, 22, 16, (98, 140, 114, 215)),
+        (178, 22, 26, 18, (92, 134, 110, 220)),
+        (196, 38, 18, 14, (104, 146, 118, 200)),
+        (106, 20, 18, 13, (106, 148, 120, 205)),
+        (58, 22, 16, 12, (104, 146, 118, 195)),
+    ]
+    for (cx, cy, rx, ry, col) in blobs_back:
+        ld.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=col)
+    leaf_layer = leaf_layer.filter(ImageFilter.GaussianBlur(1.4))
+    im.alpha_composite(leaf_layer)
+
+    # Batang utama tertanam di tanah (iy=132 -> y_world=302) dan bercabang kokoh ke kiri di iy=24
+    trunk = Image.new("RGBA", (220, 144), (0, 0, 0, 0))
+    td = ImageDraw.Draw(trunk)
+    # Bayangan rumput/akar di pangkal batang
+    td.ellipse((140, 124, 194, 140), fill=(72, 108, 86, 190))
+    # Batang & akar melebar
+    td.polygon([(158, 26), (176, 26), (179, 132), (153, 132)], fill=(86, 66, 68, 255))
+    td.polygon([(164, 30), (174, 30), (176, 130), (165, 130)], fill=(112, 88, 84, 255))
+    # Cabang kanan kecil & dahan pijakan utama ke kiri (iy=24)
+    td.line([(170, 38), (196, 24)], fill=(86, 66, 68, 255), width=7)
+    td.line([(168, 30), (104, 26), (16, 28)], fill=(82, 62, 64, 255), width=11)
+    # Tepi terang hangat (menandakan dahan dapat dipijak)
+    td.line([(164, 24), (102, 21), (14, 24)], fill=(198, 166, 132, 255), width=3)
+    td.line([(146, 21), (18, 23)], fill=EDGE, width=2)
+    # Ranting tipis di ujung kiri
+    td.line([(40, 26), (22, 16)], fill=(96, 74, 72, 230), width=4)
+    im.alpha_composite(trunk.filter(ImageFilter.GaussianBlur(0.4)))
+
+    # Rimbun daun depan + kuncup kuning lembut di sekitar dahan
+    fg_leaves = Image.new("RGBA", (220, 144), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fg_leaves)
+    blobs_fg = [
+        (162, 16, 20, 12, (132, 178, 132, 230)),
+        (188, 26, 16, 11, (144, 188, 138, 225)),
+        (124, 16, 15, 10, (138, 182, 136, 220)),
+        (82, 18, 13, 9, (148, 192, 140, 215)),
+        (34, 18, 11, 8, (152, 196, 142, 210)),
+        (166, 124, 14, 7, (118, 162, 118, 225)),
+        (150, 127, 10, 6, (142, 184, 132, 220)),
+    ]
+    for (cx, cy, rx, ry, col) in blobs_fg:
+        fd.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=col)
+    for (fx, fy) in [(48, 16), (92, 14), (144, 12), (184, 22)]:
+        fd.ellipse((fx - 3, fy - 3, fx + 3, fy + 3), fill=(252, 228, 144, 235))
+    im.alpha_composite(fg_leaves.filter(ImageFilter.GaussianBlur(0.9)))
     save(im, "branch")
 
 

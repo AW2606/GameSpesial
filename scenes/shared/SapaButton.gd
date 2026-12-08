@@ -241,11 +241,18 @@ func almost() -> void:
 	tw.tween_property(_almost_label, "modulate:a", 1.0, 1.0).set_delay(0.5)
 	tw.tween_property(_almost_label, "position:y", REST_Y - 27.0, 1.6).from(REST_Y - 22.0).set_delay(0.5)
 	await tw.finished
-	await get_tree().create_timer(2.2).timeout
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return
+	await tree.create_timer(2.2).timeout
+	if not is_inside_tree():
+		return
 	var out := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 	out.tween_property(_root, "modulate:a", 0.0, 1.5)
 	out.tween_property(_almost_label, "modulate:a", 0.0, 1.5)
 	await out.finished
+	if not is_inside_tree():
+		return
 	_reset_hidden()
 	finished.emit("almost")
 

@@ -71,10 +71,10 @@ def part_a():
         P.over(c, P.canvas(pw, ph, P.hexc(col)), px(136) + int(rng.uniform(0, 190)), px(LOBBY_Y - 194) + int(rng.uniform(0, 80)))
 
     def tb2(d, s):
-        f = ImageFont.truetype(HAND, int(30 * s))
-        d.rounded_rectangle((0, 0, 110 * s, 44 * s), 8 * s, fill=(255, 248, 234, 255), outline=(120, 90, 80, 255), width=int(3 * s))
-        d.text((16 * s, 2 * s), "TB2", font=f, fill=(70, 56, 90, 255))
-    P.over(c, P.pil(110, 46, tb2), px(150), px(LOBBY_Y - 250))
+        f = ImageFont.truetype(HAND, int(px(30) * s))
+        d.rounded_rectangle((0, 0, px(110) * s, px(44) * s), px(8) * s, fill=(255, 248, 234, 255), outline=(120, 90, 80, 255), width=int(px(3) * s))
+        d.text((px(16) * s, px(2) * s), "TB2", font=f, fill=(70, 56, 90, 255))
+    P.over(c, P.pil(px(110), px(46), tb2), px(150), px(LOBBY_Y - 250))
 
     # ---- lantai lobi (ubin)
     fl = P.panel(px(STAIR_X0 + 10), H - px(LOBBY_Y), "#C9AFA6", "#8E7584", seed=37, edge="#FFF0E0")
@@ -100,17 +100,16 @@ def part_a():
         blk[px(3):px(STAIR_H), :, :3] *= 1.05
         P.over(c, blk, px(x), px(top))
         P.over(c, P.canvas(px(STAIR_W), px(2), P.hexc("#6A4A50", 0.5)), px(x), px(top + STAIR_H))
-    # pegangan tangga
+    # pegangan tangga (dikunci persis di tiap anak tangga 2x)
     def rail(d, s):
-        x0, y0 = STAIR_X0 * s, (LOBBY_Y - 30) * s
-        x1, y1 = CORR_X0 * s, (CORR_Y - 30) * s
-        d.line([(0, y0 - 0), (x1 - x0, y1)], fill=(120, 84, 80, 255), width=int(5 * s))
+        x0, y0 = px(STAIR_X0) * s, px(LOBBY_Y - 30) * s
+        x1, y1 = px(CORR_X0) * s, px(CORR_Y - 30) * s
+        d.line([(0, y0), (x1 - x0, y1)], fill=(120, 84, 80, 255), width=int(px(5) * s))
         for i in range(STAIRS + 1):
-            bx = i * STAIR_W * s
+            bx = px(i * STAIR_W) * s
             by_top = y0 + (y1 - y0) * i / STAIRS
-            d.line([(bx, by_top), (bx, by_top + 30 * s)], fill=(140, 104, 96, 255), width=int(3 * s))
-        d.line([(x1 - x0, y1), ((A_W - STAIR_X0) * s, y1)], fill=(120, 84, 80, 0), width=1)
-    rl = P.pil(CORR_X0 - STAIR_X0 + 4, 360, rail)
+            d.line([(bx, by_top), (bx, by_top + px(30) * s)], fill=(140, 104, 96, 255), width=int(px(3) * s))
+    rl = P.pil(px(CORR_X0 - STAIR_X0 + 4), px(360), rail)
     P.over(c, rl, px(STAIR_X0), 0)
 
     # ---- lorong lantai tiga: jendela sore, pintu kamar, jemuran, rak sepatu
@@ -125,24 +124,29 @@ def part_a():
         d3 = P.panel(px(46), px(86), "#B88C72", "#8B6658", seed=60 + x, edge="#E9C3A4")
         P.over(c, d3, px(x), px(CORR_Y - 86))
         P.over(c, P.canvas(px(4), px(4), P.hexc("#F3D9A8")), px(x + 38), px(CORR_Y - 46))
-    # pintu kamar Adwa: sedikit terbuka, cahaya hangat
+    # pintu kamar Adwa (kamar 3.12): sedikit terbuka, cahaya hangat + plakat brass 3.12
     dA = P.panel(px(50), px(92), "#C9967A", "#9B6E5E", seed=70, edge="#FFD9AE")
     P.over(c, dA, px(ADWA_DOOR_X - 25), px(CORR_Y - 92))
     P.over(c, P.canvas(px(8), px(84), P.hexc("#FFE2A8")), px(ADWA_DOOR_X + 17), px(CORR_Y - 88))
     P.glow(c, px(ADWA_DOOR_X + 20), px(CORR_Y - 30), px(70), "#FFD99A", 0.35)
+    def door_num(d, s):
+        f = ImageFont.truetype(HAND, int(px(10) * s))
+        d.rounded_rectangle((0, 0, px(26) * s, px(14) * s), px(3) * s, fill=(240, 206, 124, 255), outline=(146, 108, 56, 255), width=max(1, int(px(1) * s)))
+        d.text((px(3) * s, 0), "3.12", font=f, fill=(72, 52, 42, 255))
+    P.over(c, P.pil(px(26), px(14), door_num), px(ADWA_DOOR_X - 13), px(CORR_Y - 72))
     # jemuran di lorong (tali + baju)
     def line(d, s):
-        d.line([(0, 18 * s), (300 * s, 26 * s)], fill=(110, 96, 120, 255), width=int(2 * s))
+        d.line([(0, px(18) * s), (px(300) * s, px(26) * s)], fill=(110, 96, 120, 255), width=int(px(2) * s))
         cols = [(150, 190, 220), (247, 198, 208), (240, 240, 230), (190, 214, 170)]
         for k, x in enumerate([20, 70, 150, 230]):
             col = cols[k % 4] + (255,)
             y = 18 + 8 * x / 300
             if k == 2:
                 continue   # tempat kaus kaki kuning (koleksi)
-            d.polygon([(x * s, y * s), ((x + 34) * s, (y + 1) * s), ((x + 30) * s, (y + 40) * s), ((x + 4) * s, (y + 40) * s)], fill=col)
+            d.polygon([(px(x) * s, px(y) * s), (px(x + 34) * s, px(y + 1) * s), (px(x + 30) * s, px(y + 40) * s), (px(x + 4) * s, px(y + 40) * s)], fill=col)
             for t in range(2):
-                d.rectangle(((x + 6 + t * 20) * s, (y - 3) * s, (x + 9 + t * 20) * s, (y + 4) * s), fill=(230, 180, 90, 255))
-    P.over(c, P.pil(300, 70, line), px(760), px(110))
+                d.rectangle((px(x + 6 + t * 20) * s, px(y - 3) * s, px(x + 9 + t * 20) * s, px(y + 4) * s), fill=(230, 180, 90, 255))
+    P.over(c, P.pil(px(300), px(70), line), px(760), px(110))
     # rak sepatu (pijakan)
     rk = P.panel(px(RACK_W), px(RACK_H), "#A9826E", "#7A5A58", seed=80, edge="#FFE1BE")
     for k in range(2):
@@ -212,10 +216,10 @@ def part_b():
     P.over(c, drawer, px(DESK_X1 - 74 - ox), px(DESK_Y + 9))
     # sisi teman sekamar: lampu, laptop menyala, tumpukan buku
     def lamp(d, s):
-        d.line([(10 * s, 54 * s), (10 * s, 20 * s), (26 * s, 8 * s)], fill=(70, 60, 80, 255), width=int(3 * s))
-        d.polygon([(18 * s, 2 * s), (40 * s, 10 * s), (30 * s, 22 * s)], fill=(250, 214, 120, 255))
-        d.ellipse((2 * s, 50 * s, 20 * s, 56 * s), fill=(70, 60, 80, 255))
-    P.over(c, P.pil(44, 58, lamp), px(2170 - ox), px(DESK_Y - 56))
+        d.line([(px(10) * s, px(54) * s), (px(10) * s, px(20) * s), (px(26) * s, px(8) * s)], fill=(70, 60, 80, 255), width=int(px(3) * s))
+        d.polygon([(px(18) * s, px(2) * s), (px(40) * s, px(10) * s), (px(30) * s, px(22) * s)], fill=(250, 214, 120, 255))
+        d.ellipse((px(2) * s, px(50) * s, px(20) * s, px(56) * s), fill=(70, 60, 80, 255))
+    P.over(c, P.pil(px(44), px(58), lamp), px(2170 - ox), px(DESK_Y - 56))
     lap = P.canvas(px(40), px(26), P.hexc("#3A3550"))
     lap[px(2):px(24), px(2):px(38), :3] = P.hexc("#BFD8FF")[:3]
     P.over(c, lap, px(2110 - ox), px(DESK_Y - 27))
@@ -231,6 +235,17 @@ def part_b():
         P.over(c, P.panel(px(5), px(32), "#7E5E70", "#5A4460", seed=seed + 2), px(cx + 10 - ox), px(268))
         P.over(c, P.panel(px(5), px(40), "#8E6E80", "#6A5068", seed=seed + 3), px(cx - 17 - ox), px(228))
     # sisi Adwa: kosong (tempat menata barang)
+    # lampu tali hangat di dinding atas kamar malam (senada warna kamar Adwa)
+    for k in range(15):
+        lx = 36 + k * 42
+        ly = 44 + 8 * np.sin(k * 0.85)
+        P.glow(c, px(lx), px(ly), px(12), "#FFE28A", 0.65, 1.3)
+    def fairy_wire(d, s):
+        pts = [(px(36 + k * 42) * s, px(44 + 8 * np.sin(k * 0.85)) * s) for k in range(15)]
+        d.line(pts, fill=(140, 134, 180, 140), width=max(1, int(px(1) * s)))
+        for p0 in pts:
+            d.ellipse((p0[0] - px(2.5) * s, p0[1] - px(2.5) * s, p0[0] + px(2.5) * s, p0[1] + px(2.5) * s), fill=(255, 232, 150, 230))
+    P.over(c, P.pil(px(B_W), px(80), fairy_wire), 0, 0)
     # karpet & poster
     rug = P.panel(px(150), px(10), "#C98A8A", "#9E6670", seed=112, edge="#F2B8B0")
     P.over(c, rug, px(1830 - ox), px(B_FLOOR - 4))

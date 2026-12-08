@@ -170,7 +170,7 @@
 			"id": "3.3x",
 			"type": "bridge",
 			"text": "Di gazebo kampus.",
-			"sub": "Kardus-kardus Adwa masih menumpuk tanpa alamat. Lalu seorang teman satu jurusan datang dengan tawaran yang tidak disangka."
+			"sub": "Sudah seminggu Adwa mencari tempat tinggal baru setelah kontrak TB2 habis. Di gazebo, seorang teman satu jurusan datang mendengarkan keluhannya."
 		},
 		{
 			"id": "3.4o",
@@ -188,6 +188,14 @@
 				"type": "dialog",
 				"lines": [
 					{
+						"speaker": "adwa",
+						"text": "Kontrak TB2 habis semester ini. Aku masih bingung cari kos dekat kampus yang kosong."
+					},
+					{
+						"speaker": "novalino",
+						"text": "Serius belum dapat tempat sampai sekarang?"
+					},
+					{
 						"speaker": "novalino",
 						"text": "Di rumahku ada satu kamar yang bisa dipakai."
 					},
@@ -202,6 +210,7 @@
 				],
 				"after": {
 					"type": "note",
+					"if_note_missing": "n06",
 					"pause_after": 2.0,
 					"text": "Kadang pertolongan datang dari orang yang bahkan tidak sadar bahwa ia sedang menolong."
 				}
@@ -226,7 +235,7 @@
 		{
 			"id": "3.5q",
 			"type": "caption",
-			"text": "Dari rumah barunya, Adwa tidak lagi melewati jalan setapak ini. Pertemuan-pertemuan kecil itu pun berhenti datang.",
+			"text": "Dari rumah barunya, Adwa tidak lagi melewati jalan setapak ini. Namun di tikungan yang sama, ia masih saja menoleh — berharap bayangan Hasya muncul sekali lagi.",
 			"scene": "EmptyPath",
 			"hold": 6.5
 		},
@@ -265,6 +274,7 @@
 			"do": "night_desk",
 			"after": {
 				"type": "note",
+				"if_note_missing": "n07",
 				"pause_after": 1.5,
 				"lines": [
 					"Aku mencoba tidak menunggu. Tapi hati tidak pernah benar-benar bisa diperintah, ia hanya bisa dibujuk."

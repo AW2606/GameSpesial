@@ -141,11 +141,7 @@
 			"scene": "DeskNight",
 			"type": "event",
 			"do": "laugh",
-			"after": {
-				"type": "note",
-				"pause_after": 2.0,
-				"text": "Hari ini aku belajar bahwa komputer hanya melakukan apa yang kita perintahkan."
-			}
+			"pause_after": 1.2
 		},
 		{
 			"id": "2.2x",
@@ -192,6 +188,7 @@
 			"do": "look_back",
 			"after": {
 				"type": "note",
+				"if_note_missing": "n04",
 				"pause_after": 2.0,
 				"text": "Siang ini aku berpapasan dengan seseorang. Tidak ada yang terjadi. Tapi aku ingat caranya berjalan pulang."
 			}
@@ -221,7 +218,7 @@
 			"id": "2.6x",
 			"type": "bridge",
 			"text": "Senja, di taman depan asrama.",
-			"sub": "Namanya Hasya, satu program studi dengan Adwa. Sejak siang itu, Adwa jadi lebih cepat menyadari kehadirannya."
+			"sub": "Namanya Hasya, satu program studi dengan Adwa. Sejak siang itu, di tengah keramaian atau di antara tumpukan tugas, mata Adwa selalu lebih cepat menangkap kehadirannya."
 		},
 		{
 			"id": "2.7o",
@@ -253,7 +250,7 @@
 			"id": "2.7x",
 			"type": "bridge",
 			"text": "Malamnya, di balkon.",
-			"sub": "Ia sudah menyiapkan kalimatnya: dua kata saja. Tapi kalimat itu tidak pernah diucapkan."
+			"sub": "Adwa sudah berlatih menyusun kalimat paling sederhana untuknya: dua kata saja. Tapi setiap kali ia menatapnya, nyali itu selalu pulang lebih dulu."
 		},
 		{
 			"id": "2.8",
@@ -265,6 +262,7 @@
 			"id": "2.8a",
 			"scene": "Balcony",
 			"type": "note",
+			"if_note_missing": "n05",
 			"pause_after": 3.0,
 			"lines": [
 				"Hari ini aku hampir menyapanya. Hampir. Kata paling berbahaya di dunia.",

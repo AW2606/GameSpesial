@@ -104,7 +104,8 @@ func _stick(note: Area2D, i: int, instant: bool) -> void:
 func do_sticky_notes(_beat: Dictionary) -> void:
 	_hint.activate()
 	while _stuck < _notes.size():
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	_hint.deactivate()
 	await wait(0.9)
 	kuning.emote("♪")

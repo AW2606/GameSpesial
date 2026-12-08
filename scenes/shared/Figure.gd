@@ -49,6 +49,7 @@ var _walk_phase := 0.0
 var _walking := false
 var _once := 0.0          # 0..1 progres animasi sekali jalan (down, turn)
 var _nod := 0.0
+var _talk_t := 0.0
 var _walk_tween: Tween
 var _glow: Sprite2D
 
@@ -77,8 +78,16 @@ func _ready() -> void:
 		_glow.position = Vector2(0, -height * 0.5)
 		_glow.modulate = Color(1.0, 0.78, 0.6, 0.16)
 		_glow.show_behind_parent = true
+		_glow.visible = not get_meta("hide_2d_art", false)
 		add_child(_glow)
 	play(start_animation)
+
+
+func set_hide_2d_art(v: bool) -> void:
+	set_meta("hide_2d_art", v)
+	if _glow:
+		_glow.visible = not v
+	queue_redraw()
 
 
 func play(a: String) -> void:
@@ -115,6 +124,20 @@ func nod() -> void:
 	tw.tween_property(self, "_nod", 1.0, 0.15)
 	tw.tween_property(self, "_nod", 0.0, 0.3)
 	await tw.finished
+
+
+## Dorongan gerak bicara ringan agar tokoh tampak hidup saat berdialog.
+func speak_pulse(duration: float = 0.75) -> void:
+	_talk_t = maxf(_talk_t, duration)
+
+
+## Hadapkan tokoh ke arah tokoh lain (saling berhadapan saat mengobrol).
+func face_target(other: Node2D) -> void:
+	if other == null or not is_instance_valid(other):
+		return
+	var dx := other.global_position.x - global_position.x
+	if absf(dx) > 4.0:
+		facing = 1 if dx > 0.0 else -1
 
 
 ## Pengali kecepatan jalan tokoh di adegan cerita (1 = kecepatan lama yang terasa lambat).
@@ -191,6 +214,10 @@ func _update_follow(delta: float) -> void:
 func _process(delta: float) -> void:
 	_update_follow(delta)
 	_t += delta
+	if _talk_t > 0.0:
+		_talk_t = maxf(0.0, _talk_t - delta)
+	if _glow and kind == "hasya" and not get_meta("hide_2d_art", false):
+		_glow.modulate = Color(1.0, 0.80, 0.58, 0.16 + 0.07 * sin(_t * 2.1))
 	if _walking:
 		_walk_phase += delta * maxf(walk_speed, _tween_speed) * speed_scale / (height * 0.42)
 	queue_redraw()
@@ -199,6 +226,8 @@ func _process(delta: float) -> void:
 # ---------------------------------------------------------------- gambar
 
 func _draw() -> void:
+	if get_meta("hide_2d_art", false):
+		return
 	var H := height
 	var f := float(facing)
 	var dark := body_color
@@ -234,6 +263,8 @@ func _pose(H: float) -> Dictionary:
 	if anim == "look":
 		head_drop = -H * 0.02
 	head_drop += _nod * H * 0.03
+	var talk_nod := sin(_t * 16.0) * H * 0.012 if _talk_t > 0.0 else 0.0
+	head_drop += talk_nod
 	var laugh := sin(_t * 14.0) * H * 0.008 if anim == "laugh" else 0.0
 	return {"swing": swing, "hip": Vector2(0, hip_y), "shoulder": Vector2(0, shoulder_y + laugh),
 			"head": Vector2(H * 0.02, shoulder_y - H * 0.11 + head_drop + laugh), "sit": sit,
@@ -319,6 +350,9 @@ func _draw_body(p: Dictionary, col: Color, o: Vector2, H: float, f: float) -> vo
 			hand = shoulder + Vector2(f * H * 0.16, H * 0.18 - (H * 0.06 if holding == "phone" else 0.0))
 		elif holding == "suitcase" and k > 0:
 			hand = shoulder + Vector2(f * H * 0.05, H * 0.34)
+		elif _talk_t > 0.0 and k > 0 and not _walking:
+			var g := sin(_t * 12.0) * H * 0.05
+			hand = shoulder + Vector2(f * H * 0.16, H * 0.14 + g)
 		else:
 			var a := -sw * k * 0.5
 			hand = shoulder + Vector2(sin(a) * H * 0.34, cos(a) * H * 0.34)

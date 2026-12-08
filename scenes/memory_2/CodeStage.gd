@@ -240,6 +240,8 @@ func _on_slot_entered(body: Node) -> void:
 
 func _place() -> void:
 	_placed = true
+	AudioManager.haptic(30)
+	Fx.micro_shake(camera, 1.8, 0.16)
 	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(semi, "global_position", slot.global_position + Vector2(0, -1), 0.35)
 	semi.frame = 0
@@ -249,7 +251,8 @@ func _place() -> void:
 func do_find_semicolon(_beat: Dictionary) -> void:
 	hint.activate()
 	while not _placed:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	await wait(0.5)
 	# dua nada naik yang memuaskan, lalu semua baris menghijau satu per satu
 	AudioManager.play_sfx(Synth.music_box(587.33), -6.0)

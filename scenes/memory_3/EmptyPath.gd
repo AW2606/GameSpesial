@@ -18,6 +18,13 @@ var _traces: Array[Node2D] = []
 
 func _ready() -> void:
 	super._ready()
+	const WORLD_PROP := preload("res://scenes/shared/WorldProp.gd")
+	var bench := WORLD_PROP.new()
+	bench.prop_kind = "bench"
+	bench.caption_text = "Angin malam di jalan setapak yang tak lagi dilewati setiap pagi."
+	bench.position = Vector2(420.0, 296.0)
+	bench.float_y = -76.0
+	$World.add_child(bench)
 	for i in 9:
 		var x := 180.0 + i * 120.0
 		var n := Node2D.new()
@@ -40,28 +47,74 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if kuning == null:
 		return
-	for n in _traces:
+	var echoes := [
+		"Di bawah pohon ini kemarin ia melintas…",
+		"Langkahnya selalu sedikit lebih cepat dariku…",
+		"Jalan yang sama, tapi sunyinya berbeda.",
+	]
+	for idx in _traces.size():
+		var n := _traces[idx]
 		var d := absf(n.global_position.x - kuning.global_position.x)
-		var target := clampf(1.0 - (d - 20.0) / 60.0, 0.0, 1.0) * 0.85
+		var lit := bool(n.get_meta("lit", false))
+		var target := 0.9 if lit else clampf(1.0 - (d - 20.0) / 60.0, 0.0, 1.0) * 0.85
 		n.modulate.a = lerpf(n.modulate.a, maxf(target, n.modulate.a * 0.995), 0.08)
+		if not lit and d < 24.0:
+			n.set_meta("lit", true)
+			AudioManager.piano_note(AudioManager.random_pentatonic(3, 8), -14.0)
+			Fx.burst($World, n.global_position + Vector2(0, -4), Color(1.0, 0.88, 0.52), 5)
+			if idx % 3 == 1:
+				kuning.emote("…", 1.2)
+				var tree := get_tree()
+				var ui := tree.get_first_node_in_group("story_ui") if tree else null
+				if ui and ui.has_method("is_showing") and not ui.is_showing() and ui.has_method("toast_text"):
+					ui.toast_text(echoes[idx / 3 % echoes.size()])
 
 
 func do_walk_empty(_beat: Dictionary) -> void:
-	await wait(1.2)
-	adwa.walk_to(1320.0, 16.0)
+	await wait(1.0)
+	if not is_inside_tree():
+		return
+	adwa.walk_to(1320.0, 28.0)
 	# di tengah jalan: tidak ada siapa-siapa
 	while adwa.global_position.x < EMPTY_AT and not _fast:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	AudioManager.set_music_layers(1)          # tinggal satu nada
 	adwa.stop_walking()
 	await wait(0.8)
+	if not is_inside_tree():
+		return
 	adwa.play_once("turn")                     # setiap sosok, setiap kelompok tiga orang…
-	await wait(1.2)
+	# Bayangan kenangan samar Hasya yang selalu dinantikan Adwa di tikungan ini, lalu pudar
+	var mirage := Figure.new()
+	mirage.kind = "hasya"
+	mirage.holding = "books"
+	mirage.facing = -1
+	mirage.height = adwa.height
+	mirage.body_color = Color("#FFE49E")
+	mirage.rim_color = Color("#FFF4D2")
+	mirage.modulate = Color(1.0, 0.94, 0.78, 0.0)
+	mirage.position = Vector2(adwa.global_position.x + 112.0, 300.0)
+	$World.add_child(mirage)
+	AudioManager.hasya_motif(-18.0)
+	var mtw := create_tween().set_trans(Tween.TRANS_SINE)
+	mtw.tween_property(mirage, "modulate:a", 0.34, 0.8)
+	await wait(0.9)
+	if not is_inside_tree():
+		return
 	await sapa.empty()                         # tidak ada.
-	await wait(0.8)
+	if not is_inside_tree():
+		return
+	Fx.burst($World, mirage.position + Vector2(0, -32), Color(1.0, 0.88, 0.58), 10)
+	var mout := create_tween()
+	mout.tween_property(mirage, "modulate:a", 0.0, 0.7)
+	mout.tween_callback(mirage.queue_free)
+	await wait(0.6)
+	if not is_inside_tree():
+		return
 	adwa.play("idle")
-	await wait(0.8)
-	adwa.walk_to(1320.0, 16.0)
+	await wait(0.6)
+	adwa.walk_to(1320.0, 28.0)
 	exit_hint.activate()
 	await exit_zone.wait_enter()
 	exit_hint.deactivate()
@@ -70,6 +123,6 @@ func do_walk_empty(_beat: Dictionary) -> void:
 func debug_complete() -> void:
 	if adwa.global_position.x < EMPTY_AT:
 		adwa.global_position.x = EMPTY_AT - 2.0
-		adwa.walk_to(1320.0, 16.0)
+		adwa.walk_to(1320.0, 28.0)
 	else:
 		kuning.global_position = exit_zone.global_position

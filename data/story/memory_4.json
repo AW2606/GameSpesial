@@ -120,7 +120,14 @@
 			"id": "4.3x",
 			"type": "bridge",
 			"text": "Malamnya, pulang.",
-			"sub": "Lima belas menit wawancara, percakapan terpanjang Adwa dengan Hasya. LDOP berjalan hampir delapan bulan, dan Adwa selalu hadir."
+			"sub": "Lima belas menit wawancara itu menjadi percakapan terpanjang mereka. Delapan bulan LDOP berjalan, dan nama Hasya selalu menjadi alasan Adwa memastikan dirinya hadir."
+		},
+		{
+			"id": "4.4q",
+			"type": "caption",
+			"scene": "WalkHome",
+			"text": "Sepulang wawancara LDOP, langkah Adwa pelan sendiri — masih mengingat percakapan lima belas menit tadi.",
+			"hold": 6.5
 		},
 		{
 			"id": "4.4o",
@@ -136,6 +143,7 @@
 			"do": "walk_slow",
 			"after": {
 				"type": "note",
+				"if_note_missing": "n08",
 				"pause_after": 2.5,
 				"text": "Beberapa jarak tidak untuk ditempuh, tapi cukup dijaga agar tetap ada."
 			}
@@ -231,6 +239,7 @@
 			"do": "sop_montage",
 			"after": {
 				"type": "note",
+				"if_note_missing": "n09",
 				"pause_after": 2.0,
 				"text": "Hari ini laptopku dipinjam. Tidak ada yang terjadi. Tapi entah kenapa aku ingin mengingatnya."
 			}
@@ -286,6 +295,13 @@
 			"type": "bridge",
 			"text": "Malamnya, pulang sekali lagi.",
 			"sub": "Acaranya berjalan baik. Jarak di antara mereka masih ada, tapi untuk pertama kalinya Adwa tidak merasa harus melawannya."
+		},
+		{
+			"id": "4.8q",
+			"type": "caption",
+			"scene": "WalkHome",
+			"text": "Acara IGTTPB selesai dengan baik. Di bawah langit malam yang sama, hati Adwa terasa jauh lebih tenang.",
+			"hold": 5.5
 		},
 		{
 			"id": "4.8",

@@ -43,7 +43,10 @@ func deactivate() -> void:
 ## Panggil saat pemain membuat kemajuan: hitungan diulang dan kilau memudar.
 func progress() -> void:
 	_idle = 0.0
-	var ui := get_tree().get_first_node_in_group("story_ui")
+	var tree := get_tree()
+	if tree == null:
+		return
+	var ui := tree.get_first_node_in_group("story_ui")
 	if ui and ui.has_method("task_progress"):
 		ui.task_progress()
 

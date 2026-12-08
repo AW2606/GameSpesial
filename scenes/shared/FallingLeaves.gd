@@ -31,11 +31,18 @@ func _ready() -> void:
 	particles.angular_velocity_max = 60.0
 	particles.angle_min = 0.0
 	particles.angle_max = 360.0
-	particles.scale_amount_min = 0.8
-	particles.scale_amount_max = 1.3
+	particles.scale_amount_min = 0.65
+	particles.scale_amount_max = 1.05
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.18, 0.82, 1.0])
+	ramp.colors = PackedColorArray([
+		Color(1.0, 1.0, 1.0, 0.0), Color(1.0, 1.0, 1.0, 0.68),
+		Color(1.0, 1.0, 1.0, 0.62), Color(1.0, 1.0, 1.0, 0.0)
+	])
+	particles.color_ramp = ramp
 	add_child(particles)
 	target_path = NodePath("Leaves")
-	cold_color = Color("#7C6E98")
-	warm_color = Color("#F2C14E")
+	cold_color = Color("#C4B6D8")
+	warm_color = Color("#F5CF6E")
 	burst = false
 	super._ready()

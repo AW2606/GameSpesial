@@ -94,7 +94,8 @@ func do_upload(_beat: Dictionary) -> void:
 	_build_share_overlay()
 	objective("Unggah story Adwa", "{Klik} tombol Bagikan di ponsel")
 	while not _shared:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 		if Input.is_action_just_pressed("action") or Input.is_action_just_pressed("advance"):
 			_shared = true
 	objective_done()
@@ -124,6 +125,10 @@ func do_upload(_beat: Dictionary) -> void:
 	flip.tween_callback(func(): phone.color = Color(0.06, 0.06, 0.13))
 	flip.tween_property(phone, "scale:y", 1.0, 0.15)
 	AudioManager.play_sfx(Synth.pup(160.0), -6.0)
+	var tree := get_tree()
+	var po := tree.get_first_node_in_group("phone_overlay") if tree else null
+	if po and po.has_method("show_chat_banner"):
+		po.call("show_chat_banner", "Story dibagikan", "Beberapa teman mulai melihat…")
 	await wait(1.4)
 	unlock()
 
@@ -226,7 +231,8 @@ func do_leave_desk(_beat: Dictionary) -> void:
 	var t := 0.0
 	while t < 9.0 and not "n10" in GameState.notes_found and not _fast:
 		t += get_process_delta_time()
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	await wait(0.8)
 	create_tween().tween_property(desk_light, "energy", 0.3, 1.6)
 	await wait(1.6)

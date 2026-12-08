@@ -75,6 +75,8 @@ func _write_on_page(beat: Dictionary) -> void:
 	var tw := create_tween().set_trans(Tween.TRANS_SINE)
 	tw.tween_property(pen, "position", _pen_pos(0), 0.9)
 	await tw.finished
+	if not is_inside_tree():
+		return
 	var total := written.get_total_character_count()
 	var cps := minf(GameState.text_cps(), 16.0) if GameState.text_cps() > 0.0 else 999.0
 	var shown := 0.0
@@ -89,13 +91,20 @@ func _write_on_page(beat: Dictionary) -> void:
 			pen.position = _pen_pos(n)
 		if story_ui._consume_advance():
 			break
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	written.visible_characters = -1
 	var back := create_tween().set_trans(Tween.TRANS_SINE)
 	back.tween_property(pen, "position", Vector2(300, 150), 0.8)
 	await back.finished
+	if not is_inside_tree():
+		return
 	await wait(0.6)
+	if not is_inside_tree():
+		return
 	await story_ui.wait_advance()
+	if not is_inside_tree():
+		return
 	unlock()
 
 

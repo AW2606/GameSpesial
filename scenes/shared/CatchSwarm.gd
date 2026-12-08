@@ -42,9 +42,10 @@ func start(t: Node2D = null) -> void:
 		var mat := CanvasItemMaterial.new()
 		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		glow.material = mat
-		glow.scale = Vector2.ONE * (0.35 if kind == "glyph" else 0.22)
-		glow.modulate = Color(color, 0.55)
+		glow.scale = Vector2.ONE * (0.35 if kind == "glyph" else 0.72)
+		glow.modulate = Color(color, 0.55 if kind == "glyph" else 0.85)
 		n.add_child(glow)
+		n.set_meta("glow", glow)
 		if kind == "glyph":
 			var l := Label.new()
 			l.text = glyphs[i % glyphs.size()]
@@ -58,18 +59,28 @@ func start(t: Node2D = null) -> void:
 			l.position = Vector2(-20, -11)
 			n.add_child(l)
 		else:
+			var ring := Line2D.new()
+			var rpts := PackedVector2Array()
+			for k in 17:
+				var a := TAU * k / 16.0
+				rpts.append(Vector2(cos(a) * 6.5, sin(a) * 6.5))
+			ring.points = rpts
+			ring.width = 1.1
+			ring.default_color = Color(1.0, 0.92, 0.55, 0.75)
+			ring.antialiased = true
+			n.add_child(ring)
 			var dot := Sprite2D.new()
 			dot.texture = preload("res://art/fx/dot.png")
 			dot.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-			dot.scale = Vector2(0.35, 0.35)
-			dot.modulate = Color(1.0, 0.95, 0.6)
+			dot.scale = Vector2(0.85, 0.85)
+			dot.modulate = Color(1.0, 0.98, 0.82)
 			n.add_child(dot)
 		var a := Area2D.new()
 		a.collision_layer = 0
 		a.collision_mask = 2
 		var cs := CollisionShape2D.new()
 		var c := CircleShape2D.new()
-		c.radius = 11.0
+		c.radius = 11.0 if kind == "glyph" else 18.0
 		cs.shape = c
 		a.add_child(cs)
 		n.add_child(a)
@@ -91,6 +102,11 @@ func _process(delta: float) -> void:
 		var p: float = n.get_meta("phase")
 		var home: Vector2 = n.get_meta("home")
 		n.position = home + Vector2(sin(_t * 0.7 + p) * 14.0, sin(_t * 1.3 + p * 2.0) * 7.0)
+		if kind == "firefly":
+			var g := n.get_meta("glow", null) as Sprite2D
+			if is_instance_valid(g):
+				var s := 0.66 + 0.16 * sin(_t * 3.4 + p)
+				g.scale = Vector2(s, s)
 	for i in _orbiters.size():
 		var o := _orbiters[i]
 		if not is_instance_valid(o) or target == null:

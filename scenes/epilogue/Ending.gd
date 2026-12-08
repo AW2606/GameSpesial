@@ -4,6 +4,7 @@ extends MemoryScene
 ## Kredit memakai konstanta di GameConfig (nama mengikuti keinginan penulis).
 
 const MENU := "res://scenes/menu/MainMenu.tscn"
+const DEDICATION_ENVELOPE := preload("res://scenes/shared/DedicationEnvelope.gd")
 
 @onready var ui: StoryUI = $StoryUI
 @onready var jar: Sprite2D = $World/Jar
@@ -139,6 +140,17 @@ func do_credits(_beat: Dictionary) -> void:
 
 
 # ---------------------------------------------------------------- 7. kembali ke menu
+
+func do_dedication(_beat: Dictionary) -> void:
+	lock()
+	AudioManager.piano_note(587.33, -10.0)
+	var env := DEDICATION_ENVELOPE.new()
+	cards.add_child(env)
+	await env.present(ui)
+	if is_instance_valid(env):
+		env.queue_free()
+	unlock()
+
 
 func do_to_menu(_beat: Dictionary) -> void:
 	GameState.set_flag("epilogue_done", true)

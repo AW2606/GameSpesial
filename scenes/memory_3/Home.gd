@@ -6,9 +6,39 @@ extends MemoryScene
 @onready var ibu: Figure = $World/Ibu
 @onready var adik: Figure = $World/Adik
 
+const CORNER_TEXTS := [
+	"Pagar rumah yang catnya masih sama seperti terakhir kali berangkat.",
+	"Pot melati Ibu di tepi teras — bunganya mekar lagi.",
+	"Lampu teras yang selalu dinyalakan Ibu setiap kali menunggu kepulangan.",
+]
+
+var _door_zone: TriggerZone
+var _door_hint: HintGlow
+var _waiting_door := false
+
 
 func _ready() -> void:
 	super._ready()
+	var fc := get_node_or_null("FarCity/Sprite") as Sprite2D
+	if fc:
+		fc.texture = preload("res://art/painted/k3/rumah_gadang_far.png")
+		fc.scale = Vector2(0.25, 0.25)
+		fc.modulate = Color(1.0, 1.0, 1.0, 0.96)
+		fc.set_meta("smooth", true)
+	Fx.sunbeam($World, Vector2(404, 195), 34.0, 74.0, 110.0, 0.0, Color("#FFE29C"), 0.16)
+	Fx.ambient_motes($World, Rect2(30, 175, 580, 125), "fireflies", 14)
+	_door_zone = TriggerZone.new()
+	_door_zone.position = Vector2(404, 282)
+	var dcs := CollisionShape2D.new()
+	var dr := RectangleShape2D.new()
+	dr.size = Vector2(36, 48)
+	dcs.shape = dr
+	_door_zone.add_child(dcs)
+	$World.add_child(_door_zone)
+	_door_hint = HintGlow.new()
+	_door_hint.position = Vector2(404, 282)
+	_door_hint.radius = 0.85
+	$World.add_child(_door_hint)
 	if StoryRunner.is_past("memory_3", "3.2"):
 		adwa.global_position.x = 356.0
 		adik.visible = true
@@ -46,7 +76,8 @@ func do_home_corners(_beat: Dictionary) -> void:
 			_light_corner(t, h, i))
 		_corner_nodes.append(t)
 	while _corners_done < CORNERS.size():
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	await wait(0.5)
 	kuning.emote("♪")
 
@@ -68,41 +99,85 @@ func _light_corner(t: Touchable, h: HintGlow, i: int) -> void:
 	g.modulate = Color(1.0, 0.8, 0.45, 0.0)
 	g.scale = Vector2(0.9, 0.9)
 	$World.add_child(g)
-	create_tween().tween_property(g, "modulate:a", 0.45, 0.8)
+	create_tween().tween_property(g, "modulate:a", 0.62, 0.8)
+	Fx.burst($World, t.position + Vector2(0, -14), Color("#FFE28A"), 10)
+	var tree := get_tree()
+	var ui := tree.get_first_node_in_group("story_ui") if tree else null
+	if ui and ui.has_method("is_showing") and not ui.is_showing() and ui.has_method("toast_text"):
+		ui.toast_text(CORNER_TEXTS[i % CORNER_TEXTS.size()])
 
 
 func do_arrive(_beat: Dictionary) -> void:
 	await wait(0.8)
-	await adwa.walk_to(356.0, 26.0)
-	await wait(0.6)
+	if camera:
+		camera.focus_on(Vector2(385, 265), 1.12, 1.8)
+	await adwa.walk_to(356.0, 28.0)
+	adwa.face_target(ibu)
+	ibu.face_target(adwa)
+	await wait(0.5)
 	# Ibu menatap dari ujung kepala sampai ujung kaki
 	await ibu.nod()
 	await wait(0.5)
 	adik.visible = true
 	adik.modulate.a = 0.0
+	adik.face_target(adwa)
+	Fx.burst($World, adik.global_position + Vector2(0, -18), Color("#FFE49C"), 8)
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(adik, "modulate:a", 1.0, 0.6)
 	tw.tween_property(adik, "global_position:x", 430.0, 0.9)
-	await wait(0.4)
+	await wait(0.5)
 
 
 func do_go_inside(_beat: Dictionary) -> void:
-	await wait(0.6)
+	await wait(0.4)
 	kuning.emote("♪")
 	for n in [ibu, adik]:
 		var tw := create_tween()
-		tw.tween_property(n, "modulate:a", 0.0, 1.0)
-	adwa.walk_to(404.0, 20.0)
-	await wait(1.4)
-	var tw2 := create_tween()
-	tw2.tween_property(adwa, "modulate:a", 0.0, 1.0)
-	await wait(1.6)
+		tw.tween_property(n, "modulate:a", 0.0, 0.9)
+	await adwa.walk_to(388.0, 22.0)
+	adwa.face_target(kuning)
+	_waiting_door = true
+	objective("Masuk ke rumah bersama Adwa", "Berjalan ke pintu rumah yang hangat")
+	_door_hint.activate()
+	await _door_zone.wait_enter()
+	_waiting_door = false
+	_door_hint.deactivate()
+	objective_done()
+	lock()
+	var tw2 := create_tween().set_parallel(true)
+	tw2.tween_property(adwa, "modulate:a", 0.0, 0.9)
+	tw2.tween_property(kuning, "modulate:a", 0.0, 0.9)
+	# Jendela rumah menyala lebih hangat saat malam pulang kampung
+	for wx in [300.0, 524.0]:
+		var wg := Sprite2D.new()
+		wg.texture = preload("res://art/fx/glow.png")
+		var mat := CanvasItemMaterial.new()
+		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		wg.material = mat
+		wg.position = Vector2(wx, 155.0)
+		wg.scale = Vector2(0.85, 0.85)
+		wg.modulate = Color(1.0, 0.85, 0.45, 0.0)
+		$World.add_child(wg)
+		create_tween().tween_property(wg, "modulate:a", 0.55, 1.0)
+	var tree := get_tree()
+	var ui := tree.get_first_node_in_group("story_ui") if tree else null
+	if ui and ui.has_method("show_caption"):
+		ui.show_caption({"text": "Malam itu penuh cerita kuliah, tawa Adik, dan masakan Ibu yang paling dirindukan.", "hold": 2.4, "wait": true})
+		await wait(2.8)
+	else:
+		await wait(1.8)
+	if camera:
+		camera.release_focus(1.2)
+	unlock()
 
 
 func debug_complete() -> void:
 	if StoryRunner.current_beat == "3.2a":
 		for t in _corner_nodes:
 			t.interact(kuning)
+		return
+	if _waiting_door:
+		kuning.global_position = _door_zone.global_position
 		return
 	if adwa.global_position.x < 350.0:
 		adwa.global_position.x = 350.0

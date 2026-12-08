@@ -192,3 +192,41 @@ static func cricket_loop(seconds: float = 6.0) -> AudioStreamWAV:
 					var t := float(j) / RATE
 					s[idx] += sin(TAU * 4400.0 * t) * sin(PI * t / 0.035) * 0.05
 		return _wav(s, true))
+
+
+## Nada dering ponsel hangat (arpeggio marimba D mayor).
+static func ringtone() -> AudioStreamWAV:
+	return _cached("ringtone", func():
+		var dur := 1.35
+		var n := int(dur * RATE)
+		var s := PackedFloat32Array(); s.resize(n)
+		var notes := [[0.0, 587.33], [0.16, 739.99], [0.32, 880.0], [0.48, 1174.66], [0.74, 880.0], [0.90, 1174.66]]
+		for pair in notes:
+			var t0 := float(pair[0])
+			var f := float(pair[1])
+			var start := int(t0 * RATE)
+			var len_n := mini(n - start, int(0.28 * RATE))
+			for j in len_n:
+				var t := float(j) / RATE
+				var env := minf(t / 0.004, 1.0) * exp(-t * 11.0)
+				var v := (sin(TAU * f * t) + 0.35 * sin(TAU * f * 2.0 * t) * exp(-t * 16.0)) * env * 0.34
+				s[start + j] += v
+		return _wav(s))
+
+
+## Bip lembut saat panggilan dijawab atau ditutup.
+static func call_click(answer: bool = true) -> AudioStreamWAV:
+	return _cached("call_" + ("ans" if answer else "end"), func():
+		var dur := 0.28
+		var n := int(dur * RATE)
+		var s := PackedFloat32Array(); s.resize(n)
+		var freqs := [523.25, 783.99] if answer else [523.25, 349.23]
+		for k in 2:
+			var start := int(k * 0.10 * RATE)
+			var len_n := mini(n - start, int(0.14 * RATE))
+			var f := float(freqs[k])
+			for j in len_n:
+				var t := float(j) / RATE
+				var env := minf(t / 0.003, 1.0) * exp(-t * 20.0)
+				s[start + j] += sin(TAU * f * t) * env * 0.32
+		return _wav(s))

@@ -64,6 +64,7 @@
 			"do": "upload",
 			"after": {
 				"type": "note",
+				"if_note_missing": "n10",
 				"lines": [
 					"Aku mengatakannya dalam bahasa yang hanya sedikit orang mengerti. Mungkin itu cara paling jujur sekaligus paling pengecut untuk berkata.",
 					"Sayangnya, hidup tidak sesederhana if-else."
@@ -113,7 +114,7 @@
 			"id": "5.4x",
 			"type": "bridge",
 			"text": "Malamnya, grup praktikum.",
-			"sub": "Grup WhatsApp bertiga, isinya jadwal dan foto dokumentasi. Adwa tahu Hasya menyukai warna kuning.",
+			"sub": "Grup WhatsApp bertiga, isinya jadwal dan foto dokumentasi. Diam-diam Adwa tahu Hasya menyukai warna kuning — dan malam ini ia berani menjatuhkan satu isyarat kecil.",
 			"scene": "Phone"
 		},
 		{
@@ -146,6 +147,7 @@
 			"do": "realize",
 			"after": {
 				"type": "note",
+				"if_note_missing": "n11",
 				"lines": [
 					"Sepertinya ia sudah tahu sejak lama.",
 					"Aku bingung. Tapi aku tidak ingin memaksa kebingungan ini menjadi keputusan."
@@ -207,7 +209,7 @@
 			"id": "5.9x",
 			"type": "bridge",
 			"text": "Senja, di jalan setapak.",
-			"sub": "Jalan setapak tempat semuanya bermula. Kali ini, Adwa sudah tahu apa yang ingin ia lakukan."
+			"sub": "Jalan setapak tempat semuanya bermula. Tidak ada yang tersisa untuk disembunyikan lagi; sore ini, dengan seluruh keberaniannya, Adwa ingin menyapanya dengan benar."
 		},
 		{
 			"id": "5.10o",

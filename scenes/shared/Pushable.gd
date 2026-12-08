@@ -64,7 +64,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _kuning_pushing() -> bool:
-	for k in get_tree().get_nodes_in_group("player"):
+	var tree := get_tree()
+	if tree == null:
+		return false
+	for k in tree.get_nodes_in_group("player"):
 		var body := k as CharacterBody2D
 		if body == null or GameState.input_locked:
 			continue

@@ -105,26 +105,55 @@ func present(card: Dictionary, title: String) -> void:
 	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_bg, "modulate:a", 1.0, 0.9)
 	await tw.finished
+	if not is_inside_tree():
+		GameState.unlock_input()
+		return
 	AudioManager.page_flip()
 	var tw2 := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw2.tween_property(_page, "modulate:a", 1.0, 0.4)
 	tw2.tween_property(_page, "position:y", _page.position.y, 0.6).from(_page.position.y + 40.0)
 	tw2.tween_property(_page, "rotation_degrees", -1.2, 0.6).from(4.0)
 	await tw2.finished
+	if not is_inside_tree():
+		GameState.unlock_input()
+		return
 	for p in parts:
 		if p == parts[1]:
 			AudioManager.pencil()
 		var f := create_tween()
 		f.tween_property(p, "modulate:a", 1.0, 0.45)
-		await get_tree().create_timer(0.22).timeout
-	await get_tree().create_timer(0.9).timeout
+		var t1 := get_tree()
+		if t1 == null or not is_inside_tree():
+			GameState.unlock_input()
+			return
+		await t1.create_timer(0.22).timeout
+		if not is_inside_tree():
+			GameState.unlock_input()
+			return
+	var t2 := get_tree()
+	if t2 == null or not is_inside_tree():
+		GameState.unlock_input()
+		return
+	await t2.create_timer(0.9).timeout
+	if not is_inside_tree():
+		GameState.unlock_input()
+		return
 	_hint.modulate.a = 1.0
 	var blink := create_tween().set_loops()
 	blink.tween_property(_hint, "modulate:a", 0.25, 0.6)
 	blink.tween_property(_hint, "modulate:a", 1.0, 0.6)
 	_advance = false
 	while not _advance:
-		await get_tree().process_frame
+		var t3 := get_tree()
+		if t3 == null or not is_inside_tree():
+			blink.kill()
+			GameState.unlock_input()
+			return
+		await t3.process_frame
+		if not is_inside_tree():
+			blink.kill()
+			GameState.unlock_input()
+			return
 	blink.kill()
 	_hint.modulate.a = 0.0
 	AudioManager.pip()

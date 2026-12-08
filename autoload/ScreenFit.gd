@@ -98,7 +98,7 @@ func _fit(n: Node) -> void:
 			l.offset.x = m
 		return
 	var c := n as Control
-	if c == null or c.has_meta("screen_fit_done"):
+	if c == null:
 		return
 	var layer := _layer_of(c)
 	if layer and _skipped(layer):
@@ -107,24 +107,27 @@ func _fit(n: Node) -> void:
 	var par := c.get_parent() as Control
 	if par and not (par.anchor_left == 0.0 and par.anchor_right == 1.0):
 		return
-	if m <= 0.0:
-		return
 	var in_layer := layer != null
 	if c.anchor_left == 0.0 and c.anchor_right == 1.0:
 		# terjangkar selebar layar: di lapisan yang digeser, geser balik supaya tetap menutup 0..lebar
 		# latar/tirai tanpa anak: geser balik. Wadah berisi tata letak 640: biarkan (isinya ikut ke tengah).
 		if in_layer and _is_backdrop(c):
-			c.offset_left -= m
-			c.offset_right -= m
-			c.set_meta("screen_fit_done", true)
+			if not c.has_meta("sf_base_left"):
+				c.set_meta("sf_base_left", c.offset_left)
+				c.set_meta("sf_base_right", c.offset_right)
+			c.offset_left = float(c.get_meta("sf_base_left")) - m
+			c.offset_right = float(c.get_meta("sf_base_right")) - m
 		return
 	if c.anchor_left != c.anchor_right:
 		return
-	var r := Rect2(c.position, c.size)
-	if r.position.x <= 0.5 and r.end.x >= BASE_W - 0.5 and r.size.x <= BASE_W + 40.0:
-		c.position.x -= m
-		c.size.x += m * 2.0
-		c.set_meta("screen_fit_done", true)
+	if not c.has_meta("sf_base_pos_x"):
+		var r := Rect2(c.position, c.size)
+		if r.position.x <= 0.5 and r.end.x >= BASE_W - 0.5 and r.size.x <= BASE_W + 40.0:
+			c.set_meta("sf_base_pos_x", c.position.x)
+			c.set_meta("sf_base_size_x", c.size.x)
+	if c.has_meta("sf_base_pos_x"):
+		c.position.x = float(c.get_meta("sf_base_pos_x")) - m
+		c.size.x = float(c.get_meta("sf_base_size_x")) + m * 2.0
 
 
 ## Control yang mengatur isinya sendiri relatif ke lebar layar (latar, label rata tengah, container) → geser balik.

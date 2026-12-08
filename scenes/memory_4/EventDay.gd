@@ -38,7 +38,8 @@ func do_laptop_back(_beat: Dictionary) -> void:
 	friend.walk_to(610.0, 34.0)
 	while friend.global_position.x < 609.0:
 		laptop.global_position = friend.global_position + Vector2(9, -18)
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	laptop.global_position = friend.global_position + Vector2(9, -18)
 	adwa.play("idle")
 	await wait(0.4)
@@ -55,7 +56,10 @@ func do_jump_out(_beat: Dictionary) -> void:
 	tw2.tween_property(screen_glow, "energy", 0.8, 0.6)
 	await wait(0.9)
 	_pop_out()
-	var hud := get_tree().get_first_node_in_group("laptop_hud")
+	var tree := get_tree()
+	if tree == null:
+		return
+	var hud := tree.get_first_node_in_group("laptop_hud")
 	if hud:
 		hud.set_lent(false)
 	await wait(1.6)

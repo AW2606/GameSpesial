@@ -9,6 +9,7 @@ extends MemoryScene
 ## Latar dilukis 2x (art/painted/k1, tools/paint_k1.py) dan dipakai dengan skala 0.5.
 
 const ART := "res://art/painted/k1/"
+const WHISPER_SCRIPT := preload("res://scenes/shared/MemoryWhisper.gd")
 const GROUND_Y := 300.0
 const KAKAK_X := 470.0
 const SIGN_X := 1150.0
@@ -31,11 +32,13 @@ var _sign_state := 0
 var _sign_cd := 0.0
 var _think: Label
 var _stage := ""
+var _ripple_cd := 0.5
 
 
 func _ready() -> void:
 	_build_parallax()
 	_build_world()
+	_build_atmosphere()
 	super._ready()
 	if StoryRunner.is_past("memory_1", "1.1"):
 		_after_suitcase()
@@ -202,6 +205,37 @@ func _collectible(kind: String, id: String, pos: Vector2) -> void:
 	world.add_child(c)
 
 
+func _build_atmosphere() -> void:
+	# Sinar pagi lembut di gerbang & lobi TB2, debu embun & daun gugur, serta bisikan kenangan
+	Fx.sunbeam(world, Vector2(360, 0), 110.0, 240.0, GROUND_Y + 12.0, 75.0, Color("#FFE8B8"), 0.13)
+	Fx.sunbeam(world, Vector2(2405, 40), 76.0, 150.0, GROUND_Y - 35.0, 35.0, Color("#FFE4AA"), 0.15)
+	Fx.ambient_motes(world, Rect2(0, 40, 2600, 240), "dew", 42)
+	Fx.ambient_motes(world, Rect2(120, 20, 2360, 160), "leaves", 18)
+
+	for spec in [["gate_banner", 525.0, 60.0], ["embung_a", 760.0, 88.0]]:
+		var mw: Area2D = WHISPER_SCRIPT.new()
+		mw.whisper_id = str(spec[0])
+		mw.trigger_width = float(spec[2])
+		mw.position = Vector2(float(spec[1]), GROUND_Y)
+		mw.float_y = -116.0
+		world.add_child(mw)
+
+	const WORLD_PROP := preload("res://scenes/shared/WorldProp.gd")
+	var bench := WORLD_PROP.new()
+	bench.prop_kind = "bench"
+	bench.caption_text = "Air Embung A beriak pelan; angin pagi membawa bau rumput basah."
+	bench.position = Vector2(980.0, GROUND_Y - 12.0)
+	bench.float_y = -76.0
+	world.add_child(bench)
+
+	var board := WORLD_PROP.new()
+	board.prop_kind = "board"
+	board.caption_text = "Papan info ITERA: \"Selamat datang mahasiswa baru · GKU 1 ke kanan, TB2 lurus terus.\""
+	board.position = Vector2(1780.0, GROUND_Y - 18.0)
+	board.float_y = -82.0
+	world.add_child(board)
+
+
 ## Adwa "berpikir": tanda kecil di atas kepala (tanpa kata baru).
 func _adwa_think(text: String, hold := 1.6) -> void:
 	_think.text = text
@@ -213,6 +247,12 @@ func _adwa_think(text: String, hold := 1.6) -> void:
 
 func _process(delta: float) -> void:
 	_sign_cd -= delta
+	_ripple_cd -= delta
+	if _ripple_cd <= 0.0:
+		_ripple_cd = 1.65
+		Fx.ripple(world, Vector2(randf_range(680.0, 845.0), GROUND_Y - 22.0))
+		if not plank.done:
+			Fx.ripple(world, Vector2(PUDDLE_X + randf_range(-34.0, 34.0), GROUND_Y + 2.0))
 	if _stage == "sign" and _sign_cd <= 0.0 and kuning and kuning.velocity.y <= 0.0:
 		for i in kuning.get_slide_collision_count():
 			var c := kuning.get_slide_collision(i)
@@ -278,11 +318,16 @@ func do_signpost(_beat: Dictionary) -> void:
 	sign_hint.activate()
 	_think_when_near(SIGN_X - 60.0, "?")
 	while _sign_state < 2:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	_stage = ""
 	sign_hint.deactivate()
 	await wait(0.4)
+	if not is_inside_tree():
+		return
 	await adwa.nod()
+	if not is_inside_tree():
+		return
 	_adwa_think("!", 1.0)
 	adwa.follow_max_x = PUDDLE_X - 100.0
 
@@ -290,9 +335,10 @@ func do_signpost(_beat: Dictionary) -> void:
 ## Begitu Adwa sampai di rintangan (dan rintangannya belum beres), tunjukkan kebingungannya.
 func _think_when_near(x: float, mark: String) -> void:
 	var st := _stage
-	while _stage == st and adwa.global_position.x < x:
-		await get_tree().process_frame
-	if _stage == st:
+	while _stage == st and is_inside_tree() and adwa.global_position.x < x:
+		if not await wait_frame():
+			return
+	if _stage == st and is_inside_tree():
 		_adwa_think(mark, 2.0)
 
 
@@ -300,6 +346,8 @@ func _bump_sign() -> void:
 	_sign_cd = 0.45
 	sign_hint.progress()
 	AudioManager.pup()
+	AudioManager.haptic(25)
+	Fx.micro_shake(camera, 2.2, 0.16)
 	_sign_state += 1
 	var tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(sign_sprite, "scale:x", 0.0, 0.1)
@@ -307,6 +355,7 @@ func _bump_sign() -> void:
 	tw.tween_property(sign_sprite, "scale:x", 0.5, 0.18)
 	tw.parallel().tween_property(sign_sprite, "position:y", -4.0, 0.08)
 	tw.tween_property(sign_sprite, "position:y", 0.0, 0.12)
+	Fx.burst(world, Vector2(SIGN_X, 232.0), Color(1.0, 0.88, 0.48), 8)
 	if _sign_state >= 2:
 		AudioManager.chime(1046.5)
 		kuning.emote("♪")
@@ -363,7 +412,8 @@ func do_reach_tb2(_beat: Dictionary) -> void:
 	task_hint("Berdiri di depan pintu TB2 dan tunggu Adwa menyusul")
 	door_hint.activate()
 	while not (kuning.global_position.x > DOOR_X - 40.0 and adwa.global_position.x > DOOR_X - 90.0):
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	_stage = ""
 	door_hint.deactivate()
 	adwa.stop_follow()

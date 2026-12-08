@@ -67,6 +67,12 @@
 			"do": "credits"
 		},
 		{
+			"id": "E.6b",
+			"scene": "Ending",
+			"type": "event",
+			"do": "dedication"
+		},
+		{
 			"id": "E.7",
 			"scene": "Ending",
 			"type": "event",

@@ -152,6 +152,19 @@ func phone_murmur() -> void:
 	sfx_file("res://audio/sfx/phone_murmur_%d.ogg" % _rng.randi_range(0, 2), -10.0, 0.04)
 
 
+func phone_ring() -> void:
+	play_sfx(Synth.ringtone(), -8.0, 1.0, BUS_SFX)
+	vibrate()
+
+
+func call_answer() -> void:
+	play_sfx(Synth.call_click(true), -6.0, 1.0, BUS_SFX)
+
+
+func call_hangup() -> void:
+	play_sfx(Synth.call_click(false), -8.0, 1.0, BUS_SFX)
+
+
 ## Ting kristal + desir kecil (ambil benda kuning).
 func pickup_item() -> void:
 	chime(1174.66)
@@ -213,6 +226,12 @@ func stop_hasya_theme(fade: float = 3.0) -> void:
 ## Getar ponsel pelan (notifikasi chat, GDD 8.3).
 func vibrate() -> void:
 	sfx_file("res://audio/sfx/vibrate.ogg", -8.0)
+	haptic(65)
+
+
+func haptic(ms: int = 35) -> void:
+	if not GameState.reduce_motion():
+		Input.vibrate_handheld(ms)
 
 
 ## Kode berhasil: dua nada naik yang memuaskan. Kode tanpa error tapi "diam": satu bip rendah.

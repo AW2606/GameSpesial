@@ -17,9 +17,11 @@ var _resolved := 0
 var _caught := 0
 var _rng := RandomNumberGenerator.new()
 var _finish_now := false
+var _ripple_t := 0.25
 
 
 func _ready() -> void:
+	_build_atmosphere()
 	super._ready()
 	_rng.randomize()
 	if StoryRunner.is_past("memory_1", "1.6"):
@@ -34,23 +36,35 @@ func do_catch_rain(beat: Dictionary) -> void:
 		if _spawned < total and drops_root.get_child_count() < 2:
 			_spawn_drop()
 			await wait(_rng.randf_range(1.3, 2.1))
+			if not is_inside_tree():
+				return
 		else:
-			await get_tree().process_frame
+			if not await wait_frame():
+				return
+	if not is_inside_tree():
+		return
 	# hujan reda pelan-pelan
 	var tw := create_tween()
 	tw.tween_property(rain_fx, "modulate:a", 0.0, 3.0)
 	AudioManager.set_ambience("rain", "res://audio/ambience/rain.ogg", -20.0, 3.0)
 	await wait(2.0)
+	if not is_inside_tree():
+		return
 	kuning.emote("♪")
 	_spawn_page()
 	# beri waktu memungut halaman di samping bangku (tidak wajib)
 	var t := 0.0
 	while t < 9.0 and not ("n02" in GameState.notes_found) and not _finish_now:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 		t += get_process_delta_time()
-	var ui := get_tree().get_first_node_in_group("story_ui")
-	while ui and ui.is_showing():
-		await get_tree().process_frame
+	var tree := get_tree()
+	if tree == null:
+		return
+	var ui := tree.get_first_node_in_group("story_ui")
+	while is_instance_valid(ui) and ui.is_showing():
+		if not await wait_frame():
+			return
 	await wait(1.0)
 
 
@@ -86,6 +100,10 @@ func _spawn_drop() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_ripple_t -= delta
+	if _ripple_t <= 0.0 and rain_fx.emitting:
+		_ripple_t = 0.55
+		Fx.ripple($World, Vector2(_rng.randf_range(70.0, 570.0), _rng.randf_range(302.0, 326.0)))
 	for d in drops_root.get_children():
 		if d.get_meta("done", false):
 			continue
@@ -104,6 +122,7 @@ func _on_drop_touched(body: Node, d: Area2D) -> void:
 	AudioManager.piano_note(NOTES[mini(_caught, NOTES.size() - 1)], -7.0)
 	_caught += 1
 	_resolved += 1
+	Fx.burst($World, d.position, Color(1.0, 0.9, 0.55), 7)
 	if _caught % 4 == 0:
 		kuning.emote("♪")
 	var tw := create_tween().set_parallel(true)
@@ -130,6 +149,11 @@ func _spawn_page() -> void:
 	c.id = "n02"
 	c.position = note_spot.position
 	note_spot.get_parent().add_child(c)
+
+
+func _build_atmosphere() -> void:
+	# Sorot cahaya hangat kecil di atas bangku & buku catatan yang terbuka
+	Fx.sunbeam($World, Vector2(320, 178), 36.0, 128.0, 124.0, 0.0, Color("#FFE8AE"), 0.16)
 
 
 func debug_complete() -> void:

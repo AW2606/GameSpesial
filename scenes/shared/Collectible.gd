@@ -55,6 +55,17 @@ func _ready() -> void:
 	add_child(_sprite)
 	_t = randf() * 6.0
 	body_entered.connect(_on_body)
+	if get_meta("hide_2d_art", false):
+		hide_2d_art()
+
+
+func hide_2d_art() -> void:
+	set_meta("hide_2d_art", true)
+	if is_instance_valid(_sprite):
+		_sprite.visible = false
+	if is_instance_valid(_glow):
+		_glow.visible = false
+	queue_redraw()
 
 
 func _process(delta: float) -> void:
@@ -69,7 +80,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	if _taken or kind != "note":
+	if _taken or kind != "note" or get_meta("hide_2d_art", false):
 		return
 	# kilau kecil yang mengitari halaman
 	for i in 4:
@@ -97,10 +108,16 @@ func _on_body(body: Node) -> void:
 	else:
 		AudioManager.pickup_note()
 		GameState.collect(kind, id)
-		var ui := get_tree().get_first_node_in_group("story_ui")
+		var tree := get_tree()
+		var ui := tree.get_first_node_in_group("story_ui") if tree else null
 		var note := StoryRunner.get_note(id)
-		if ui and not note.is_empty() and not ui.is_showing():
-			ui.show_note({"lines": note.get("lines", [])})
+		if ui and not note.is_empty():
+			if GameState.was_note_shown(id) or ui.is_showing():
+				ui.toast_text("Halaman catatan tersimpan di buku")
+			else:
+				GameState.mark_note_shown(id)
+				ui.show_note({"lines": note.get("lines", [])})
 	collected_by.emit(kind, id)
 	await tw.finished
-	queue_free()
+	if is_instance_valid(self):
+		queue_free()

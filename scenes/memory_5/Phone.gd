@@ -7,7 +7,7 @@ extends MemoryScene
 
 const MEM := "memory_5"
 const BASE_ITEMS := ["gantungan_kunci_rajut_kuning", "bunga_kuning", "balon_kuning"]
-const MAX_EXTRA := 2
+const MAX_EXTRA := 0
 ## Isi grup yang membosankan (novel Bab 16, persis)
 const HISTORY := ["Sudah sampai.", "#foto", "Foto dokumentasi sudah dikirim.", "Seperti apa bentuk bagian pendahuluanmu?"]
 const ADWA_MSG := "Mau memberikan ini ke orang sebenarnya, namun ya sudahlah, tidak akan berhasil."
@@ -287,6 +287,7 @@ func _flip_to(front: bool) -> void:
 
 
 func _shake() -> void:
+	Fx.micro_shake(camera, 2.6, 0.22)
 	var base := _flip.position
 	var tw := create_tween()
 	for k in 10:
@@ -330,7 +331,8 @@ func do_yellow_group(_beat: Dictionary) -> void:
 	for id in _queue():
 		# tunggu sampai Kuning tidak berdiri di tempat benda berikutnya muncul
 		while absf(kuning.global_position.x - START_X) < 22.0 and kuning.global_position.y < BAR_Y + 4.0:
-			await get_tree().process_frame
+			if not await wait_frame():
+				return
 		_current = _spawn(id)
 		await _current.reached_goal
 		var p := _current
@@ -376,7 +378,8 @@ func do_reply(_beat: Dictionary) -> void:
 	phone_hint.activate()
 	objective("Balik ponselnya", "Berdiri di atas ponsel yang bergetar, lalu tekan {aksi}")
 	while not _flip_request:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 		if phone_zone.inside and Input.is_action_just_pressed("action"):
 			_flip_request = true
 	_waiting_flip = false
@@ -387,6 +390,12 @@ func do_reply(_beat: Dictionary) -> void:
 	_bar_enabled(true)
 	await wait(0.6)
 	_add_hasya(true)
+	var tr_p := get_tree()
+	var po := tr_p.get_first_node_in_group("phone_overlay") if tr_p else null
+	if po and po.has_method("show_chat_banner"):
+		po.call("show_chat_banner", "Hasya", HASYA_MSG)
+	Fx.burst(phone_ui, PHONE.get_center() + Vector2(0, 48), Color("#FFE28A"), 12)
+	Fx.heartbeat_vignette(self, 2.2)
 	await wait(3.0)                              # jeda 3 detik, tanpa musik
 	unlock()
 
@@ -405,7 +414,8 @@ func do_realize(_beat: Dictionary) -> void:
 		var t := 0.0
 		while t < 8.0 and not "n11" in GameState.notes_found and not _fast:
 			t += get_process_delta_time()
-			await get_tree().process_frame
+			if not await wait_frame():
+				return
 	await wait(0.8)
 
 

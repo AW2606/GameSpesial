@@ -4,17 +4,25 @@ extends Node
 
 
 func _ready() -> void:
-	await get_tree().process_frame
+	var tree := get_tree()
+	if tree == null:
+		return
+	await tree.process_frame
+	if not is_inside_tree():
+		return
+	tree = get_tree()
+	if tree == null:
+		return
 	var args := OS.get_cmdline_user_args()
 	if "--autotest" in args:
 		var t: Node = load("res://scenes/test/AutoTest.gd").new()
 		t.name = "AutoTest"
-		get_tree().root.add_child(t)
+		tree.root.add_child(t)
 		return
 	if "--playtest" in args:
 		var pt: Node = load("res://scenes/test/PlayTest.gd").new()
 		pt.name = "PlayTest"
-		get_tree().root.add_child(pt)
+		tree.root.add_child(pt)
 		return
 	if "--testroom" in args:
 		SceneRouter.goto("res://scenes/test/TestRoom.tscn", 1.2)

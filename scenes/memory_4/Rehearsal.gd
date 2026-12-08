@@ -51,7 +51,8 @@ func do_offer_laptop(_beat: Dictionary) -> void:
 	adwa_hint.activate()
 	objective("Beri isyarat pada Adwa", "Dekati Adwa, diam sebentar, lalu tekan {aksi}")
 	while not _offered:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 		if Input.is_action_just_pressed("action") and kuning.global_position.distance_to(adwa.global_position) < 70.0:
 			_offered = true
 	adwa_hint.deactivate()

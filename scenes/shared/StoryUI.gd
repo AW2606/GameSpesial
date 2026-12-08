@@ -11,6 +11,7 @@ extends CanvasLayer
 const NOTE_WIDTH := 470.0
 const BUBBLE_MAX := 210.0
 const MIN_READ_GUARD := 0.35   ## abaikan ketukan sesaat setelah teks muncul
+const PHONE_OVERLAY := preload("res://scenes/shared/PhoneCallOverlay.gd")
 
 ## Siapa memakai gaya balon apa. "phone" = suara dari telepon (warna lebih pucat, gumam samar).
 const PHONE_SPEAKERS := ["ibu", "adik"]
@@ -31,6 +32,7 @@ const DOODLES_NOTE := ["kuning", "star", "flower", "sparkle", ""]
 var _advance_pressed := false
 var _holding_lock := 0
 var _note_root: Control
+var _note_veil: ColorRect
 var _note_page: JournalPage
 var _note_label: Label
 var _note_dot: Label
@@ -68,16 +70,35 @@ var _bubble_label: Label
 var _bubble_tail: Polygon2D
 var _bubble_target: Node2D
 var _bubble_offset := 0.0
+var _phone_overlay: Node
+var _conv_partner: Node2D
+var _auto_read := false
+var _backlog_open := false
+var _last_text_len := 0
+var _hud_row: HBoxContainer
+var _auto_pill: PanelContainer
+var _auto_lbl: Label
+var _hist_pill: PanelContainer
+var _backlog_root: Control
+var _backlog_panel: PanelContainer
+var _backlog_list: VBoxContainer
 
 
 func _ready() -> void:
 	layer = 70
 	add_to_group("story_ui")
 	add_to_group("screen_fit_skip")      # tata letaknya sendiri memakai lebar layar (_vw())
+	if get_tree():
+		get_tree().root.size_changed.connect(_on_viewport_resized)
 	_build_note()
 	_build_screen()
 	_build_bubble()
 	_build_toast()
+	_build_story_pills()
+	_build_backlog()
+	_phone_overlay = PHONE_OVERLAY.new()
+	_phone_overlay._vw_fn = _vw
+	add_child(_phone_overlay)
 	_show_place_tag.call_deferred()
 	if GameState.objective != "":
 		set_objective.call_deferred(GameState.objective, false, GameState.objective_hint)
@@ -95,8 +116,30 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if get_tree() and get_tree().root.size_changed.is_connected(_on_viewport_resized):
+		get_tree().root.size_changed.disconnect(_on_viewport_resized)
+	if GameState.collected.is_connected(_on_collected):
+		GameState.collected.disconnect(_on_collected)
+	if Controls.mode_changed.is_connected(_on_controls_changed):
+		Controls.mode_changed.disconnect(_on_controls_changed)
 	while _holding_lock > 0:
 		_unlock()
+
+
+func _wait_frame() -> bool:
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return false
+	await tree.process_frame
+	return is_inside_tree()
+
+
+func _wait_time(seconds: float) -> bool:
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return false
+	await tree.create_timer(seconds).timeout
+	return is_inside_tree()
 
 
 ## Sedang menampilkan teks yang menunggu ketukan.
@@ -121,6 +164,11 @@ func _unlock() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _backlog_open:
+		if event.is_action_pressed("menu"):
+			_toggle_backlog(false)
+			get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("advance") or (event is InputEventScreenTouch and event.pressed):
 		_advance_pressed = true
 
@@ -129,7 +177,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## elemen layar (mis. layar laptop) yang menelan ketukan sebelum sampai ke _unhandled_input.
 ## Saat pilihan pertanyaan tampil, ketukan dibiarkan sampai ke tombolnya.
 func _input(event: InputEvent) -> void:
-	if _choosing or not (is_showing() or _waiting_advance > 0):
+	if _backlog_open or _choosing or not (is_showing() or _waiting_advance > 0):
 		return
 	var tap: bool = (event is InputEventScreenTouch and event.pressed) 			or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT)
 	if tap:
@@ -142,17 +190,23 @@ func _consume_advance() -> bool:
 	return p
 
 
-## Tunggu ketukan "lanjut".
+## Tunggu ketukan "lanjut" (atau maju otomatis bila mode Auto aktif).
 func wait_advance() -> void:
 	_advance_pressed = false
 	_waiting_advance += 1
+	var auto_t := clampf(1.2 + _last_text_len * 0.035, 1.8, 4.2)
 	while not _consume_advance():
-		await get_tree().process_frame
-	_waiting_advance -= 1
+		if _auto_read and not _backlog_open and not _choosing:
+			auto_t -= get_process_delta_time()
+			if auto_t <= 0.0:
+				break
+		if not await _wait_frame():
+			break
+	_waiting_advance = maxi(0, _waiting_advance - 1)
 
 
 ## Ketik teks huruf demi huruf; selesai ketika lengkap atau pemain mengetuk.
-func _typewrite(label: Label, text: String, pencil_sfx: bool) -> void:
+func _typewrite(label: Label, text: String, pencil_sfx: bool, voice_pitch: float = 0.0) -> void:
 	label.text = text
 	label.visible_characters = 0
 	var cps := GameState.text_cps()
@@ -175,10 +229,14 @@ func _typewrite(label: Label, text: String, pencil_sfx: bool) -> void:
 		if n != last:
 			if pencil_sfx and n / 3 != last / 3:
 				AudioManager.pencil()
+			elif not pencil_sfx and voice_pitch > 0.0 and n / 4 != last / 4:
+				AudioManager.play_sfx(Synth.pip(voice_pitch), -22.0, 1.0)
 			last = n
 			label.visible_characters = n
-		await get_tree().process_frame
-	label.visible_characters = -1
+		if not await _wait_frame():
+			return
+	if is_instance_valid(label):
+		label.visible_characters = -1
 
 
 # ---------------------------------------------------------------- catatan (tulisan tangan)
@@ -189,6 +247,11 @@ func _build_note() -> void:
 	_note_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note_root.visible = false
 	add_child(_note_root)
+	_note_veil = ColorRect.new()
+	_note_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_note_veil.color = Color(0.06, 0.05, 0.12, 0.24)
+	_note_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_note_root.add_child(_note_veil)
 	_note_page = JournalPage.new()
 	_note_root.add_child(_note_page)
 	_note_header = Label.new()
@@ -214,15 +277,20 @@ func show_note(beat: Dictionary) -> void:
 	var lines: Array = beat.get("lines", [beat.get("text", "")])
 	_lock()
 	for line in lines:
+		if not is_inside_tree():
+			break
 		await _note_once(str(line))
 	_unlock()
 
 
 func _note_once(text: String) -> void:
 	_note_count += 1
+	_last_text_len = text.length()
+	GameState.mark_note_text_shown(text)
+	GameState.add_history("note", "catatan Adwa", text)
 	var fs := UiFonts.size(21)
 	_note_label.add_theme_font_size_override("font_size", fs)
-	var width := NOTE_WIDTH * (1.08 if UiFonts.scale() > 1.0 else 1.0)
+	var width := minf(NOTE_WIDTH * (1.08 if UiFonts.scale() > 1.0 else 1.0), _vw() - 28.0)
 	var left := 44.0
 	var text_w := width - left - 46.0
 	var line_h := UiFonts.HAND.get_height(fs) - 3.0
@@ -241,7 +309,7 @@ func _note_once(text: String) -> void:
 	_note_page.setup(Vector2(width, h), {"seed": _note_count + text.length(), "line_spacing": line_h,
 			"line_top": top + line_h - 4.0, "margin": left - 10.0, "tapes": 1 + (_note_count % 2),
 			"doodle": DOODLES_NOTE[_note_count % DOODLES_NOTE.size()], "torn": true})
-	_note_page.position = Vector2((_vw() - width) / 2.0, 360.0 - h - 16.0)
+	_note_page.position = Vector2((_vw() - width) / 2.0, maxf(12.0, 360.0 - h - 16.0))
 	_note_label.position = Vector2(left, top - 2.0)
 	_note_label.size = Vector2(text_w, h - top)
 	_note_dot.position = Vector2(width - 42.0, h - 24.0)
@@ -250,29 +318,42 @@ func _note_once(text: String) -> void:
 	_note_root.visible = true
 	_note_root.modulate.a = 0.0
 	var rot := deg_to_rad(randf_range(-1.1, 1.1))
+	AudioManager.piano_note(587.33, -24.0)
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_note_root, "modulate:a", 1.0, 0.3)
 	tw.tween_property(_note_page, "position:y", _note_page.position.y, 0.45).from(_note_page.position.y + 26.0)
 	tw.tween_property(_note_page, "rotation", rot, 0.45).from(rot + 0.05)
 	await tw.finished
+	if not is_inside_tree():
+		return
 	await _typewrite(_note_label, text, true)
+	if not is_inside_tree():
+		return
 	# napas sebentar sebelum boleh lanjut
-	await get_tree().create_timer(0.5).timeout
+	if not await _wait_time(0.5):
+		return
 	_note_dot.visible = true
 	var blink := create_tween().set_loops()
 	blink.tween_property(_note_dot, "modulate:a", 0.25, 0.6)
 	blink.tween_property(_note_dot, "modulate:a", 1.0, 0.6)
 	await wait_advance()
 	blink.kill()
+	if not is_inside_tree():
+		return
 	var out := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	out.tween_property(_note_root, "modulate:a", 0.0, 0.3)
 	out.tween_property(_note_page, "position:y", _note_page.position.y + 14.0, 0.3)
 	await out.finished
+	if not is_inside_tree():
+		return
 	_note_root.visible = false
 
 
 func _place_text() -> String:
-	var cur := get_tree().current_scene
+	var tree := get_tree()
+	if tree == null:
+		return ""
+	var cur := tree.current_scene
 	if cur == null:
 		return ""
 	var mem := StoryRunner.current_memory
@@ -355,7 +436,10 @@ func set_objective(text: String, animate: bool = true, hint: String = "", folded
 
 
 func _objective_on_right() -> bool:
-	var cur := get_tree().current_scene
+	var tree := get_tree()
+	if tree == null:
+		return false
+	var cur := tree.current_scene
 	return cur != null and str(cur.get("objective_side")) == "right"
 
 
@@ -378,7 +462,10 @@ func _update_goal_fold(delta: float) -> void:
 		return
 	if _goal_stay or _goal_t <= GOAL_FOLD_AFTER:
 		return
-	var k := get_tree().get_first_node_in_group("player")
+	var tree := get_tree()
+	if tree == null:
+		return
+	var k := tree.get_first_node_in_group("player")
 	var moving := Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right") 			or Input.is_action_pressed("action") or (k is CharacterBody2D and (k as CharacterBody2D).velocity.length() > 8.0)
 	if moving:
 		set_objective(_goal_text, false, GameState.objective_hint, true)
@@ -435,25 +522,38 @@ func complete_objective() -> void:
 	AudioManager.pencil()
 	var pts := [Vector2(11, 13), Vector2(15, 18), Vector2(24, 4)]
 	for i in range(1, 4):
+		if not is_instance_valid(tick):
+			return
 		tick.points = PackedVector2Array(pts.slice(0, i))
-		await get_tree().create_timer(0.07).timeout
+		if not await _wait_time(0.07):
+			return
+	if not is_instance_valid(page) or not is_instance_valid(strike):
+		return
 	var w := page.paper_size.x - 36.0
 	for i in 10:
+		if not is_instance_valid(strike):
+			return
 		strike.points = PackedVector2Array([Vector2(28, 15), Vector2(28 + w * (i + 1) / 10.0, 14)])
-		await get_tree().create_timer(0.025).timeout
+		if not await _wait_time(0.025):
+			return
 	AudioManager.chime(1318.5)
-	await get_tree().create_timer(0.8).timeout
+	if not await _wait_time(0.8) or not is_instance_valid(page):
+		return
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tw.tween_property(page, "position:y", page.position.y + 20.0, 0.6)
 	tw.tween_property(page, "rotation_degrees", -8.0, 0.6)
 	tw.tween_property(page, "modulate:a", 0.0, 0.6)
 	await tw.finished
-	page.queue_free()
+	if is_instance_valid(page):
+		page.queue_free()
 
 
 ## Kilau kecil di sekitar Kuning saat tugas selesai.
 func _celebrate_screen() -> void:
-	var k := get_tree().get_first_node_in_group("player") as Node2D
+	var tree := get_tree()
+	if tree == null:
+		return
+	var k := tree.get_first_node_in_group("player") as Node2D
 	if k and k.get_parent():
 		Fx.celebrate(k.get_parent(), k.global_position + Vector2(0, -18))
 
@@ -476,6 +576,8 @@ func show_bridge(beat: Dictionary) -> void:
 	root.add_child(bg)
 	var text := str(beat.get("text", ""))
 	var sub := str(beat.get("sub", ""))
+	_last_text_len = text.length() + sub.length()
+	GameState.add_history("bridge", "Narasi", text + ("\n" + sub if sub != "" else ""))
 	var fs := UiFonts.size(24)
 	var tw := UiFonts.HAND.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	# kalimat konteks (opsional): apa yang terjadi di antara dua adegan
@@ -515,8 +617,14 @@ func show_bridge(beat: Dictionary) -> void:
 	var tw2 := create_tween()
 	tw2.tween_property(root, "modulate:a", 1.0, 0.6)
 	await tw2.finished
+	if not is_inside_tree():
+		_unlock()
+		return
 	AudioManager.page_flip()
 	await _typewrite(l, text, true)
+	if not is_inside_tree():
+		_unlock()
+		return
 	var hold := float(beat.get("hold", 2.2))
 	if sl:
 		create_tween().tween_property(sl, "modulate:a", 1.0, 0.8)
@@ -525,11 +633,14 @@ func show_bridge(beat: Dictionary) -> void:
 	_advance_pressed = false
 	while t < hold and not _consume_advance():
 		t += get_process_delta_time()
-		await get_tree().process_frame
+		if not await _wait_frame():
+			_unlock()
+			return
 	var out := create_tween()
 	out.tween_property(root, "modulate:a", 0.0, 0.7)
 	await out.finished
-	root.queue_free()
+	if is_instance_valid(root):
+		root.queue_free()
 	_unlock()
 
 
@@ -540,9 +651,11 @@ func _show_place_tag() -> void:
 	if text == "":
 		return
 	# tunggu kartu bab dan transisi halaman selesai
-	await get_tree().create_timer(0.6).timeout
+	if not await _wait_time(0.6):
+		return
 	while is_inside_tree() and (SceneRouter.busy or StoryRunner.card.showing):
-		await get_tree().process_frame
+		if not await _wait_frame():
+			return
 	if not is_inside_tree():
 		return
 	var fs := UiFonts.size(12)
@@ -586,15 +699,18 @@ func _intro_name(id: String) -> String:
 func _check_intros() -> void:
 	if is_showing():
 		return   # jangan ada label nama di atas jembatan / catatan / layar teks
+	var tree := get_tree()
+	if tree == null:
+		return
 	var cands: Array = []
-	for n in get_tree().get_nodes_in_group("npc"):
+	for n in tree.get_nodes_in_group("npc"):
 		var sid := str(n.get("speaker_id"))
 		if sid == "":
 			var pre := str(n.get("sprite_prefix"))
 			sid = "hasya" if pre.begins_with("hasya") else ("adwa" if pre.begins_with("adwa") else "")
 		if sid in INTRO_IDS:
 			cands.append([sid, n])
-	for n in get_tree().get_nodes_in_group("player"):
+	for n in tree.get_nodes_in_group("player"):
 		cands.append(["kuning", n])
 	for c in cands:
 		var id: String = c[0]
@@ -604,7 +720,7 @@ func _check_intros() -> void:
 		if node.modulate.a < 0.6 or (node.get_parent() is CanvasItem and node.get_parent().modulate.a < 0.6):
 			continue
 		var p := node.get_global_transform_with_canvas().origin
-		if p.x < 70.0 or p.x > 570.0 or p.y < 70.0 or p.y > 330.0:
+		if p.x < 70.0 or p.x > _vw() - 70.0 or p.y < 70.0 or p.y > 330.0:
 			continue
 		GameState.set_flag("intro_" + id)
 		_annotate(node, _intro_name(id), id)
@@ -661,8 +777,9 @@ func _update_annotations() -> void:
 		var p := node.get_global_transform_with_canvas().origin
 		var tip := p - Vector2(0, float(a["h"]) + 4.0)
 		var sz: Vector2 = a["size"]
-		var right := p.x < 420.0
+		var right := p.x < _vw() * 0.65
 		var lp := tip + Vector2(22.0 if right else -22.0 - sz.x, -34.0 - sz.y * 0.5)
+		lp.x = clampf(lp.x, 10.0, maxf(10.0, _vw() - sz.x - 10.0))
 		lp.y = maxf(lp.y, 4.0)
 		(a["label"] as Label).position = lp.round()
 		var start := Vector2(lp.x + (2.0 if right else sz.x - 2.0), lp.y + sz.y * 0.75)
@@ -706,9 +823,12 @@ func _build_bubble() -> void:
 	add_child(_bubble_tail)
 
 
-func _bubble_style(phone: bool) -> void:
+func _bubble_style(phone: bool, speaker: String = "") -> void:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color("#E3DDEA") if phone else UiFonts.CREAM
+	var accent: Color = SPEAKER_COLORS.get(speaker, Color(0.55, 0.5, 0.68))
+	sb.border_color = Color(accent, 0.45)
+	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(7)
 	sb.content_margin_left = 9
 	sb.content_margin_right = 9
@@ -732,7 +852,10 @@ func _set_bubble_name(speaker: String, phone: bool) -> void:
 
 
 func _find_speaker(id: String) -> Node2D:
-	for n in get_tree().get_nodes_in_group("speaker"):
+	var tree := get_tree()
+	if tree == null:
+		return null
+	for n in tree.get_nodes_in_group("speaker"):
 		if n.get("speaker_id") == id:
 			return n
 	return null
@@ -742,7 +865,34 @@ func _find_speaker(id: String) -> Node2D:
 func show_dialog(beat: Dictionary) -> void:
 	_lock()
 	var default_speaker := str(beat.get("speaker", ""))
-	for entry in beat.get("lines", []):
+	var raw_lines: Array = beat.get("lines", [])
+	# Kenali partner dialog agar tokoh saling berhadapan saat berbicara
+	_conv_partner = null
+	var caller_id := ""
+	var is_phone := str(beat.get("style", "")) == "phone"
+	for entry in raw_lines:
+		var sp := str(entry.get("speaker", default_speaker)) if typeof(entry) == TYPE_DICTIONARY else default_speaker
+		if sp != "" and sp != "adwa":
+			if caller_id == "":
+				caller_id = sp
+			if _conv_partner == null:
+				var pnode := _find_speaker(sp)
+				if pnode:
+					_conv_partner = pnode
+			if sp in PHONE_SPEAKERS and _find_speaker(sp) == null:
+				is_phone = true
+	if is_phone and _phone_overlay:
+		var caller_name := str(SPEAKER_NAMES.get(caller_id, "Telepon"))
+		await _phone_overlay.prompt_incoming(caller_name)
+		if not is_inside_tree():
+			_conv_partner = null
+			_unlock()
+			return
+	for entry in raw_lines:
+		if not is_inside_tree():
+			_conv_partner = null
+			_unlock()
+			return
 		var speaker := default_speaker
 		var text := ""
 		if typeof(entry) == TYPE_DICTIONARY:
@@ -751,18 +901,45 @@ func show_dialog(beat: Dictionary) -> void:
 		else:
 			text = str(entry)
 		await _bubble_once(speaker, text)
-		await get_tree().create_timer(0.15).timeout
+		if not await _wait_time(0.15):
+			_conv_partner = null
+			_unlock()
+			return
+	if is_phone and _phone_overlay and is_inside_tree():
+		await _phone_overlay.end_call()
+	_conv_partner = null
 	_unlock()
 
 
 func _bubble_once(speaker: String, text: String) -> void:
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return
+	_last_text_len = text.length()
+	var hist_name := str(SPEAKER_NAMES.get(speaker, speaker if speaker != "" else "Narasi"))
+	GameState.add_history("dialog", hist_name, text)
 	var target := _find_speaker(speaker)
 	# Ibu/adik lewat telepon hanya bila mereka tidak ada di adegan (K1); di rumah (K3) balon biasa.
 	var phone := speaker in PHONE_SPEAKERS and target == null
 	if phone:
 		target = _find_speaker("adwa")   # suara telepon terdengar dari ponsel Adwa
+	elif target:
+		# Saling berhadapan antara pembicara dan lawan bicara + gestur bicara + Kuning ikut menoleh
+		var listener: Node2D = _conv_partner if speaker == "adwa" else _find_speaker("adwa")
+		if listener and listener != target:
+			if target.has_method("face_target"):
+				target.call("face_target", listener)
+			if listener.has_method("face_target"):
+				listener.call("face_target", target)
+		if target.has_method("speak_pulse"):
+			target.call("speak_pulse", clampf(text.length() * 0.045, 0.55, 1.8))
+		var kun := tree.get_first_node_in_group("player")
+		if kun and kun is Node2D and "facing" in kun:
+			var kdx := target.global_position.x - (kun as Node2D).global_position.x
+			if absf(kdx) > 6.0:
+				kun.set("facing", 1 if kdx > 0.0 else -1)
 	_bubble_target = target
-	_bubble_style(phone)
+	_bubble_style(phone, speaker)
 	_set_bubble_name(speaker, phone)
 	var fs := UiFonts.size(13)
 	_bubble_label.add_theme_font_size_override("font_size", fs)
@@ -781,18 +958,27 @@ func _bubble_once(speaker: String, text: String) -> void:
 	_bubble.modulate.a = 0.0
 	_bubble_tail.modulate.a = 0.0
 	_place_bubble()
+	_bubble.pivot_offset = _bubble.size * 0.5
+	_bubble.scale = Vector2(0.92, 0.92)
 	if phone:
 		AudioManager.phone_murmur()
-	var tw := create_tween().set_parallel(true)
+	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_bubble, "modulate:a", 1.0, 0.2)
+	tw.tween_property(_bubble, "scale", Vector2.ONE, 0.22)
 	tw.tween_property(_bubble_tail, "modulate:a", 1.0, 0.2)
-	await _typewrite(_bubble_label, text, false)
-	await get_tree().create_timer(0.25).timeout
+	var vpitch := 440.0 if speaker in ["ibu", "hasya", "adik"] else (330.0 if speaker == "adwa" else 370.0)
+	await _typewrite(_bubble_label, text, false, 0.0 if phone else vpitch)
+	if not await _wait_time(0.25):
+		return
 	await wait_advance()
+	if not is_inside_tree():
+		return
 	var tw2 := create_tween().set_parallel(true)
 	tw2.tween_property(_bubble, "modulate:a", 0.0, 0.18)
 	tw2.tween_property(_bubble_tail, "modulate:a", 0.0, 0.18)
 	await tw2.finished
+	if not is_inside_tree():
+		return
 	_bubble.visible = false
 	_bubble_tail.visible = false
 	_bubble_target = null
@@ -801,6 +987,11 @@ func _bubble_once(speaker: String, text: String) -> void:
 func _process(delta: float) -> void:
 	_update_goal_fold(delta)
 	_follow_caption(delta)
+	if is_instance_valid(_hud_row):
+		_hud_row.visible = is_showing() and not _choosing and not _backlog_open
+		if _hud_row.visible:
+			_hud_row.reset_size()
+			_hud_row.position = Vector2(_vw() - _hud_row.size.x - 46.0, 8.0)
 	if _bubble.visible:
 		_place_bubble()
 	if not _annotations.is_empty():
@@ -819,8 +1010,8 @@ func _place_bubble() -> void:
 	_bubble.reset_size()
 	var sz := _bubble.size
 	var pos := Vector2(anchor.x - sz.x / 2.0, anchor.y - sz.y - 6.0)
-	pos.x = clampf(pos.x, 6.0, 634.0 - sz.x)
-	pos.y = clampf(pos.y, 6.0, 300.0)
+	pos.x = clampf(pos.x, 10.0, maxf(10.0, _vw() - sz.x - 10.0))
+	pos.y = clampf(pos.y, 8.0, maxf(8.0, 352.0 - sz.y))
 	_bubble.position = pos.round()
 	_bubble_tail.position = Vector2(clampf(anchor.x, pos.x + 8.0, pos.x + sz.x - 8.0), pos.y + sz.y - 0.5).round()
 
@@ -867,12 +1058,20 @@ func show_wave(speaker: String) -> void:
 			break
 		if guard > 0.0:
 			_advance_pressed = false
-		await get_tree().process_frame
+		if not await _wait_frame():
+			if is_instance_valid(wave):
+				wave.queue_free()
+			_unlock()
+			return
 	var tw2 := create_tween().set_parallel(true)
 	tw2.tween_property(_bubble, "modulate:a", 0.0, 0.2)
 	tw2.tween_property(_bubble_tail, "modulate:a", 0.0, 0.2)
 	await tw2.finished
-	wave.queue_free()
+	if is_instance_valid(wave):
+		wave.queue_free()
+	if not is_inside_tree():
+		_unlock()
+		return
 	_bubble_label.custom_minimum_size = Vector2.ZERO
 	_bubble.visible = false
 	_bubble_tail.visible = false
@@ -923,7 +1122,12 @@ func show_choices(options: Array) -> int:
 		buttons.append(b)
 	row.modulate.a = 0.0
 	create_tween().tween_property(row, "modulate:a", 1.0, 0.4)
-	await get_tree().process_frame
+	if not await _wait_frame():
+		if is_instance_valid(row):
+			row.queue_free()
+		_choosing = false
+		_unlock()
+		return 0
 	buttons[0].grab_focus()
 	var guard := 0.5
 	_advance_pressed = false
@@ -937,12 +1141,18 @@ func show_choices(options: Array) -> int:
 				chosen[0] = 0
 		elif guard > 0.0:
 			_advance_pressed = false
-		await get_tree().process_frame
+		if not await _wait_frame():
+			if is_instance_valid(row):
+				row.queue_free()
+			_choosing = false
+			_unlock()
+			return 0
 	AudioManager.pip()
 	var out := create_tween()
 	out.tween_property(row, "modulate:a", 0.0, 0.3)
 	await out.finished
-	row.queue_free()
+	if is_instance_valid(row):
+		row.queue_free()
 	_choosing = false
 	_unlock()
 	return chosen[0]
@@ -973,16 +1183,22 @@ func show_screen(beat: Dictionary) -> void:
 	var tw := create_tween()
 	tw.tween_property(_screen_label, "modulate:a", 0.9, 1.6).set_trans(Tween.TRANS_SINE)
 	await tw.finished
+	if not is_inside_tree():
+		_unlock()
+		return
 	var hold := float(beat.get("hold", 3.5))
 	var t := 0.0
 	_advance_pressed = false
 	while t < hold and not _consume_advance():
 		t += get_process_delta_time()
-		await get_tree().process_frame
+		if not await _wait_frame():
+			_unlock()
+			return
 	var tw2 := create_tween()
 	tw2.tween_property(_screen_label, "modulate:a", 0.0, 1.4).set_trans(Tween.TRANS_SINE)
 	await tw2.finished
-	_screen_label.visible = false
+	if is_instance_valid(_screen_label):
+		_screen_label.visible = false
 	_unlock()
 
 
@@ -1073,6 +1289,12 @@ var _caption: Control
 
 
 func _caption_y() -> float:
+	var tree := get_tree()
+	var cur := tree.current_scene if tree else null
+	if cur != null and str(cur.name) in ["CodeStage", "Editor"]:
+		if _caption and is_instance_valid(_caption):
+			return 350.0 - _caption.size.y
+		return 304.0
 	var y := CAPTION_MIN_Y
 	if _goal_page and is_instance_valid(_goal_page) and _goal_page.visible:
 		y = maxf(y, _goal_page.position.y + _goal_page.size.y + CAPTION_GAP)
@@ -1094,9 +1316,12 @@ func show_caption(beat: Dictionary) -> void:
 	var w := minf(400.0, _cute.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 40.0)
 	var th := _cute.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, w - 32.0, fs, -1, 			TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND).y
 	var page := JournalPage.new()
-	page.setup(Vector2(w, th + 18.0), {"seed": text.length() * 3, "lines": false, "margin": 0.0, "tapes": 0, "torn": false})
-	page.position = Vector2((_vw() - w) / 2.0, _caption_y())   # di bawah kertas tujuan, dengan jarak lega
+	page.setup(Vector2(w, th + 18.0), {
+		"seed": text.length() * 3, "lines": false, "margin": 0.0,
+		"tapes": 0, "torn": false, "color": Color(0.97, 0.94, 0.87, 0.78),
+	})
 	_caption = page
+	page.position = Vector2((_vw() - w) / 2.0, _caption_y())   # di bawah kertas tujuan / bawah layar kode
 	page.rotation_degrees = 0.0
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(page)
@@ -1112,9 +1337,171 @@ func show_caption(beat: Dictionary) -> void:
 	page.modulate.a = 0.0
 	var hold := float(beat.get("hold", 3.0 + text.length() * 0.05))
 	var tw := create_tween()
-	tw.tween_property(page, "modulate:a", 1.0, 0.6)
+	tw.tween_property(page, "modulate:a", 0.78, 0.6)
 	tw.tween_interval(hold)
 	tw.tween_property(page, "modulate:a", 0.0, 0.8)
 	tw.tween_callback(page.queue_free)
 	if beat.get("wait", false):
 		await tw.finished
+
+
+# ---------------------------------------------------------------- riwayat (backlog) & auto-read
+
+func _make_story_pill(text: String, on_tap: Callable) -> Array:
+	var p := PanelContainer.new()
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.12, 0.11, 0.22, 0.78)
+	sb.border_color = Color("#E9C46A", 0.55)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(10)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 3
+	p.add_theme_stylebox_override("panel", sb)
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_override("font", UiFonts.UI)
+	l.add_theme_font_size_override("font_size", 10)
+	l.add_theme_color_override("font_color", Color("#F7EEDC"))
+	p.add_child(l)
+	p.gui_input.connect(func(ev: InputEvent):
+		var pressed: bool = (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) \
+			or (ev is InputEventScreenTouch and ev.pressed)
+		if pressed:
+			get_viewport().set_input_as_handled()
+			on_tap.call())
+	return [p, l]
+
+
+func _build_story_pills() -> void:
+	_hud_row = HBoxContainer.new()
+	_hud_row.add_theme_constant_override("separation", 6)
+	_hud_row.visible = false
+	var hp := _make_story_pill("Riwayat", func(): _toggle_backlog(true))
+	_hist_pill = hp[0]
+	_hud_row.add_child(_hist_pill)
+	var ap := _make_story_pill("Auto: Off", func(): _toggle_auto_read())
+	_auto_pill = ap[0]
+	_auto_lbl = ap[1]
+	_hud_row.add_child(_auto_pill)
+	add_child(_hud_row)
+
+
+func _toggle_auto_read() -> void:
+	_auto_read = not _auto_read
+	AudioManager.pip()
+	if is_instance_valid(_auto_lbl):
+		_auto_lbl.text = "Auto: On" if _auto_read else "Auto: Off"
+		_auto_lbl.add_theme_color_override("font_color", Color("#3B2B0A") if _auto_read else Color("#F7EEDC"))
+	if is_instance_valid(_auto_pill):
+		var sb := (_auto_pill.get_theme_stylebox("panel") as StyleBoxFlat).duplicate() as StyleBoxFlat
+		sb.bg_color = Color("#F5CF6E", 0.94) if _auto_read else Color(0.12, 0.11, 0.22, 0.78)
+		_auto_pill.add_theme_stylebox_override("panel", sb)
+
+
+func _build_backlog() -> void:
+	_backlog_root = Control.new()
+	_backlog_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_backlog_root.visible = false
+	_backlog_root.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_backlog_root)
+
+	var dim := ColorRect.new()
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.color = Color(0.04, 0.05, 0.12, 0.68)
+	dim.gui_input.connect(func(ev: InputEvent):
+		if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT):
+			_toggle_backlog(false))
+	_backlog_root.add_child(dim)
+
+	_backlog_panel = PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = UiFonts.CREAM
+	sb.border_color = Color("#D6C3A0")
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	_backlog_panel.add_theme_stylebox_override("panel", sb)
+	var pw := minf(448.0, _vw() - 28.0)
+	_backlog_panel.position = Vector2((_vw() - pw) / 2.0, 30)
+	_backlog_panel.size = Vector2(pw, 300)
+	_backlog_root.add_child(_backlog_panel)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	_backlog_panel.add_child(vb)
+
+	var hdr := HBoxContainer.new()
+	vb.add_child(hdr)
+	var title := Label.new()
+	title.text = "Riwayat Cerita"
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.add_theme_font_override("font", UiFonts.HAND)
+	title.add_theme_font_size_override("font_size", 20)
+	title.add_theme_color_override("font_color", Color("#A86E86"))
+	hdr.add_child(title)
+	var close_pill := _make_story_pill("Tutup", func(): _toggle_backlog(false))[0] as PanelContainer
+	hdr.add_child(close_pill)
+
+	var sep := ColorRect.new()
+	sep.color = Color("#D6C3A0")
+	sep.custom_minimum_size = Vector2(0, 1)
+	vb.add_child(sep)
+
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(sc)
+	_backlog_list = VBoxContainer.new()
+	_backlog_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_backlog_list.add_theme_constant_override("separation", 6)
+	sc.add_child(_backlog_list)
+
+
+func _on_viewport_resized() -> void:
+	if is_instance_valid(_backlog_panel):
+		var pw := minf(448.0, _vw() - 28.0)
+		_backlog_panel.size.x = pw
+		_backlog_panel.position.x = (_vw() - pw) / 2.0
+
+
+func _toggle_backlog(open_it: bool) -> void:
+	_backlog_open = open_it
+	if open_it:
+		move_child(_backlog_root, -1)
+		_on_viewport_resized()
+		for c in _backlog_list.get_children():
+			c.queue_free()
+		if GameState.dialog_history.is_empty():
+			var empty_l := Label.new()
+			empty_l.text = "Belum ada percakapan atau catatan di sesi ini."
+			empty_l.add_theme_font_override("font", UiFonts.CHAT)
+			empty_l.add_theme_font_size_override("font_size", 12)
+			empty_l.add_theme_color_override("font_color", Color("#6B5F88"))
+			_backlog_list.add_child(empty_l)
+		else:
+			for h in GameState.dialog_history:
+				var row := VBoxContainer.new()
+				row.add_theme_constant_override("separation", 1)
+				var sp := Label.new()
+				sp.text = str(h.get("speaker", ""))
+				sp.add_theme_font_override("font", UiFonts.CHAT_BOLD)
+				sp.add_theme_font_size_override("font_size", 10)
+				sp.add_theme_color_override("font_color", Color("#B4587A") if h.get("kind", "") == "dialog" else Color("#C0703A"))
+				row.add_child(sp)
+				var tx := Label.new()
+				tx.text = str(h.get("text", ""))
+				tx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				tx.custom_minimum_size = Vector2(400, 0)
+				tx.add_theme_font_override("font", UiFonts.HAND if h.get("kind", "") == "note" else UiFonts.CHAT)
+				tx.add_theme_font_size_override("font_size", 16 if h.get("kind", "") == "note" else 12)
+				tx.add_theme_color_override("font_color", UiFonts.INK)
+				row.add_child(tx)
+				_backlog_list.add_child(row)
+	_backlog_root.visible = open_it
+	AudioManager.page_flip()

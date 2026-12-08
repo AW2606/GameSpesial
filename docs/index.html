@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF1DF" />
+  <title>Takdir yang Tak Menyapa — Download Android &amp; Windows</title>
+  <meta name="description" content="Unduh game cerita interaktif Takdir yang Tak Menyapa untuk Android (APK) dan Windows (.exe). Sebuah game kecil yang tenang — mainkan pelan-pelan." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FFFDF7;
+      --paper: #FDF6E7;
+      --warm-bg-a: #FAF1DF;
+      --warm-bg-b: #F7E4EC;
+      --ink: #3B3252;
+      --muted: #6C6082;
+      --rose: #B4587A;
+      --rose-soft: #FCE8EF;
+      --yellow: #FFD23F;
+      --yellow-deep: #C58617;
+      --yellow-soft: #FFF5C8;
+      --gold-border: #EAD6A4;
+      --line: rgba(208, 195, 168, 0.42);
+      --shadow-card: 0 18px 42px rgba(72, 54, 92, 0.11);
+      --shadow-soft: 0 8px 20px rgba(72, 54, 92, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 222, 118, 0.48) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(246, 186, 208, 0.42) 0%, transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(255, 232, 152, 0.42) 0%, transparent 45%),
+        linear-gradient(165deg, var(--warm-bg-a) 0%, #FBF5EB 52%, var(--warm-bg-b) 100%);
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Kunang-kunang latar lembut */
+    .fireflies {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .firefly {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF9C4 0%, #FFD23F 55%, rgba(255, 210, 63, 0) 100%);
+      box-shadow: 0 0 12px rgba(255, 210, 63, 0.7);
+      opacity: 0.55;
+      animation: floatFirefly var(--dur, 9s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatFirefly {
+      0%   { transform: translate(0, 0) scale(0.85); opacity: 0.28; }
+      50%  { opacity: 0.85; }
+      100% { transform: translate(var(--dx, 18px), var(--dy, -28px)) scale(1.25); opacity: 0.4; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 16px 56px;
+    }
+
+    /* Kartu Jurnal Utama */
+    .journal-card {
+      position: relative;
+      background-color: var(--cream);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 35px,
+        var(--line) 35px,
+        var(--line) 36px
+      );
+      background-position: 0 18px;
+      border: 2px solid var(--gold-border);
+      border-radius: 28px;
+      padding: 40px 26px 34px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.8deg);
+      width: 148px;
+      height: 28px;
+      background: rgba(250, 224, 120, 0.88);
+      border: 1px solid rgba(217, 180, 74, 0.45);
+      border-radius: 5px;
+      box-shadow: 0 3px 8px rgba(72, 54, 92, 0.08);
+    }
+
+    /* Header / Hero */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .avatar-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #FFE17D, #F7BBD0);
+      box-shadow: 0 10px 24px rgba(197, 134, 23, 0.18);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #FFF8EA;
+    }
+
+    /* Maskot Kuning CSS interaktif */
+    .kuning-btn {
+      position: absolute;
+      right: -18px;
+      bottom: -4px;
+      width: 46px;
+      height: 46px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.2s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .kuning-btn:hover { transform: scale(1.1) translateY(-2px); }
+    .kuning-btn.hop { animation: kuningHop 0.55s cubic-bezier(.28, .84, .42, 1); }
+
+    @keyframes kuningHop {
+      0%   { transform: translateY(0) scale(1, 1); }
+      25%  { transform: translateY(2px) scale(1.12, 0.88); }
+      55%  { transform: translateY(-16px) scale(0.95, 1.06); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    .kuning-body {
+      position: relative;
+      width: 40px;
+      height: 38px;
+      margin: 6px auto 0;
+      border-radius: 50% 50% 46% 46%;
+      background: radial-gradient(circle at 35% 30%, #FFF6B0 0%, #FFD23F 58%, #EAA410 100%);
+      border: 2px solid #B77B14;
+      box-shadow: 0 0 14px rgba(255, 210, 63, 0.65);
+    }
+
+    .kuning-horn {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(8deg);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 10px solid #FFD23F;
+      filter: drop-shadow(0 -1px 0 #B77B14);
+    }
+
+    .kuning-eye {
+      position: absolute;
+      top: 13px;
+      width: 5px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2B2340;
+    }
+    .kuning-eye.l { left: 10px; }
+    .kuning-eye.r { right: 10px; }
+    .kuning-eye::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .kuning-blush {
+      position: absolute;
+      top: 20px;
+      width: 6px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(242, 128, 152, 0.65);
+    }
+    .kuning-blush.l { left: 5px; }
+    .kuning-blush.r { right: 5px; }
+
+    .kuning-smile {
+      position: absolute;
+      top: 21px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 4px;
+      border-bottom: 2px solid #2B2340;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .kuning-speech {
+      position: absolute;
+      top: -28px;
+      left: 38px;
+      background: #FFFDF7;
+      border: 1.5px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rose);
+      white-space: nowrap;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+
+    .kuning-speech.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow-soft);
+      color: #7D530B;
+      border: 1px solid #ECD07B;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      font-family: 'Kalam', 'Caveat', cursive;
+      font-size: clamp(1.95rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 560px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .quote-note {
+      margin: 6px 0 0;
+      font-family: 'Caveat', 'Kalam', cursive;
+      font-size: 22px;
+      color: var(--rose);
+    }
+
+    /* Grid Tombol Download */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .dl-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dl-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(72, 54, 92, 0.12);
+    }
+
+    .dl-card.recommended {
+      background: linear-gradient(180deg, #FFFDF0 0%, #FFF7D6 100%);
+      border-color: #EBC14D;
+      box-shadow: 0 12px 28px rgba(235, 193, 77, 0.25);
+    }
+
+    .rec-badge {
+      display: none;
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      background: linear-gradient(135deg, #FFD23F, #F4B92E);
+      color: #462D04;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #FFFDF7;
+      box-shadow: 0 4px 10px rgba(197, 134, 23, 0.28);
+    }
+
+    .dl-card.recommended .rec-badge { display: inline-flex; align-items: center; gap: 4px; }
+
+    .dl-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .os-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .os-ico.android { background: #E9F7EC; color: #2D8A4E; border: 1.5px solid #BFE6C8; }
+    .os-ico.windows { background: #EAF2FD; color: #2F66B5; border: 1.5px solid #C2D7F6; }
+
+    .dl-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+    }
+
+    .dl-meta {
+      margin: 1px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .dl-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 15px;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .dl-btn:active { transform: scale(0.98); }
+
+    .dl-btn.primary {
+      background: linear-gradient(135deg, #FFD64F 0%, #F5B82E 100%);
+      color: #3E2803;
+      border: 1.5px solid #D99B1C;
+      box-shadow: 0 5px 14px rgba(235, 180, 44, 0.35);
+    }
+
+    .dl-btn.primary:hover { filter: brightness(1.03); }
+
+    .dl-btn.secondary {
+      background: #FFF9EC;
+      color: var(--ink);
+      border: 1.5px solid #DFCC9C;
+    }
+
+    .dl-btn.secondary:hover { background: #FFF2D0; }
+
+    /* Section title */
+    .sec-title {
+      margin: 34px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Kalam', cursive;
+      font-size: 1.4rem;
+      color: var(--ink);
+    }
+
+    .sec-title::before,
+    .sec-title::after {
+      content: "";
+      height: 1.5px;
+      width: 44px;
+      background: linear-gradient(90deg, transparent, var(--gold-border));
+    }
+    .sec-title::after { background: linear-gradient(90deg, var(--gold-border), transparent); }
+
+    /* Galeri Polaroid */
+    .polaroids {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .polaroid {
+      background: #FFFFFF;
+      border: 1.5px solid #EBDDC0;
+      border-radius: 10px;
+      padding: 9px 9px 14px;
+      box-shadow: 0 8px 18px rgba(72, 54, 92, 0.09);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(.34, 1.56, .64, 1);
+      text-align: center;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.1deg); }
+    .polaroid:nth-child(3) { transform: rotate(-0.9deg); }
+    .polaroid:hover { transform: rotate(0deg) translateY(-4px) scale(1.02); }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #EDE5F2;
+    }
+
+    .polaroid span {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    /* Panduan Pasang Accordion */
+    .guides {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    details.guide {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+    }
+
+    details.guide summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    details.guide summary::-webkit-details-marker { display: none; }
+    details.guide summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--rose);
+      font-weight: 800;
+      transition: transform 0.2s;
+    }
+    details.guide[open] summary::after { content: "−"; }
+
+    details.guide ol {
+      margin: 10px 0 2px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    details.guide li + li { margin-top: 4px; }
+
+    /* Bagian QR & Bagikan */
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(135deg, #FFFDF8 0%, #FFF7DC 100%);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+    }
+
+    .qr-thumb {
+      width: 126px;
+      height: 126px;
+      background: #FFFFFF;
+      border: 2px solid #EAD6A4;
+      border-radius: 16px;
+      padding: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(72, 54, 92, 0.08);
+    }
+
+    .qr-thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .qr-info h3 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .qr-info p {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #DEC894;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s, transform 0.16s;
+    }
+
+    .chip-btn:hover { background: var(--yellow-soft); transform: translateY(-1px); }
+
+    .chip-btn.warm {
+      background: var(--rose-soft);
+      border-color: #E7BDD0;
+      color: #7D3652;
+    }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #2C2442;
+      color: #FFF9EA;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(24, 18, 40, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 40;
+      text-align: center;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 18, 40, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      background: #FFFDF7;
+      border-radius: 16px;
+      padding: 12px 12px 16px;
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .lightbox-cap {
+      margin: 10px 0 4px;
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      color: var(--ink);
+    }
+
+    .lightbox-close {
+      margin-top: 4px;
+      border: none;
+      background: var(--yellow-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .kuning-speech { left: auto; right: -8px; top: -38px; }
+      .dl-grid, .guides { grid-template-columns: 1fr; }
+      .polaroids { grid-template-columns: 1fr; gap: 14px; }
+      .polaroid:nth-child(n) { transform: none; }
+      .qr-box { flex-direction: column; text-align: center; }
+      .share-actions { justify-content: center; }
+      .journal-card { padding: 34px 16px 26px; border-radius: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .firefly, .kuning-btn.hop { animation: none !important; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="journal-card">
+      <div class="tape" aria-hidden="true"></div>
+
+      <header class="hero">
+        <div class="avatar-stage">
+          <div class="avatar-ring">
+            <img src="assets/icon.png" alt="Ikon Takdir yang Tak Menyapa" />
+          </div>
+          <button type="button" class="kuning-btn" id="kuningBtn" aria-label="Ketuk Kuning">
+            <span class="kuning-speech" id="kuningSpeech">Hai! Yuk main pelan-pelan~</span>
+            <span class="kuning-body">
+              <span class="kuning-horn"></span>
+              <span class="kuning-eye l"></span>
+              <span class="kuning-eye r"></span>
+              <span class="kuning-blush l"></span>
+              <span class="kuning-blush r"></span>
+              <span class="kuning-smile"></span>
+            </span>
+          </button>
+        </div>
+
+        <span class="pill-tag" id="devicePill">✦ Game Cerita Interaktif · Gratis</span>
+        <h1>Takdir yang Tak Menyapa</h1>
+        <p class="subtitle">
+          Ikuti langkah kecil <strong>Kuning</strong> menemani <strong>Adwa</strong> menyusuri kampus, asrama, hujan, dan hal-hal kuning kecil yang diam-diam disimpan untuk <strong>Hasya</strong>.
+        </p>
+        <p class="quote-note">“Sebuah game kecil yang tenang. Untuk dimainkan pelan-pelan.”</p>
+      </header>
+
+      <div class="dl-grid">
+        <article class="dl-card" id="cardAndroid">
+          <span class="rec-badge">✦ Cocok untuk perangkatmu</span>
+          <div>
+            <div class="dl-head">
+              <div class="os-ico android" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.88 10.77 3.85 12.64 3.6 14.8h16.8c-.25-2.16-1.28-4.03-2.8-5.32zM9 12.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM5 16h14v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="dl-title">Versi HP (Android)</h2>
+                <p class="dl-meta">~89 MB · File .APK</p>
+              </div>
+            </div>
+            <p class="dl-desc" style="margin-top: 10px;">
+              Sudah disesuaikan untuk layar penuh HP, kontrol sentuh nyaman, serta hemat memori.
+            </p>
+          </div>
+          <a class="dl-btn secondary" id="btnAndroid" href="https://github.com/AW2606/GameSpesial/releases/latest/download/TakdirYangTakMenyapa.apk" download="TakdirYangTakMenyapa.apk">
+            ⬇ Unduh untuk Android
+          </a>
+        </article>
+
+        <article class="dl-card" id="cardWindows">
+          <span class="rec-badge">✦ Cocok untuk perangkatmu</span>
+          <div>
+            <div class="dl-head">
+              <div class="os-ico windows" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 5.5L10.8 4.4V11.4H3V5.5ZM11.8 4.25L21 3V11.4H11.8V4.25ZM3 12.4H10.8V19.6L3 18.5V12.4ZM11.8 12.4H21V21L11.8 19.75V12.4Z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="dl-title">Versi Laptop / PC (Windows)</h2>
+                <p class="dl-meta">~153 MB · Portable .EXE</p>
+              </div>
+            </div>
+            <p class="dl-desc" style="margin-top: 10px;">
+              Resolusi penuh dan tajam, praktis tanpa perlu instal — tinggal unduh lalu langsung buka.
+            </p>
+          </div>
+          <a class="dl-btn secondary" id="btnWindows" href="https://github.com/AW2606/GameSpesial/releases/latest/download/TakdirYangTakMenyapa.exe" download="TakdirYangTakMenyapa.exe">
+            ⬇ Unduh untuk Windows
+          </a>
+        </article>
+      </div>
+
+      <h2 class="sec-title">Intip Kenangannya</h2>
+      <div class="polaroids">
+        <div class="polaroid" role="button" tabindex="0" data-img="assets/preview_campus.jpg" data-cap="Kampus pagi & catatan di atas dahan">
+          <img src="assets/preview_campus.jpg" alt="Pratinjau adegan kampus pagi" loading="lazy" />
+          <span>Kampus pagi &amp; catatan kecil</span>
+        </div>
+        <div class="polaroid" role="button" tabindex="0" data-img="assets/preview_balcony.jpg" data-cap="Balkon malam pertama & telepon Ibu">
+          <img src="assets/preview_balcony.jpg" alt="Pratinjau adegan balkon malam" loading="lazy" />
+          <span>Balkon malam &amp; telepon Ibu</span>
+        </div>
+        <div class="polaroid" role="button" tabindex="0" data-img="assets/preview_senja.jpg" data-cap="Senja terakhir di jalan setapak">
+          <img src="assets/preview_senja.jpg" alt="Pratinjau adegan senja" loading="lazy" />
+          <span>Senja di jalan setapak</span>
+        </div>
+      </div>
+
+      <h2 class="sec-title">Cara Pasang Singkat</h2>
+      <div class="guides">
+        <details class="guide" id="guideAndroid">
+          <summary>📱 Cara instal di HP Android</summary>
+          <ol>
+            <li>Ketuk tombol <strong>Unduh untuk Android</strong> dan tunggu file <code>.apk</code> selesai.</li>
+            <li>Buka file dari notifikasi atau <em>File Manager</em>, lalu pilih <strong>Izinkan sumber ini</strong> bila diminta.</li>
+            <li>Jika Play Protect bertanya, ketuk <strong>Tetap instal</strong> — game berjalan offline sepenuhnya.</li>
+          </ol>
+        </details>
+
+        <details class="guide" id="guideWindows">
+          <summary>💻 Cara buka di Windows (Laptop/PC)</summary>
+          <ol>
+            <li>Klik tombol <strong>Unduh untuk Windows</strong> hingga file <code>TakdirYangTakMenyapa.exe</code> selesai.</li>
+            <li>Klik dua kali file tersebut — tidak perlu instalasi tambahan.</li>
+            <li>Jika muncul jendela <em>Windows protected your PC</em>, klik <strong>More info</strong> lalu <strong>Run anyway</strong>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <h2 class="sec-title">Bagikan ke Teman</h2>
+      <div class="qr-box">
+        <div class="qr-thumb">
+          <img src="assets/qr_download.png" alt="Kode QR Halaman Download Takdir yang Tak Menyapa" />
+        </div>
+        <div class="qr-info">
+          <h3>Scan QR ini dari HP atau Laptop</h3>
+          <p>
+            Satu halaman untuk Android &amp; Windows. Kamu juga bisa menyimpan kartu QR lucu atau menyalin linknya untuk dikirim ke grup teman.
+          </p>
+          <div class="share-actions">
+            <button type="button" class="chip-btn" id="copyBtn">📋 Salin Link Halaman</button>
+            <a class="chip-btn warm" href="assets/kartu_qr_takdir.png" download="kartu_qr_takdir.png">🎀 Unduh Kartu QR Cute</a>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Dibuat penuh hangat · <strong>Takdir yang Tak Menyapa</strong> · Selamat bermain pelan-pelan
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="" />
+      <p class="lightbox-cap" id="lbCap"></p>
+      <button type="button" class="lightbox-close" id="lbClose">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PUBLIC_PAGE = "https://aw2606.github.io/GameSpesial/";
+      const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost", ""]);
+      const isLocal = LOCAL_HOSTS.has(location.hostname) || location.protocol === "file:";
+
+      const btnAndroid = document.getElementById("btnAndroid");
+      const btnWindows = document.getElementById("btnWindows");
+      const cardAndroid = document.getElementById("cardAndroid");
+      const cardWindows = document.getElementById("cardWindows");
+      const guideAndroid = document.getElementById("guideAndroid");
+      const guideWindows = document.getElementById("guideWindows");
+      const devicePill = document.getElementById("devicePill");
+
+      if (isLocal) {
+        btnAndroid.href = "../build/TakdirYangTakMenyapa.apk";
+        btnWindows.href = "../build/TakdirYangTakMenyapa.exe";
+      }
+
+      // Deteksi OS perangkat pengguna
+      const ua = (navigator.userAgent || "").toLowerCase();
+      const plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+      const isAndroid = ua.includes("android");
+      const isWindows = !isAndroid && (plat.includes("win") || ua.includes("windows"));
+
+      if (isAndroid) {
+        cardAndroid.classList.add("recommended");
+        btnAndroid.classList.replace("secondary", "primary");
+        guideAndroid.open = true;
+        devicePill.textContent = "📱 Terdeteksi Android · Siap diunduh";
+      } else if (isWindows) {
+        cardWindows.classList.add("recommended");
+        btnWindows.classList.replace("secondary", "primary");
+        guideWindows.open = true;
+        devicePill.textContent = "💻 Terdeteksi Windows · Siap diunduh";
+      } else {
+        cardAndroid.classList.add("recommended");
+        btnAndroid.classList.replace("secondary", "primary");
+      }
+
+      // Toast helper
+      const toast = document.getElementById("toast");
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      btnAndroid.addEventListener("click", () => showToast("Menyiapkan unduhan versi Android (.apk)…"));
+      btnWindows.addEventListener("click", () => showToast("Menyiapkan unduhan versi Windows (.exe)…"));
+
+      // Maskot Kuning interaktif
+      const kuningBtn = document.getElementById("kuningBtn");
+      const kuningSpeech = document.getElementById("kuningSpeech");
+      const lines = [
+        "Hai! Yuk main pelan-pelan~",
+        "Jangan lupa cari hal-hal kuningnya!",
+        "Untuk Hasya, dari balik layar 💛",
+        "Bisa di HP atau Laptop kok!"
+      ];
+      let lineIdx = 0;
+      let speechTimer;
+      kuningBtn.addEventListener("click", () => {
+        kuningBtn.classList.remove("hop");
+        void kuningBtn.offsetWidth;
+        kuningBtn.classList.add("hop");
+        kuningSpeech.textContent = lines[lineIdx % lines.length];
+        lineIdx += 1;
+        kuningSpeech.classList.add("show");
+        clearTimeout(speechTimer);
+        speechTimer = setTimeout(() => kuningSpeech.classList.remove("show"), 2200);
+      });
+
+      // Salin link
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        const url = isLocal ? PUBLIC_PAGE : location.href.split("#")[0];
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            const inp = document.createElement("input");
+            inp.value = url;
+            document.body.appendChild(inp);
+            inp.select();
+            document.execCommand("copy");
+            inp.remove();
+          }
+          showToast("Link tersalin! Tinggal kirim ke teman~");
+        } catch {
+          showToast("Link: " + url);
+        }
+      });
+
+      // Lightbox polaroid
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCap = document.getElementById("lbCap");
+      const lbClose = document.getElementById("lbClose");
+
+      function openLb(imgSrc, cap) {
+        lbImg.src = imgSrc;
+        lbImg.alt = cap;
+        lbCap.textContent = cap;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      }
+      function closeLb() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+      }
+
+      document.querySelectorAll(".polaroid").forEach((el) => {
+        el.addEventListener("click", () => openLb(el.dataset.img, el.dataset.cap));
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLb(el.dataset.img, el.dataset.cap);
+          }
+        });
+      });
+
+      lbClose.addEventListener("click", closeLb);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLb();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) closeLb();
+      });
+
+      // Kunang-kunang dekoratif ringan
+      const ffWrap = document.getElementById("fireflies");
+      for (let i = 0; i < 14; i++) {
+        const f = document.createElement("span");
+        f.className = "firefly";
+        f.style.left = ((i * 7.3 + 4) % 94) + "%";
+        f.style.top = ((i * 11.7 + 7) % 90) + "%";
+        f.style.setProperty("--dx", (i % 2 === 0 ? 18 : -20) + "px");
+        f.style.setProperty("--dy", (-18 - (i % 4) * 7) + "px");
+        f.style.setProperty("--dur", (6 + (i % 5) * 1.4) + "s");
+        f.style.setProperty("--delay", (i * 0.45) + "s");
+        ffWrap.appendChild(f);
+      }
+    })();
+  </script>
+</body>
+</html>

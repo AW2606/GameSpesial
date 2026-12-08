@@ -9,7 +9,9 @@ signal collected(kind: String, id: String)
 var warmth: float = 0.0
 var flags: Dictionary = {}
 var notes_found: Array = []      # id halaman catatan
+var notes_shown: Array = []      # id halaman catatan yang sudah pernah ditampilkan teksnya di sesi/simpanan
 var items_found: Array = []      # id benda kuning
+var dialog_history: Array = []   # riwayat dialog/catatan untuk backlog
 var almost_count: int = 0
 var current_memory: String = ""
 var current_beat: String = ""
@@ -86,6 +88,57 @@ func register_almost() -> void:
 	almost_count += 1
 
 
+func mark_note_shown(id: String) -> void:
+	if id != "" and not (id in notes_shown):
+		notes_shown.append(id)
+
+
+func was_note_shown(id: String) -> bool:
+	return id != "" and (id in notes_shown)
+
+
+func mark_note_text_shown(text: String) -> void:
+	var norm := text.strip_edges()
+	if norm.length() < 12:
+		return
+	for n in StoryRunner.notes:
+		var joined := "\n".join(n.get("lines", [])).strip_edges()
+		if joined == "" or norm == "":
+			continue
+		if norm in joined or joined in norm:
+			mark_note_shown(str(n.get("id", "")))
+
+
+func add_history(kind: String, speaker: String, text: String) -> void:
+	var clean := text.strip_edges()
+	if clean == "":
+		return
+	if not dialog_history.is_empty():
+		var last: Dictionary = dialog_history[dialog_history.size() - 1]
+		if str(last.get("kind", "")) == kind and str(last.get("speaker", "")) == speaker and str(last.get("text", "")) == clean:
+			return
+	dialog_history.append({"kind": kind, "speaker": speaker, "text": clean})
+	if dialog_history.size() > 40:
+		dialog_history.pop_front()
+
+
+func is_memory_unlocked(memory_id: String) -> bool:
+	if get_flag("epilogue_done") or memory_id == "prologue":
+		return true
+	if memory_id == "memory_1" and get_flag("prologue_done"):
+		return true
+	if get_flag(memory_id + "_done"):
+		return true
+	if memory_id == current_memory or memory_id == StoryRunner.current_memory:
+		return true
+	var idx := StoryRunner.ORDER.find(memory_id)
+	if idx > 0:
+		var prev_id: String = StoryRunner.ORDER[idx - 1]
+		if get_flag(prev_id + "_done"):
+			return true
+	return false
+
+
 # ---------------------------------------------------------------- simpan / muat
 
 func has_save() -> bool:
@@ -135,7 +188,9 @@ func reset_game(keep_prologue: bool = false) -> void:
 	if keep_prologue and seen:
 		flags["prologue_done"] = true
 	notes_found = []
+	notes_shown = []
 	items_found = []
+	dialog_history.clear()
 	almost_count = 0
 	current_memory = ""
 	current_beat = ""

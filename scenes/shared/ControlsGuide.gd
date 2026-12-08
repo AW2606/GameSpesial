@@ -48,7 +48,12 @@ func _ready() -> void:
 	add_child(_root)
 	if _kuning and _kuning.has_signal("jumped"):
 		_kuning.jumped.connect(func(): _jumps += 1)
-	await get_tree().process_frame
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return
+	await tree.process_frame
+	if not is_inside_tree():
+		return
 	_build()
 	AudioManager.chime(1318.5)
 
@@ -114,7 +119,12 @@ func _bubble(lines: Array, anchor: Vector2, ax: float, delay: float, vw := 640.0
 		box.add_child(ok)
 	holder.modulate.a = 0.0
 	holder.add_child(panel)
-	await get_tree().process_frame          # ukuran teks baru pasti setelah satu frame
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return
+	await tree.process_frame          # ukuran teks baru pasti setelah satu frame
+	if not is_inside_tree() or not is_instance_valid(panel) or not is_instance_valid(holder):
+		return
 	panel.reset_size()
 	var size := panel.size
 	var x := clampf(anchor.x - size.x * ax, 6.0, vw - size.x - 6.0)

@@ -73,6 +73,8 @@ func _rebuild() -> void:
 
 
 func _draw() -> void:
+	if get_meta("hide_2d_art", false):
+		return
 	var poly := _polygon()
 	if poly.size() < 3:
 		return

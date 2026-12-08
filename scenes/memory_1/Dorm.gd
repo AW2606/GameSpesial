@@ -6,6 +6,7 @@ extends MemoryScene
 ##   teman sekamar datang, lalu kopi dingin digeser ke mejanya.
 
 const ART := "res://art/painted/k1/"
+const WHISPER_SCRIPT := preload("res://scenes/shared/MemoryWhisper.gd")
 const ROOM_A := Rect2(0, 0, 1400, 360)
 const ROOM_B := Rect2(1600, 0, 640, 360)
 const LOBBY_Y := 320.0
@@ -61,10 +62,12 @@ var _slots: Array[Touchable] = []
 var _slot_marks: Array[Node2D] = []
 var _placed_sprites: Array[Sprite2D] = []
 var _stage := ""
+var _cup_steam: CPUParticles2D
 
 
 func _ready() -> void:
 	_build()
+	_build_atmosphere()
 	super._ready()
 	kuning.landed.connect(_on_kuning_landed)
 	if StoryRunner.is_past("memory_1", "1.3"):
@@ -237,10 +240,35 @@ func _build() -> void:
 		world.move_child(n, -1)
 	roommate.visible = false
 
+	const WORLD_PROP := preload("res://scenes/shared/WorldProp.gd")
+	var board := WORLD_PROP.new()
+	board.prop_kind = "board"
+	board.caption_text = "Papan TB2: jadwal piket lorong 3 & daftar nama penghuni baru."
+	board.position = Vector2(220.0, LOBBY_Y - 40.0)
+	board.float_y = -76.0
+	world.add_child(board)
+
+	var cup_prop := WORLD_PROP.new()
+	cup_prop.prop_kind = "cup"
+	cup_prop.caption_text = "Cangkir kopi yang belum sempat diminum hingga dingin."
+	cup_prop.position = Vector2(1962.0, DESK_Y - 8.0)
+	cup_prop.float_y = -62.0
+	world.add_child(cup_prop)
+
+	var lamp_prop := WORLD_PROP.new()
+	lamp_prop.prop_kind = "lamp"
+	lamp_prop.caption_text = "Lampu meja kecil — teman begadang Adwa malam ini."
+	lamp_prop.position = Vector2(2015.0, DESK_Y - 10.0)
+	lamp_prop.float_y = -64.0
+	world.add_child(lamp_prop)
+
 
 func _process(_delta: float) -> void:
 	if _carry and kuning:
 		_carry.global_position = _carry.global_position.lerp(kuning.global_position + Vector2(0, -30), 0.35)
+	if _cup_steam and cup:
+		_cup_steam.position = cup.global_position + Vector2(0, -16)
+		_cup_steam.emitting = cup.visible and _in_room
 
 
 # ---------------------------------------------------------------- 1.3 tangga bernada
@@ -316,7 +344,8 @@ func do_musical_stairs(_beat: Dictionary) -> void:
 	_stage = "stairs"
 	stair_hint.activate()
 	while not _at_top():
-		await get_tree().physics_frame
+		if not await wait_physics_frame():
+			return
 	_stage = ""
 	stair_hint.deactivate()
 	_stairs_done = true
@@ -328,6 +357,7 @@ func do_musical_stairs(_beat: Dictionary) -> void:
 		var tw := create_tween()
 		tw.tween_property(g, "modulate:a", 1.0, 0.06)
 		tw.tween_property(g, "modulate:a", 0.55, 0.4)
+		_light_step(i, true)
 		await wait(0.12)
 	kuning.emote("♪")
 
@@ -347,7 +377,9 @@ func do_enter_room(_beat: Dictionary) -> void:
 	var tw := create_tween()
 	tw.tween_property(adwa, "modulate:a", 0.0, 0.4)
 	var ui := get_node_or_null("StoryUI")
-	get_tree().create_timer(0.9).timeout.connect(_go_to_room)
+	var tree := get_tree()
+	if tree:
+		tree.create_timer(0.9).timeout.connect(_go_to_room)
 	if ui and ui.has_method("show_bridge"):
 		await ui.show_bridge({"text": "Malam harinya, di kamar."})
 	else:
@@ -356,7 +388,7 @@ func do_enter_room(_beat: Dictionary) -> void:
 
 
 func _go_to_room() -> void:
-	if _in_room:
+	if _in_room or not is_inside_tree():
 		return
 	_in_room = true
 	room = ROOM_B
@@ -382,7 +414,8 @@ func do_arrange_room(_beat: Dictionary) -> void:
 	_stage = "arrange"
 	suitcase_hint.activate()
 	while _placed < ITEMS.size():
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	_stage = ""
 	suitcase_hint.deactivate()
 	await wait(0.4)
@@ -443,6 +476,31 @@ func _finish_arranging(_animate: bool) -> void:
 	suitcase_hint.deactivate()
 
 
+func _build_atmosphere() -> void:
+	# Sinar sore lembut di lobi & lorong lantai 3 + debu cahaya hangat + cahaya kamar malam
+	Fx.sunbeam(world, Vector2(60, 200), 68.0, 128.0, 124.0, 46.0, Color("#FFE4AC"), 0.16)
+	for wx in [674.0, 864.0, 1054.0]:
+		Fx.sunbeam(world, Vector2(wx, 64), 72.0, 130.0, 160.0, 52.0, Color("#FFE6B4"), 0.14)
+	Fx.ambient_motes(world, Rect2(80, 40, 1280, 240), "dust", 28)
+	Fx.sunbeam(world, Vector2(2015, 72), 130.0, 190.0, 170.0, 30.0, Color("#A8C4FF"), 0.10)
+	Fx.ambient_motes(world, Rect2(1620, 40, 580, 220), "dust", 16)
+	_cup_steam = Fx.steam_wisps(world, cup.position + Vector2(0, -16))
+	_cup_steam.emitting = false
+
+	# Bisikan Kenangan di lobi TB2, depan kamar 3.12, dan meja belajar malam (di atas tokoh/properti)
+	for spec in [
+		["tb2_lobby", Vector2(185, LOBBY_Y), 74.0, -142.0],
+		["door_312", Vector2(1285, CORR_Y), 68.0, -108.0],
+		["night_desk", Vector2(1975, B_FLOOR), 90.0, -112.0],
+	]:
+		var mw: Area2D = WHISPER_SCRIPT.new()
+		mw.whisper_id = str(spec[0])
+		mw.position = spec[1]
+		mw.trigger_width = float(spec[2])
+		mw.float_y = float(spec[3])
+		world.add_child(mw)
+
+
 # ---------------------------------------------------------------- teman sekamar datang
 
 func do_roommate_arrives(_beat: Dictionary) -> void:
@@ -462,6 +520,7 @@ func _roommate_at_desk() -> void:
 	roommate.visible = true
 	roommate.global_position = Vector2(2150, B_FLOOR)
 	roommate.facing = -1
+	roommate.play("sit")
 	AudioManager.set_ambience("typing", "res://audio/ambience/typing.ogg", -14.0, 3.0)
 
 

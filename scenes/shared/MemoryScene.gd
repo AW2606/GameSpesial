@@ -67,20 +67,29 @@ func _dispatch(beat: Dictionary) -> void:
 
 ## Tujuan yang muncul dari kode scene (tepat saat tugasnya aktif), lengkap dengan petunjuknya.
 func objective(text: String, hint_text: String = "") -> void:
-	var ui := get_tree().get_first_node_in_group("story_ui")
+	var tree := get_tree()
+	if tree == null:
+		return
+	var ui := tree.get_first_node_in_group("story_ui")
 	if ui and ui.has_method("set_objective"):
 		ui.set_objective(text, true, hint_text)
 
 
 func objective_done() -> void:
-	var ui := get_tree().get_first_node_in_group("story_ui")
+	var tree := get_tree()
+	if tree == null:
+		return
+	var ui := tree.get_first_node_in_group("story_ui")
 	if ui and ui.has_method("complete_objective") and GameState.objective != "":
 		ui.complete_objective()
 
 
 ## Ganti baris petunjuk di bawah tujuan (tahap tugas berganti).
 func task_hint(text: String) -> void:
-	var ui := get_tree().get_first_node_in_group("story_ui")
+	var tree := get_tree()
+	if tree == null:
+		return
+	var ui := tree.get_first_node_in_group("story_ui")
 	if ui and ui.has_method("set_hint"):
 		ui.set_hint(text)
 
@@ -95,7 +104,26 @@ func unlock() -> void:
 
 
 func wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds).timeout
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return
+	await tree.create_timer(seconds).timeout
+
+
+func wait_frame() -> bool:
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return false
+	await tree.process_frame
+	return is_inside_tree()
+
+
+func wait_physics_frame() -> bool:
+	var tree := get_tree()
+	if tree == null or not is_inside_tree():
+		return false
+	await tree.physics_frame
+	return is_inside_tree()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -108,4 +136,6 @@ func debug_skip() -> void:
 	if has_method("debug_complete"):
 		call("debug_complete")
 	else:
-		get_tree().call_group("objective", "debug_complete")
+		var tree := get_tree()
+		if tree:
+			tree.call_group("objective", "debug_complete")

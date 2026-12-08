@@ -3,8 +3,8 @@ extends MemoryScene
 ## Adwa berjalan sambil melihat ponsel. Tiga siluet datang dari arah berlawanan: kebetulan searah jalan (B6).
 ## [Sapa] pertama: ditekan → Adwa menunduk, "hampir."; tidak ditekan → tombol meredup sendiri.
 
-const ADWA_SPEED := 18.0
-const TRIO_SPEED := 20.0
+const ADWA_SPEED := 28.0
+const TRIO_SPEED := 24.0
 const TRIO_START := 1180.0
 const GLIMMER_DIST := 320.0
 const READY_DIST := 115.0
@@ -22,6 +22,7 @@ const READY_DIST := 115.0
 var _pressed := false
 var _phone_seen := false
 var _fast := false
+var _petals: CPUParticles2D
 
 
 func _ready() -> void:
@@ -63,8 +64,54 @@ func do_walk_together(_beat: Dictionary) -> void:
 	await meet_zone.wait_enter()
 	kuning.emote("♪")
 	AudioManager.set_music_layers(2)
+	_spawn_path_sparks.call_deferred()
 	await wait(0.6)
 	adwa.walk_to(1120.0, ADWA_SPEED)        # tidak ditunggu: Kuning berjalan di sampingnya
+
+
+func _spawn_path_sparks() -> void:
+	var thoughts := [
+		"Pohon ketapang di pinggir jalan setapak bergoyang pelan.",
+		"Bayangan di aspal memanjang oleh matahari siang.",
+		"Angin membawa tawa mahasiswa dari arah gedung kuliah.",
+		"Langkah Adwa sejenak terasa ringan.",
+	]
+	var xs := [260.0, 420.0, 580.0, 740.0]
+	for idx in xs.size():
+		var sp := Area2D.new()
+		sp.collision_layer = 0
+		sp.collision_mask = 2
+		sp.position = Vector2(xs[idx], 272.0 - (idx % 2) * 14.0)
+		var cs := CollisionShape2D.new()
+		var c := CircleShape2D.new()
+		c.radius = 15.0
+		cs.shape = c
+		sp.add_child(cs)
+		var glow := Sprite2D.new()
+		glow.texture = preload("res://art/fx/glow.png")
+		glow.scale = Vector2(0.45, 0.45)
+		glow.modulate = Color("#FFE388", 0.72)
+		sp.add_child(glow)
+		var dot := Sprite2D.new()
+		dot.texture = preload("res://art/fx/dot.png")
+		dot.scale = Vector2(0.55, 0.55)
+		dot.modulate = Color("#FFF9DB")
+		sp.add_child(dot)
+		$World.call_deferred("add_child", sp)
+		var note_txt := str(thoughts[idx])
+		var hz := AudioManager.random_pentatonic(3, 8)
+		sp.body_entered.connect(func(b: Node):
+			if not b.is_in_group("player") or not is_instance_valid(sp):
+				return
+			AudioManager.chime(hz)
+			Fx.burst($World, sp.position, Color("#FFE28A"), 8)
+			if kuning:
+				kuning.emote("♪", 1.0)
+			var tree := get_tree()
+			var ui := tree.get_first_node_in_group("story_ui") if tree else null
+			if ui and ui.has_method("is_showing") and not ui.is_showing() and ui.has_method("toast_text"):
+				ui.toast_text(note_txt)
+			sp.queue_free(), CONNECT_ONE_SHOT)
 
 
 # ---------------------------------------------------------------- 2.4 papasan & [Sapa] pertama
@@ -76,29 +123,48 @@ func do_papasan_siang(_beat: Dictionary) -> void:
 	_trio_walk_to(-80.0)
 	_pressed = false
 	var glimmered := false
+	var ov := Fx.create_romance_overlay(self)
 	while true:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 		var d := hasya.global_position.x - adwa.global_position.x
+		Fx.set_romance_intensity(ov, clampf(1.0 - absf(d) / 220.0, 0.0, 1.0))
 		if not glimmered and d < GLIMMER_DIST:
 			glimmered = true
 			AudioManager.duck_music(-9.0, 2.0)       # musik meredup
 			await wait(0.8)
+			if not is_inside_tree():
+				return
 			AudioManager.hasya_motif()               # lalu 2 nada Tema Hasya
 			sapa.glimmer()
+			Fx.heartbeat_vignette(self)
+			_petals = Fx.hasya_petals($World, Rect2(adwa.global_position.x - 40.0, 120.0, 320.0, 140.0), 18)
 		if glimmered and absf(d) < READY_DIST and sapa.state == SapaButton.State.GLIMMER:
 			sapa.make_ready()
+			if kuning:
+				kuning.emote("!", 1.2)
+				if kuning.is_on_floor():
+					kuning.velocity.y = -110.0
 		if _pressed and sapa.is_ready_state():
 			adwa.stop_walking()
 			adwa.play_once("down")                  # menatap sepatu
+			if kuning:
+				kuning.emote("…", 1.8)
 			await sapa.almost()
 			break
 		if d < -40.0:                                # mereka sudah lewat
 			if sapa.state != SapaButton.State.HIDDEN:
 				await sapa.fade()
 			break
+	if not is_inside_tree():
+		return
+	Fx.set_romance_intensity(ov, 0.0)
+	if is_instance_valid(ov.get("layer")):
+		(ov.get("layer") as Node).queue_free()
 	# biarkan mereka menjauh sebentar sebelum menulis
 	while hasya.global_position.x > adwa.global_position.x - 70.0:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 	adwa.stop_walking()
 	adwa.play("phone")
 	await wait(0.6)
@@ -113,6 +179,7 @@ func do_look_back(_beat: Dictionary) -> void:
 	await wait(0.6)
 	# kamera melambat; ujung hijab bergerak pelan ditiup angin (animasi jalan Hasya)
 	var mid := (adwa.global_position + hasya.global_position) / 2.0 + Vector2(0, -26)
+	Fx.ambient_motes($World, Rect2(mid.x - 140.0, 180.0, 280.0, 120.0), "dew", 16)
 	await camera.focus_on(mid, 1.12, 3.2)
 	await wait(1.6)
 	unlock()
@@ -126,11 +193,12 @@ func do_lock_screen(_beat: Dictionary) -> void:
 	_spawn_page(Vector2(adwa.global_position.x - 50.0, 282.0))
 	adwa.play("phone")
 	await wait(1.0)
-	adwa.walk_to(1300.0, 14.0)
+	adwa.walk_to(1300.0, 26.0)
 	var near := 0.0
 	var t := 0.0
 	while not _phone_seen:
-		await get_tree().process_frame
+		if not await wait_frame():
+			return
 		var dt := get_process_delta_time()
 		t += dt
 		var dx := absf(kuning.global_position.x - adwa.global_position.x)

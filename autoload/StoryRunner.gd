@@ -171,6 +171,8 @@ func run_beat(memory_id: String, beat: Dictionary, session: int = _session) -> v
 	# beat bersyarat (GDD 10): hanya muncul bila pemain sudah menekan [Sapa] sekian kali
 	if beat.has("if_almost_min") and GameState.almost_count < int(beat["if_almost_min"]):
 		return
+	if beat.has("if_note_missing") and str(beat["if_note_missing"]) in GameState.notes_found:
+		return
 	var id := str(beat.get("id", ""))
 	var type := str(beat.get("type", ""))
 	if id != "":
